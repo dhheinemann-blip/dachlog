@@ -1,0 +1,26 @@
+{
+  "name": "DachLog",
+  "short_name": "DachLog",
+  "description": "Persönliche Offline-Arbeits-App für Baustellen, Stunden, Aufmaße und Lohn-Abgleich.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14161B",
+  "theme_color": "#14161B",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
