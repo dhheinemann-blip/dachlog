@@ -1963,10 +1963,6 @@
       padding: 9px 10px;
     }
 
-    .print-sheet-host {
-      display: none;
-    }
-
     /* ======================== */
     /* ETAPPE 3A: REGIE & SCAN  */
     /* ======================== */
@@ -2615,6 +2611,360 @@
       white-space: nowrap;
     }
 
+    /* ======================== */
+    /* DACHLOG v1.1 ADDITIONS   */
+    /* ======================== */
+    .header-actions {
+      gap: 5px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+    }
+
+    .icon-btn.is-listening {
+      background: var(--err);
+      border-color: var(--err);
+      color: #FFFFFF;
+      animation: micPulse 1.1s ease-in-out infinite;
+    }
+
+    @media (max-width: 410px) {
+      .app-header {
+        padding: var(--safe-top) 8px 0 10px;
+        gap: 6px;
+      }
+      .brand { gap: 7px; }
+      .brand-icon { width: 32px; height: 32px; border-radius: 9px; }
+      .brand-icon svg { width: 20px; height: 20px; }
+      .brand-title { font-size: 16px; gap: 4px; }
+      .brand-badge { font-size: 9.5px; padding: 1px 5px; }
+      .brand-sub { font-size: 10.5px; }
+      .header-actions { gap: 3px; }
+      .icon-btn { width: 34px; height: 34px; border-radius: 9px; }
+      .icon-btn svg { width: 17px; height: 17px; }
+    }
+
+    .proj-num-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: var(--copper-dim);
+      color: var(--copper-hi);
+      border: 1px solid var(--copper-border);
+      margin-right: 5px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    /* Zentrale Spracheingabe Inline-Buttons */
+    .input-mic-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .input-mic-wrap .input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .mic-inline-btn {
+      width: 42px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: 11px;
+      border: 1px solid var(--copper-border);
+      background: var(--copper-dim);
+      color: var(--copper-hi);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .mic-inline-btn:active { transform: scale(0.94); }
+
+    .mic-inline-btn.is-compact {
+      width: 38px;
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    .mic-inline-btn.is-listening {
+      background: var(--err);
+      border-color: var(--err);
+      color: #FFFFFF;
+      animation: micPulse 1.1s ease-in-out infinite;
+    }
+
+    /* Regie Material: sauberes 2-Zeilen-Handy-Layout mit Mikrofon */
+    .js-mat-card-top {
+      display: grid;
+      grid-template-columns: 82px 1fr 34px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .js-mat-card-bot {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .js-mat-card-bot .input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    /* Cockpit Schnelleingabe & Offene Baustellen */
+    .cockpit-quick-add {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .cockpit-quick-add .select {
+      min-height: 38px;
+      padding: 6px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .cockpit-quick-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .cockpit-quick-row .input {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 40px;
+      padding: 7px 10px;
+      font-size: 14.5px;
+    }
+
+    .cockpit-quick-row .btn {
+      width: auto;
+      min-width: 44px;
+      min-height: 40px;
+      padding: 0 12px;
+      flex-shrink: 0;
+    }
+
+    .cockpit-proj-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--copper);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .cockpit-proj-row:last-child { margin-bottom: 0; }
+    .cockpit-proj-row:active { transform: scale(0.985); border-color: var(--copper-hi); }
+    .cockpit-proj-row.is-idle {
+      border-left-color: var(--warn);
+      background: linear-gradient(90deg, var(--warn-dim) 0%, var(--bg-soft) 55%);
+    }
+
+    .cockpit-proj-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .general-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--info);
+    }
+
+    /* Duplikat-Warnung im Baustellen-Formular */
+    .dup-warn-box {
+      background: var(--warn-dim);
+      border: 1px solid var(--warn);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .dup-warn-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--warn);
+      margin-bottom: 6px;
+    }
+
+    .dup-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    /* Aufmaß Position Diktieren */
+    .am-dictate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border: 1px solid var(--copper-border);
+      flex-wrap: wrap;
+    }
+
+    .am-dictate-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex: 1 1 180px;
+      line-height: 1.3;
+    }
+
+    /* Globale Suche & Baustellen-Zusammenfassung */
+    .search-modal-bar {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+      margin-bottom: 10px;
+    }
+
+    .search-modal-bar .input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .search-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--copper-hi);
+      margin: 14px 0 6px 0;
+    }
+
+    .search-hit-row {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 7px;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .search-hit-row:active { transform: scale(0.985); border-color: var(--copper); }
+
+    .search-hit-main { flex: 1 1 auto; min-width: 0; }
+    .search-hit-title { font-size: 14px; font-weight: 800; line-height: 1.25; }
+    .search-hit-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
+
+    .disambig-box {
+      background: linear-gradient(180deg, var(--copper-dim) 0%, var(--bg-elev) 45%);
+      border: 1px solid var(--copper-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .disambig-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0 0 4px 0;
+      color: var(--copper-hi);
+    }
+
+    .sum-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sum-kpi {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+
+    .sum-kpi span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .sum-kpi strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .sum-kpi strong.is-copper { color: var(--copper-hi); }
+
+    .sum-list-row {
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .sum-list-row:last-child { margin-bottom: 0; }
+
+    #projectFormModal { z-index: 85; }
+
     .print-sheet-host {
       display: none;
     }
@@ -2675,12 +3025,26 @@
         <div class="brand-text">
           <div class="brand-title">
             <span>DachLog</span>
-            <span class="brand-badge">v1.0</span>
+            <span class="brand-badge">v1.1</span>
           </div>
           <div class="brand-sub" id="headerSubtitle">Cockpit · 100 % lokal</div>
         </div>
       </div>
       <div class="header-actions">
+        <button class="icon-btn" id="btnGlobalSearch" type="button" aria-label="Globale Suche öffnen" title="Suchen">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnHeaderVoiceSearch" type="button" aria-label="Sprachsuche starten" title="Sprachsuche &amp; Zusammenfassung">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="11" rx="3"/>
+            <path d="M5 10a7 7 0 0 0 14 0"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+          </svg>
+        </button>
         <button class="icon-btn hidden" id="btnQuickLock" type="button" aria-label="App sofort sperren" title="App sperren">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="11" width="16" height="10" rx="2"/>
@@ -2797,10 +3161,18 @@
               <span class="kpi-sub">Offene Mitnehm-Punkte</span>
             </div>
             <div class="kpi-box">
-              <span class="kpi-label">Liegenbleiber</span>
+              <span class="kpi-label">Liegenbleiber / Bus</span>
               <span class="kpi-val" id="kpiLeftoverCount">0</span>
-              <span class="kpi-sub">Werkzeug vor Ort</span>
+              <span class="kpi-sub">Werkzeug, Bus &amp; vor Ort</span>
             </div>
+          </div>
+
+          <div class="card is-copper-card" id="cockpitActiveProjectsCard">
+            <div class="card-head">
+              <h2 class="card-title">Offene / laufende Baustellen</h2>
+              <span class="stage-tag is-copper" id="cockpitActiveProjectsTag">0 aktiv</span>
+            </div>
+            <div id="cockpitActiveProjectsList"></div>
           </div>
 
           <div class="card" id="cockpitOfficeCard">
@@ -2816,13 +3188,29 @@
               <h2 class="card-title">Morgens beladen</h2>
               <span class="stage-tag" id="cockpitPackTag">0 offen</span>
             </div>
+            <div class="cockpit-quick-add" data-no-tab-swipe="true">
+              <select class="select" id="cockpitPackQuickProj" aria-label="Baustelle für Morgens beladen wählen"></select>
+              <div class="cockpit-quick-row">
+                <input class="input" id="cockpitPackQuickInput" type="text" maxlength="100" placeholder="Schnell eintragen, z. B. 100er Schrauben…" autocomplete="off">
+                <button class="mic-inline-btn is-compact" type="button" data-voice-target="cockpitPackQuickInput" data-voice-mode="smart" aria-label="Per Sprache eingeben" title="Diktieren">🎤</button>
+                <button class="btn btn-primary" id="btnCockpitQuickPackAdd" type="button" aria-label="Hinzufügen">+</button>
+              </div>
+            </div>
             <div id="cockpitPackList"></div>
           </div>
 
           <div class="card">
             <div class="card-head">
-              <h2 class="card-title">Werkzeug-Liegenbleiber vor Ort</h2>
+              <h2 class="card-title">Liegenbleiber, Werkzeug &amp; Bus</h2>
               <span class="stage-tag" id="cockpitLeftoverTag">0 offen</span>
+            </div>
+            <div class="cockpit-quick-add" data-no-tab-swipe="true">
+              <select class="select" id="cockpitLeftoverQuickProj" aria-label="Baustelle oder Allgemein für Liegenbleiber/Bus wählen"></select>
+              <div class="cockpit-quick-row">
+                <input class="input" id="cockpitLeftoverQuickInput" type="text" maxlength="100" placeholder="z. B. 6er Bohrer kaputt, Öl prüfen, Leiter…" autocomplete="off">
+                <button class="mic-inline-btn is-compact" type="button" data-voice-target="cockpitLeftoverQuickInput" data-voice-mode="smart" aria-label="Per Sprache eingeben" title="Diktieren">🎤</button>
+                <button class="btn btn-primary" id="btnCockpitQuickLeftoverAdd" type="button" aria-label="Hinzufügen">+</button>
+              </div>
             </div>
             <div id="cockpitLeftoverList"></div>
           </div>
@@ -3048,7 +3436,7 @@
           </div>
 
           <div class="search-row">
-            <input class="input" id="projectSearchInput" type="search" placeholder="Baustelle oder Ort suchen…">
+            <input class="input" id="projectSearchInput" type="search" placeholder="Nr. (26.01), Baustelle oder Ort suchen…">
             <button class="btn btn-primary" id="btnNewProject" type="button">+ Neu</button>
           </div>
 
@@ -3395,7 +3783,10 @@
               </div>
 
               <div class="field">
-                <label class="field-label" for="payInputNote">Notiz / Rückfragen ans Büro (optional)</label>
+                <div class="mic-row">
+                  <label class="field-label" for="payInputNote" style="margin: 0;">Notiz / Rückfragen ans Büro (optional)</label>
+                  <button class="btn-mic" type="button" data-voice-target="payInputNote" data-voice-mode="append">🎤 Diktieren</button>
+                </div>
                 <textarea class="textarea" id="payInputNote" style="min-height: 64px;" placeholder="z. B. 2 Std. Baustelle X klären, Schlechtwettergeld prüfen…"></textarea>
               </div>
 
@@ -3671,6 +4062,8 @@
             </div>
             <p class="muted">Speichert alle Baustellen, Tageinträge, Regieblätter, Aufmaße, Lohn-Abgleiche, Kürzel und Einstellungen als JSON-Datei auf deinem Handy.</p>
             <div class="diag-grid" style="margin-top: 10px;">
+              <span class="muted">Backup-Erinnerung</span>
+              <span class="diag-val">Freitags ab 12:30 Uhr (7 Tage)</span>
               <span class="muted">Letztes Backup</span>
               <span class="diag-val" id="diagLastBackup">Noch keins</span>
               <span class="muted">Gespeicherte Baustellen</span>
@@ -3699,7 +4092,7 @@
             </div>
             <div class="diag-grid">
               <span class="muted">App-Version</span>
-              <span class="diag-val">Release v1.0</span>
+              <span class="diag-val">Release v1.1</span>
               <span class="muted">Start-Modus</span>
               <span class="diag-val" id="diagDisplayMode">Browser</span>
               <span class="muted">Offline-Cache (SW)</span>
@@ -3846,7 +4239,10 @@
               </div>
               <input class="input" id="deAdjVal" type="text" inputmode="decimal" placeholder="0,00">
             </div>
-            <input class="input" id="deAdjNote" type="text" maxlength="80" placeholder="Kurznotiz (optional), z. B. Auszahlung, Nachtrag…">
+            <div class="input-mic-wrap">
+              <input class="input" id="deAdjNote" type="text" maxlength="80" placeholder="Kurznotiz (optional), z. B. Auszahlung, Nachtrag…">
+              <button class="mic-inline-btn" type="button" data-voice-target="deAdjNote" data-voice-mode="append" aria-label="Korrektur-Notiz diktieren" title="Diktieren">🎤</button>
+            </div>
           </div>
 
           <!-- Baustellen-Zeilen (auch 7+ möglich) -->
@@ -3861,7 +4257,10 @@
 
           <!-- Tages-Notiz -->
           <div class="field">
-            <label class="field-label" for="deDayNote">Tages-Notiz (privat)</label>
+            <div class="mic-row">
+              <label class="field-label" for="deDayNote" style="margin: 0;">Tages-Notiz (privat)</label>
+              <button class="btn-mic" type="button" data-voice-target="deDayNote" data-voice-mode="append">🎤 Diktieren</button>
+            </div>
             <textarea class="textarea" id="deDayNote" style="min-height: 60px;" placeholder="Optionaler Hinweis zu diesem Tag…"></textarea>
           </div>
         </div>
@@ -3926,7 +4325,10 @@
             </div>
             <div>
               <label class="field-label" for="jsSubjectInput">Kurztitel (optional)</label>
-              <input class="input" id="jsSubjectInput" type="text" maxlength="60" placeholder="z. B. Sturmschaden" autocomplete="off">
+              <div class="input-mic-wrap">
+                <input class="input" id="jsSubjectInput" type="text" maxlength="60" placeholder="z. B. Sturmschaden" autocomplete="off">
+                <button class="mic-inline-btn" type="button" data-voice-target="jsSubjectInput" data-voice-mode="smart" aria-label="Kurztitel diktieren" title="Diktieren">🎤</button>
+              </div>
             </div>
           </div>
 
@@ -4054,18 +4456,21 @@
             <input class="input" id="amProjectNameInput" type="text" maxlength="70" placeholder="z. B. Müller · Hauptdach" autocomplete="off">
           </div>
 
-          <div class="form-grid-3" style="margin-bottom: 12px;">
+          <div class="form-grid-2" style="margin-bottom: 10px;">
             <div>
               <label class="field-label" for="amPlaceInput">Ort</label>
               <input class="input" id="amPlaceInput" type="text" maxlength="50" placeholder="Ort" autocomplete="off">
             </div>
             <div>
-              <label class="field-label" for="amTitleInput">Bauteil / Titel</label>
-              <input class="input" id="amTitleInput" type="text" maxlength="60" placeholder="z. B. Steildach" autocomplete="off">
-            </div>
-            <div>
               <label class="field-label" for="amPitchInput">Neigung (°)</label>
               <input class="input" id="amPitchInput" type="text" inputmode="decimal" placeholder="z. B. 38">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom: 12px;">
+            <label class="field-label" for="amTitleInput">Bauteil / Titel</label>
+            <div class="input-mic-wrap">
+              <input class="input" id="amTitleInput" type="text" maxlength="60" placeholder="z. B. Steildach Hauptfläche" autocomplete="off">
+              <button class="mic-inline-btn" type="button" data-voice-target="amTitleInput" data-voice-mode="smart" aria-label="Titel diktieren" title="Diktieren">🎤</button>
             </div>
           </div>
 
@@ -4139,6 +4544,11 @@
               <span class="stage-tag" id="amPosCountBadge">0 Pos.</span>
             </div>
 
+            <div class="am-dictate-bar">
+              <button class="btn-mic" id="btnAmDictatePos" type="button">🎤 Position diktieren</button>
+              <span class="am-dictate-hint">z. B. „Dachfläche Südseite 12,5 mal 6,2“ · „Abzug Dachfenster 1,14 mal 1,4“ · „3 Stück Lüfterziegel“</span>
+            </div>
+
             <div class="am-cat-bar" id="amAddCatBar">
               <button class="am-cat-btn is-area" type="button" data-addcat="area">+ Dachfläche (m²)</button>
               <button class="am-cat-btn is-deduct" type="button" data-addcat="deduct">+ Abzug (− m²)</button>
@@ -4151,7 +4561,10 @@
 
           <!-- Notiz -->
           <div class="field">
-            <label class="field-label" for="amNoteInput">Bemerkung / Hinweis fürs Aufmaßblatt</label>
+            <div class="mic-row">
+              <label class="field-label" for="amNoteInput" style="margin: 0;">Bemerkung / Hinweis fürs Aufmaßblatt</label>
+              <button class="btn-mic" type="button" data-voice-target="amNoteInput" data-voice-mode="append">🎤 Diktieren</button>
+            </div>
             <textarea class="textarea" id="amNoteInput" style="min-height: 62px;" placeholder="z. B. Ziegeltyp, Unterspannbahn, Besonderheiten am Anschluss…"></textarea>
           </div>
 
@@ -4197,12 +4610,22 @@
         </div>
         <div class="modal-body">
           <div class="field">
+            <label class="field-label" for="projNumberInput">Projektnummer (automatisch JJ.NN, jederzeit änderbar)</label>
+            <input class="input" id="projNumberInput" type="text" maxlength="16" placeholder="z. B. 26.01" autocomplete="off">
+          </div>
+          <div class="field">
             <label class="field-label" for="projNameInput">Baustelle / Projekt (Name oder Objekt) *</label>
-            <input class="input" id="projNameInput" type="text" maxlength="70" placeholder="z. B. Müller oder Carport Schule" autocomplete="off">
+            <div class="input-mic-wrap">
+              <input class="input" id="projNameInput" type="text" maxlength="70" placeholder="z. B. Müller oder Carport Schule" autocomplete="off">
+              <button class="mic-inline-btn" type="button" data-voice-target="projNameInput" data-voice-mode="smart" aria-label="Baustellen-Name diktieren" title="Diktieren">🎤</button>
+            </div>
           </div>
           <div class="field">
             <label class="field-label" for="projPlaceInput">Ort</label>
-            <input class="input" id="projPlaceInput" type="text" maxlength="50" placeholder="z. B. Musterdorf" autocomplete="off">
+            <div class="input-mic-wrap">
+              <input class="input" id="projPlaceInput" type="text" maxlength="50" placeholder="z. B. Musterdorf" autocomplete="off">
+              <button class="mic-inline-btn" type="button" data-voice-target="projPlaceInput" data-voice-mode="smart" aria-label="Ort diktieren" title="Diktieren">🎤</button>
+            </div>
           </div>
           <div class="field">
             <label class="field-label">Status</label>
@@ -4222,9 +4645,13 @@
             </div>
           </div>
           <div class="field">
-            <label class="field-label" for="projNotesInput">Kurze Notiz (bleibt privat in der App)</label>
+            <div class="mic-row">
+              <label class="field-label" for="projNotesInput" style="margin: 0;">Kurze Notiz (bleibt privat in der App)</label>
+              <button class="btn-mic" type="button" data-voice-target="projNotesInput" data-voice-mode="append">🎤 Diktieren</button>
+            </div>
             <textarea class="textarea" id="projNotesInput" placeholder="z. B. Schlüssel beim Nachbarn, Sonderziegel, Nachtrag merken…"></textarea>
           </div>
+          <div class="dup-warn-box hidden" id="projDupWarnBox"></div>
           <p class="muted" style="font-size: 12px; margin-bottom: 12px;">Datenschutz-Tipp: Keine kompletten Adressen oder Telefonnummern eintragen – Name + Ort reichen völlig.</p>
           <button class="btn btn-primary" id="btnSaveProjectForm" type="button">Baustelle speichern</button>
         </div>
@@ -4242,6 +4669,62 @@
           <button class="modal-close" id="btnCloseDetailModal" type="button" aria-label="Schließen">&times;</button>
         </div>
         <div class="modal-body" id="detailBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: GLOBALE SUCHE & SPRACHSUCHE (v1.1) -->
+    <div class="modal-backdrop hidden is-top" id="globalSearchModal" data-no-tab-swipe="true">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div style="min-width: 0;">
+            <h2 class="modal-title">Suche &amp; Sprachbefehl</h2>
+            <div class="brand-sub">100 % lokal über alle Bereiche</div>
+          </div>
+          <button class="modal-close" id="btnCloseGlobalSearch" type="button" aria-label="Schließen">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="search-modal-bar">
+            <input class="input" id="globalSearchInput" type="search" placeholder="z. B. 26.01, Müller, Musterdorf, Zusammenfassung…" autocomplete="off">
+            <button class="mic-inline-btn" id="btnGlobalSearchMic" type="button" aria-label="Per Sprache suchen" title="Sprachsuche">🎤</button>
+            <button class="btn btn-sm" id="btnGlobalSearchClear" type="button" aria-label="Suche leeren">✕</button>
+          </div>
+          <div class="muted" id="globalSearchHint" style="font-size: 12px; margin-bottom: 10px;">
+            Tipp: Sag z. B. „Mach mir eine Zusammenfassung von Baustelle Müller“ oder „26 01“.
+          </div>
+          <div id="globalSearchDisambig" class="hidden"></div>
+          <div id="globalSearchResults"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: BAUSTELLEN-ZUSAMMENFASSUNG & A4-PDF (v1.1) -->
+    <div class="modal-backdrop hidden is-top" id="projectSummaryModal" data-no-tab-swipe="true">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div style="min-width: 0;">
+            <h2 class="modal-title" id="summaryModalTitle">Baustellen-Zusammenfassung</h2>
+            <div class="brand-sub" id="summaryModalSub">100 % lokal · DIN A4</div>
+          </div>
+          <button class="modal-close" id="btnCloseSummaryModal" type="button" aria-label="Schließen">&times;</button>
+        </div>
+        <div class="modal-body has-foot">
+          <div class="wk-opt-row" style="margin-bottom: 10px;">
+            <div>
+              <div class="wk-opt-title">Private Notizen im PDF ausblenden</div>
+              <div class="wk-opt-sub">Standardmäßig aktiv – schützt private Baustellen- &amp; Tagesnotizen.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleSummaryHideNotes" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div id="summaryModalContent"></div>
+        </div>
+        <div class="modal-foot" style="flex-wrap: wrap;">
+          <button class="btn btn-primary btn-sm" id="btnSummaryPdfSave" type="button" style="flex:1 1 30%;">PDF (A4)</button>
+          <button class="btn btn-ok btn-sm" id="btnSummaryPdfShare" type="button" style="flex:1 1 30%;">PDF teilen</button>
+          <button class="btn btn-sm" id="btnSummaryPrint" type="button" style="flex:1 1 25%;">Drucken</button>
+        </div>
       </div>
     </div>
 
@@ -4369,13 +4852,15 @@
             employeeName: '',
             companyStamp: { line1: '', line2: '', line3: '', line4: '' },
             pinHash: null,
-            backupReminderDays: 14,
+            backupReminderDays: 7,
             lastBackupAt: null
           },
           timeEntries: [],
           measures: [],
           jobSheets: [],
-          payrollChecks: []
+          payrollChecks: [],
+          generalPackList: [],
+          generalLeftovers: []
         };
       }
 
@@ -4461,6 +4946,46 @@
       let pinMode = null;
       let pinBuffer = '';
       let pinTempFirst = '';
+
+      // v1.1 State: Cockpit expand, Duplicate bypass, Central Voice, Search & Summary
+      let cockpitShowAllActive = false;
+      let projDupBypassKey = '';
+      let activeVoiceRec = null;
+      let activeVoiceBtn = null;
+      let currentSummaryState = null;
+
+      // v1.1 DOM Refs
+      const btnGlobalSearch = document.getElementById('btnGlobalSearch');
+      const btnHeaderVoiceSearch = document.getElementById('btnHeaderVoiceSearch');
+      const cockpitActiveProjectsCard = document.getElementById('cockpitActiveProjectsCard');
+      const cockpitActiveProjectsTag = document.getElementById('cockpitActiveProjectsTag');
+      const cockpitActiveProjectsList = document.getElementById('cockpitActiveProjectsList');
+      const cockpitPackQuickProj = document.getElementById('cockpitPackQuickProj');
+      const cockpitPackQuickInput = document.getElementById('cockpitPackQuickInput');
+      const btnCockpitQuickPackAdd = document.getElementById('btnCockpitQuickPackAdd');
+      const cockpitLeftoverQuickProj = document.getElementById('cockpitLeftoverQuickProj');
+      const cockpitLeftoverQuickInput = document.getElementById('cockpitLeftoverQuickInput');
+      const btnCockpitQuickLeftoverAdd = document.getElementById('btnCockpitQuickLeftoverAdd');
+      const projNumberInput = document.getElementById('projNumberInput');
+      const projDupWarnBox = document.getElementById('projDupWarnBox');
+      const btnAmDictatePos = document.getElementById('btnAmDictatePos');
+      const globalSearchModal = document.getElementById('globalSearchModal');
+      const btnCloseGlobalSearch = document.getElementById('btnCloseGlobalSearch');
+      const globalSearchInput = document.getElementById('globalSearchInput');
+      const btnGlobalSearchMic = document.getElementById('btnGlobalSearchMic');
+      const btnGlobalSearchClear = document.getElementById('btnGlobalSearchClear');
+      const globalSearchHint = document.getElementById('globalSearchHint');
+      const globalSearchDisambig = document.getElementById('globalSearchDisambig');
+      const globalSearchResults = document.getElementById('globalSearchResults');
+      const projectSummaryModal = document.getElementById('projectSummaryModal');
+      const summaryModalTitle = document.getElementById('summaryModalTitle');
+      const summaryModalSub = document.getElementById('summaryModalSub');
+      const btnCloseSummaryModal = document.getElementById('btnCloseSummaryModal');
+      const toggleSummaryHideNotes = document.getElementById('toggleSummaryHideNotes');
+      const summaryModalContent = document.getElementById('summaryModalContent');
+      const btnSummaryPdfSave = document.getElementById('btnSummaryPdfSave');
+      const btnSummaryPdfShare = document.getElementById('btnSummaryPdfShare');
+      const btnSummaryPrint = document.getElementById('btnSummaryPrint');
 
       // DOM References
       const htmlEl = document.documentElement;
@@ -4920,6 +5445,18 @@
         return parts[2] + '.' + parts[1] + '.' + parts[0];
       }
 
+      function formatTimestampDE(isoTs, includeTime) {
+        if (!isoTs) return '';
+        const str = String(isoTs);
+        if (str.indexOf('T') < 0) return formatDateDE(str);
+        const dt = new Date(str);
+        if (isNaN(dt.getTime())) return formatDateDE(str);
+        const dStr = String(dt.getDate()).padStart(2, '0') + '.' +
+          String(dt.getMonth() + 1).padStart(2, '0') + '.' + dt.getFullYear();
+        if (!includeTime) return dStr;
+        return dStr + ', ' + String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0') + ' Uhr';
+      }
+
       function formatNumDE(val, decimals) {
         const num = Number(val) || 0;
         return num.toLocaleString('de-DE', {
@@ -5060,6 +5597,8 @@
         merged.measures = Array.isArray(rawObj.measures) ? rawObj.measures : [];
         merged.jobSheets = Array.isArray(rawObj.jobSheets) ? rawObj.jobSheets : [];
         merged.payrollChecks = Array.isArray(rawObj.payrollChecks) ? rawObj.payrollChecks : [];
+        merged.generalPackList = Array.isArray(rawObj.generalPackList) ? rawObj.generalPackList : [];
+        merged.generalLeftovers = Array.isArray(rawObj.generalLeftovers) ? rawObj.generalLeftovers : [];
         merged.settings = Object.assign({}, base.settings, rawObj.settings || {});
         merged.settings.team = Array.isArray(merged.settings.team) ? merged.settings.team : [];
         merged.settings.yearStart = Object.assign(
@@ -5085,6 +5624,10 @@
           line3: String(rawStamp.line3 || ''),
           line4: String(rawStamp.line4 || '')
         };
+        // v1.1 Migration: bisherigen 14-Tage-Standard auf wöchentlich (7 Tage, Fr 12:30) umstellen
+        if (!merged.settings.backupReminderDays || Number(merged.settings.backupReminderDays) === 14) {
+          merged.settings.backupReminderDays = 7;
+        }
         // Bundesland bleibt still auf NI (Backup-Kompatibilität)
         merged.settings.federalState = 'NI';
         return merged;
@@ -5464,6 +6007,181 @@
       }
 
       // ============================
+      // v1.1 PROJEKTNUMMERN (JJ.NN) & FUZZY-NORMALISIERUNG
+      // ============================
+      function normalizeProjectNumber(raw) {
+        return String(raw || '').trim().replace(/^#+\s*/, '');
+      }
+
+      function normalizeProjNumDigits(raw) {
+        return normalizeProjectNumber(raw).replace(/[^0-9]/g, '');
+      }
+
+      function suggestNextProjectNumber() {
+        const yy = String(new Date().getFullYear()).slice(-2);
+        let maxSeq = 0;
+        (appData.projects || []).forEach((p) => {
+          const num = normalizeProjectNumber(p.projectNumber);
+          if (!num) return;
+          const m = num.match(/^(\d{2})[.\-\/\s]?(\d{1,4})$/);
+          if (m && m[1] === yy) {
+            const seq = parseInt(m[2], 10);
+            if (isFinite(seq) && seq > maxSeq) maxSeq = seq;
+          }
+        });
+        return yy + '.' + String(maxSeq + 1).padStart(2, '0');
+      }
+
+      function formatProjNumHtml(p) {
+        const num = p ? normalizeProjectNumber(p.projectNumber) : '';
+        return num ? '<span class="proj-num-tag">#' + escHtml(num) + '</span>' : '';
+      }
+
+      function formatProjLabel(p, includePlace) {
+        if (!p) return '';
+        const num = normalizeProjectNumber(p.projectNumber);
+        const head = num ? (num + ' · ' + p.name) : p.name;
+        return (includePlace && p.place) ? (head + ' (' + p.place + ')') : head;
+      }
+
+      function formatProjPdfName(p, fallbackName) {
+        if (!p) return String(fallbackName || '—');
+        const num = normalizeProjectNumber(p.projectNumber);
+        return num ? ('#' + num + ' · ' + p.name) : p.name;
+      }
+
+      function getProjectLastActivity(projId) {
+        const today = todayIso();
+        let lastPastIso = '';
+        let nextFutureIso = '';
+        (appData.timeEntries || []).forEach((dayRec) => {
+          if (!dayRec || !dayRec.date) return;
+          const hit = (dayRec.entries || []).some((e) => e.projectId === projId);
+          if (!hit) return;
+          if (dayRec.date <= today) {
+            if (dayRec.date > lastPastIso) lastPastIso = dayRec.date;
+          } else {
+            if (!nextFutureIso || dayRec.date < nextFutureIso) nextFutureIso = dayRec.date;
+          }
+        });
+        if (lastPastIso) {
+          const dLast = parseIsoDate(lastPastIso);
+          const dNow = parseIsoDate(today);
+          const diffDays = Math.round((dNow.getTime() - dLast.getTime()) / 86400000);
+          return { lastIso: lastPastIso, daysAgo: diffDays, nextFutureIso: nextFutureIso };
+        }
+        if (nextFutureIso) {
+          const dFut = parseIsoDate(nextFutureIso);
+          const dNow = parseIsoDate(today);
+          const diffDays = Math.round((dNow.getTime() - dFut.getTime()) / 86400000);
+          return { lastIso: nextFutureIso, daysAgo: diffDays, nextFutureIso: nextFutureIso };
+        }
+        return { lastIso: '', daysAgo: null, nextFutureIso: '' };
+      }
+
+      function normalizeGermanBasic(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/ä/g, 'ae')
+          .replace(/ö/g, 'oe')
+          .replace(/ü/g, 'ue')
+          .replace(/ß/g, 'ss')
+          .replace(/[^a-z0-9]+/g, ' ')
+          .trim();
+      }
+
+      function phoneticGermanWord(word) {
+        let s = String(word || '').toLowerCase();
+        // Umlaut- & Klang-Toleranz (z. B. "Müller" == "Mueller", "Ö" <-> "Ue" / "Ü")
+        s = s
+          .replace(/äu|eu/g, 'oi')
+          .replace(/ae|ä/g, 'e')
+          .replace(/oe|ö|ue|ü/g, 'u')
+          .replace(/ß/g, 's')
+          .replace(/ph/g, 'f')
+          .replace(/v/g, 'f')
+          .replace(/dt|th/g, 't')
+          .replace(/ck/g, 'k')
+          .replace(/tz/g, 'z')
+          .replace(/ai|ey|ay/g, 'ei')
+          .replace(/y/g, 'i')
+          .replace(/([a-z0-9])\1+/g, '$1')
+          .replace(/[^a-z0-9]/g, '');
+        return s;
+      }
+
+      function levenshteinSmall(a, b) {
+        const la = a.length, lb = b.length;
+        if (Math.abs(la - lb) > 2) return 99;
+        const prev = new Array(lb + 1);
+        const curr = new Array(lb + 1);
+        for (let j = 0; j <= lb; j++) prev[j] = j;
+        for (let i = 1; i <= la; i++) {
+          curr[0] = i;
+          for (let j = 1; j <= lb; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+          }
+          for (let j = 0; j <= lb; j++) prev[j] = curr[j];
+        }
+        return prev[lb];
+      }
+
+      function tokenMatchesHaystack(token, hayRaw, hayBasic, hayPhonWords) {
+        if (!token) return true;
+        const tLow = token.toLowerCase();
+        if (hayRaw.indexOf(tLow) >= 0) return true;
+        const tBasic = normalizeGermanBasic(token);
+        if (tBasic && hayBasic.indexOf(tBasic) >= 0) return true;
+        // Projektnummer-Toleranz: 26.01 <-> 2601
+        const tDigits = token.replace(/[^0-9]/g, '');
+        if (/^\d{4}$/.test(tDigits)) {
+          const dotted = tDigits.slice(0, 2) + '.' + tDigits.slice(2);
+          if (hayRaw.indexOf(dotted) >= 0 || hayRaw.indexOf(tDigits) >= 0) return true;
+        }
+        const tPhon = phoneticGermanWord(token);
+        if (tPhon.length >= 2) {
+          for (let i = 0; i < hayPhonWords.length; i++) {
+            const w = hayPhonWords[i];
+            if (!w) continue;
+            if (tPhon.length <= 3) {
+              if (w === tPhon || w.startsWith(tPhon)) return true;
+            } else {
+              if (w.indexOf(tPhon) >= 0) return true;
+              if (w.length >= 4 && levenshteinSmall(tPhon, w) <= 1) return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      function textMatchesTokens(haystackStr, tokens) {
+        if (!tokens || tokens.length === 0) return false;
+        const hayRaw = String(haystackStr || '').toLowerCase();
+        const hayBasic = normalizeGermanBasic(haystackStr);
+        const hayPhonWords = hayRaw
+          .split(/[^a-z0-9äöüß]+/i)
+          .filter(Boolean)
+          .map(phoneticGermanWord);
+        for (let i = 0; i < tokens.length; i++) {
+          if (!tokenMatchesHaystack(tokens[i], hayRaw, hayBasic, hayPhonWords)) return false;
+        }
+        return true;
+      }
+
+      function findDuplicateProjects(name, place, excludeId) {
+        const nName = normalizeGermanBasic(name);
+        const pName = phoneticGermanWord(name);
+        if (!nName) return [];
+        return (appData.projects || []).filter((p) => {
+          if (excludeId && p.id === excludeId) return false;
+          const eName = normalizeGermanBasic(p.name);
+          const epName = phoneticGermanWord(p.name);
+          return (eName === nName) || (pName.length >= 4 && epName === pName);
+        });
+      }
+
+      // ============================
       // RENDER: ALL VIEWS
       // ============================
       function renderAll() {
@@ -5486,25 +6204,56 @@
         }
       }
 
+      function getLatestFridayBackupSlot(nowRef) {
+        const now = nowRef || new Date();
+        const dow = now.getDay(); // 0=So..5=Fr, 6=Sa
+        const daysSinceFri = (dow + 2) % 7; // Fr=0, Sa=1, So=2, Mo=3, Di=4, Mi=5, Do=6
+        const slot = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysSinceFri, 12, 30, 0, 0);
+        if (now.getTime() < slot.getTime()) {
+          slot.setDate(slot.getDate() - 7);
+        }
+        return slot;
+      }
+
       function renderBackupBanner() {
         if (!backupBanner) return;
-        const hasAnyData = appData.projects.length > 0 || appData.settings.team.length > 0 || appData.timeEntries.length > 0 || appData.jobSheets.length > 0 || appData.measures.length > 0 || appData.payrollChecks.length > 0;
+        const hasAnyData = appData.projects.length > 0 || appData.settings.team.length > 0 || appData.timeEntries.length > 0 || appData.jobSheets.length > 0 || appData.measures.length > 0 || appData.payrollChecks.length > 0 || (appData.generalPackList && appData.generalPackList.length > 0) || (appData.generalLeftovers && appData.generalLeftovers.length > 0);
         if (!hasAnyData) {
           backupBanner.classList.add('hidden');
           return;
         }
-        const reminderDays = Number(appData.settings.backupReminderDays) || 14;
+        const reminderDays = Number(appData.settings.backupReminderDays) || 7;
         const last = appData.settings.lastBackupAt;
         if (!last) {
           backupBannerTitle.textContent = 'Noch kein lokales Backup erstellt';
-          backupBannerSub.textContent = 'Kurz sichern, damit bei Handy-Verlust nichts weg ist.';
+          backupBannerSub.textContent = 'Wöchentliche Erinnerung: immer freitags ab 12:30 Uhr.';
           backupBanner.classList.remove('hidden');
           return;
         }
-        const diffDays = Math.floor((Date.now() - new Date(last).getTime()) / 86400000);
-        if (diffDays >= reminderDays) {
-          backupBannerTitle.textContent = 'Backup ist ' + diffDays + ' Tage alt';
-          backupBannerSub.textContent = 'Empfohlen alle ' + reminderDays + ' Tage lokal zu sichern.';
+        const lastDate = new Date(last);
+        if (isNaN(lastDate.getTime())) {
+          backupBannerTitle.textContent = 'Lokales Backup empfohlen';
+          backupBannerSub.textContent = 'Wöchentliche Erinnerung: immer freitags ab 12:30 Uhr.';
+          backupBanner.classList.remove('hidden');
+          return;
+        }
+        const now = new Date();
+        const diffDays = Math.max(0, Math.floor((now.getTime() - lastDate.getTime()) / 86400000));
+        const latestFriSlot = getLatestFridayBackupSlot(now);
+        // Beginn des letzten Freitags (00:00), damit ein Backup am Freitagmorgen nicht um 12:30 erneut nervt
+        const latestFriDayStart = new Date(latestFriSlot.getFullYear(), latestFriSlot.getMonth(), latestFriSlot.getDate(), 0, 0, 0, 0);
+        const dueByFriday = lastDate.getTime() < latestFriDayStart.getTime();
+        const dueByDays = diffDays >= reminderDays;
+
+        if (dueByFriday || dueByDays) {
+          const isFridaySlotNow = (now.getDay() === 5 && now.getTime() >= latestFriSlot.getTime());
+          if (isFridaySlotNow && diffDays < reminderDays) {
+            backupBannerTitle.textContent = 'Freitags-Backup fällig (ab 12:30 Uhr)';
+            backupBannerSub.textContent = 'Letztes Backup: ' + formatTimestampDE(last, false) + ' · kurz auf „Sichern“ tippen.';
+          } else {
+            backupBannerTitle.textContent = 'Wöchentliches Backup fällig (' + diffDays + (diffDays === 1 ? ' Tag' : ' Tage') + ' alt)';
+            backupBannerSub.textContent = 'Erinnerung jeden Freitag ab 12:30 Uhr (alle ' + reminderDays + ' Tage).';
+          }
           backupBanner.classList.remove('hidden');
         } else {
           backupBanner.classList.add('hidden');
@@ -5556,14 +6305,22 @@
 
         const openPackItems = [];
         const openLeftovers = [];
+
+        (appData.generalPackList || []).forEach((item) => {
+          if (!item.done) openPackItems.push({ general: true, item: item });
+        });
+        (appData.generalLeftovers || []).forEach((item) => {
+          if (!item.done) openLeftovers.push({ general: true, item: item });
+        });
+
         appData.projects.forEach((p) => {
           if (p.status !== 'done') {
             (p.packList || []).forEach((item) => {
-              if (!item.done) openPackItems.push({ project: p, item: item });
+              if (!item.done) openPackItems.push({ general: false, project: p, item: item });
             });
           }
           (p.leftovers || []).forEach((item) => {
-            if (!item.done) openLeftovers.push({ project: p, item: item });
+            if (!item.done) openLeftovers.push({ general: false, project: p, item: item });
           });
         });
 
@@ -5573,6 +6330,98 @@
         kpiPackCount.textContent = String(openPackItems.length);
         kpiLeftoverCount.textContent = String(openLeftovers.length);
         kpiLeftoverCount.className = 'kpi-val ' + (openLeftovers.length > 0 ? 'is-warn' : '');
+
+        // Offene / laufende Baustellen direkt auf dem Cockpit
+        cockpitActiveProjectsTag.textContent = activeProjects.length + ' aktiv';
+        cockpitActiveProjectsTag.className = 'stage-tag ' + (activeProjects.length > 0 ? 'is-copper' : '');
+        if (activeProjects.length === 0) {
+          cockpitActiveProjectsList.innerHTML = '<p class="muted">Aktuell keine laufenden Baustellen angelegt. Tippe oben auf „+ Baustelle“.</p>';
+        } else {
+          const enriched = activeProjects.map((p) => {
+            const act = getProjectLastActivity(p.id);
+            return { proj: p, lastIso: act.lastIso, daysAgo: act.daysAgo };
+          }).sort((a, b) => {
+            // Ruhende Baustellen (länger her) zuerst sichtbar, dann nach letztem Update
+            const aIdle = (a.daysAgo !== null && a.daysAgo >= 7) ? 1 : 0;
+            const bIdle = (b.daysAgo !== null && b.daysAgo >= 7) ? 1 : 0;
+            if (aIdle !== bIdle) return bIdle - aIdle;
+            if (aIdle && bIdle) return b.daysAgo - a.daysAgo;
+            return String(b.proj.updatedAt || '').localeCompare(String(a.proj.updatedAt || ''));
+          });
+
+          const limit = cockpitShowAllActive ? enriched.length : 5;
+          const visible = enriched.slice(0, limit);
+          let actHtml = visible.map((entry) => {
+            const p = entry.proj;
+            const isIdle = entry.daysAgo !== null && entry.daysAgo >= 7;
+            let timeBadge = '';
+            if (entry.daysAgo === null) {
+              timeBadge = '<span class="stage-tag">Noch keine Std.</span>';
+            } else if (entry.daysAgo < 0) {
+              timeBadge = '<span class="stage-tag is-info">Geplant ' + escHtml(formatDateDE(entry.lastIso).slice(0, 6)) + '</span>';
+            } else if (entry.daysAgo === 0) {
+              timeBadge = '<span class="stage-tag is-live">Heute</span>';
+            } else if (entry.daysAgo === 1) {
+              timeBadge = '<span class="stage-tag is-copper">Gestern</span>';
+            } else if (isIdle) {
+              timeBadge = '<span class="stage-tag is-warn">vor ' + entry.daysAgo + ' Tagen</span>';
+            } else {
+              timeBadge = '<span class="stage-tag">vor ' + entry.daysAgo + ' Tagen</span>';
+            }
+            const firstNote = String(p.notes || '').trim().split(/\r?\n/)[0] || '';
+            const openP = (p.packList || []).filter((x) => !x.done).length;
+            const openL = (p.leftovers || []).filter((x) => !x.done).length;
+            const miniInfo = [
+              p.place || '',
+              openP > 0 ? ('Mitnehmen: ' + openP) : '',
+              openL > 0 ? ('Liegenbleiber: ' + openL) : ''
+            ].filter(Boolean).join(' · ');
+
+            return (
+              '<div class="cockpit-proj-row ' + (isIdle ? 'is-idle' : '') + '" data-open-proj="' + escHtml(p.id) + '">' +
+                '<div style="min-width:0; flex:1 1 auto;">' +
+                  '<div class="task-text">' + formatProjNumHtml(p) + escHtml(p.name) + '</div>' +
+                  (miniInfo ? '<div class="task-meta">' + escHtml(miniInfo) + '</div>' : '') +
+                  (firstNote ? '<div class="cockpit-proj-note">📝 ' + escHtml(firstNote) + '</div>' : '') +
+                '</div>' +
+                timeBadge +
+              '</div>'
+            );
+          }).join('');
+
+          if (enriched.length > 5) {
+            actHtml +=
+              '<button class="btn btn-xs" type="button" id="btnToggleCockpitAllActive" style="width:100%; margin-top:8px;">' +
+                (cockpitShowAllActive ? 'Weniger anzeigen' : ('Alle ' + enriched.length + ' laufenden Baustellen anzeigen')) +
+              '</button>';
+          }
+          cockpitActiveProjectsList.innerHTML = actHtml;
+        }
+
+        // Schnelleingabe-Dropdowns im Cockpit befüllen (Auswahl erhalten)
+        function populateCockpitQuickSelect(selEl, generalLabel) {
+          if (!selEl) return;
+          const prev = selEl.value;
+          const openProjs = appData.projects
+            .filter((p) => p.status !== 'done')
+            .sort((a, b) => a.name.localeCompare(b.name, 'de'));
+          let opts = '<option value="__general__">' + generalLabel + '</option>';
+          if (openProjs.length > 0) {
+            opts += '<optgroup label="Baustellen">';
+            openProjs.forEach((p) => {
+              opts += '<option value="' + escHtml(p.id) + '">' + escHtml(formatProjLabel(p, true)) + '</option>';
+            });
+            opts += '</optgroup>';
+          }
+          selEl.innerHTML = opts;
+          if (prev && (prev === '__general__' || openProjs.some((p) => p.id === prev))) {
+            selEl.value = prev;
+          } else {
+            selEl.value = '__general__';
+          }
+        }
+        populateCockpitQuickSelect(cockpitPackQuickProj, '🔧 Allgemein / Bus (ohne Baustelle)');
+        populateCockpitQuickSelect(cockpitLeftoverQuickProj, '🔧 Allgemein / Bus & Werkzeug');
 
         if (officeProjects.length > 0) {
           cockpitOfficeCard.classList.add('is-warn-card');
@@ -5584,7 +6433,7 @@
             return (
               '<div class="office-row">' +
                 '<div style="min-width:0;">' +
-                  '<div class="task-text">' + escHtml(p.name) + (p.place ? ' · ' + escHtml(p.place) : '') + '</div>' +
+                  '<div class="task-text">' + formatProjNumHtml(p) + escHtml(p.name) + (p.place ? ' · ' + escHtml(p.place) : '') + '</div>' +
                   '<div class="task-meta" style="color: var(--warn); font-weight: 700;">' + escHtml(missingText) + '</div>' +
                 '</div>' +
                 '<button class="btn btn-sm" type="button" data-open-proj="' + escHtml(p.id) + '">Öffnen</button>' +
@@ -5601,33 +6450,61 @@
         cockpitPackTag.textContent = openPackItems.length + ' offen';
         cockpitPackTag.className = 'stage-tag ' + (openPackItems.length > 0 ? 'is-copper' : '');
         if (openPackItems.length === 0) {
-          cockpitPackList.innerHTML = '<p class="muted">Nichts zum Einladen notiert. Einträge aus deinen Baustellen erscheinen automatisch hier.</p>';
+          cockpitPackList.innerHTML = '<p class="muted">Nichts zum Einladen notiert. Oben direkt eintragen oder über eine Baustelle anlegen.</p>';
         } else {
-          cockpitPackList.innerHTML = '<div class="task-list">' + openPackItems.map((entry) => (
-            '<div class="task-row">' +
-              '<button class="task-check" type="button" aria-label="Abhaken" data-cockpit-toggle="pack" data-proj="' + escHtml(entry.project.id) + '" data-item="' + escHtml(entry.item.id) + '"></button>' +
-              '<div class="task-body" data-open-proj="' + escHtml(entry.project.id) + '" style="cursor:pointer;">' +
-                '<div class="task-text">' + escHtml(entry.item.text) + '</div>' +
-                '<div class="task-meta">' + escHtml(entry.project.name) + (entry.project.place ? ' · ' + escHtml(entry.project.place) : '') + '</div>' +
-              '</div>' +
-            '</div>'
-          )).join('') + '</div>';
+          cockpitPackList.innerHTML = '<div class="task-list">' + openPackItems.map((entry) => {
+            if (entry.general) {
+              return (
+                '<div class="task-row">' +
+                  '<button class="task-check" type="button" aria-label="Abhaken" data-cockpit-toggle="pack" data-proj="__general__" data-item="' + escHtml(entry.item.id) + '"></button>' +
+                  '<div class="task-body">' +
+                    '<div class="task-text">' + escHtml(entry.item.text) + '</div>' +
+                    '<div class="task-meta"><span class="general-pill">🔧 Allgemein / Bus</span></div>' +
+                  '</div>' +
+                  '<button class="task-del" type="button" aria-label="Löschen" data-cockpit-del="pack" data-item="' + escHtml(entry.item.id) + '">&times;</button>' +
+                '</div>'
+              );
+            }
+            return (
+              '<div class="task-row">' +
+                '<button class="task-check" type="button" aria-label="Abhaken" data-cockpit-toggle="pack" data-proj="' + escHtml(entry.project.id) + '" data-item="' + escHtml(entry.item.id) + '"></button>' +
+                '<div class="task-body" data-open-proj="' + escHtml(entry.project.id) + '" style="cursor:pointer;">' +
+                  '<div class="task-text">' + escHtml(entry.item.text) + '</div>' +
+                  '<div class="task-meta">' + escHtml(formatProjLabel(entry.project, false)) + (entry.project.place ? ' · ' + escHtml(entry.project.place) : '') + '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('') + '</div>';
         }
 
         cockpitLeftoverTag.textContent = openLeftovers.length + ' offen';
         cockpitLeftoverTag.className = 'stage-tag ' + (openLeftovers.length > 0 ? 'is-warn' : '');
         if (openLeftovers.length === 0) {
-          cockpitLeftoverList.innerHTML = '<p class="muted">Kein Werkzeug oder Material auf Baustellen liegen geblieben.</p>';
+          cockpitLeftoverList.innerHTML = '<p class="muted">Kein Werkzeug liegen geblieben und keine Bus-/Werkzeug-Hinweise offen.</p>';
         } else {
-          cockpitLeftoverList.innerHTML = '<div class="task-list">' + openLeftovers.map((entry) => (
-            '<div class="task-row">' +
-              '<button class="task-check" type="button" aria-label="Eingesammelt" data-cockpit-toggle="leftover" data-proj="' + escHtml(entry.project.id) + '" data-item="' + escHtml(entry.item.id) + '"></button>' +
-              '<div class="task-body" data-open-proj="' + escHtml(entry.project.id) + '" style="cursor:pointer;">' +
-                '<div class="task-text">' + escHtml(entry.item.text) + '</div>' +
-                '<div class="task-meta">' + escHtml(entry.project.name) + (entry.project.place ? ' · ' + escHtml(entry.project.place) : '') + '</div>' +
-              '</div>' +
-            '</div>'
-          )).join('') + '</div>';
+          cockpitLeftoverList.innerHTML = '<div class="task-list">' + openLeftovers.map((entry) => {
+            if (entry.general) {
+              return (
+                '<div class="task-row">' +
+                  '<button class="task-check" type="button" aria-label="Erledigt" data-cockpit-toggle="leftover" data-proj="__general__" data-item="' + escHtml(entry.item.id) + '"></button>' +
+                  '<div class="task-body">' +
+                    '<div class="task-text">' + escHtml(entry.item.text) + '</div>' +
+                    '<div class="task-meta"><span class="general-pill">🔧 Allgemein / Bus &amp; Werkzeug</span></div>' +
+                  '</div>' +
+                  '<button class="task-del" type="button" aria-label="Löschen" data-cockpit-del="leftover" data-item="' + escHtml(entry.item.id) + '">&times;</button>' +
+                '</div>'
+              );
+            }
+            return (
+              '<div class="task-row">' +
+                '<button class="task-check" type="button" aria-label="Eingesammelt" data-cockpit-toggle="leftover" data-proj="' + escHtml(entry.project.id) + '" data-item="' + escHtml(entry.item.id) + '"></button>' +
+                '<div class="task-body" data-open-proj="' + escHtml(entry.project.id) + '" style="cursor:pointer;">' +
+                  '<div class="task-text">' + escHtml(entry.item.text) + '</div>' +
+                  '<div class="task-meta">' + escHtml(formatProjLabel(entry.project, false)) + (entry.project.place ? ' · ' + escHtml(entry.project.place) : '') + '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('') + '</div>';
         }
       }
 
@@ -5923,7 +6800,7 @@
           if (rec && Array.isArray(rec.entries) && rec.entries.length > 0) {
             const first = rec.entries[0];
             const firstProj = first.projectId ? getProjectById(first.projectId) : null;
-            const firstName = firstProj ? firstProj.name : (first.projectName || first.task || 'Baustelle');
+            const firstName = firstProj ? formatProjLabel(firstProj, false) : (first.projectName || first.task || 'Baustelle');
             const more = rec.entries.length > 1 ? (' (+' + (rec.entries.length - 1) + ')') : '';
             subLine = firstName + more;
           } else if (holName) {
@@ -6045,7 +6922,7 @@
         if (entries.length > 0) {
           html += entries.map((e) => {
             const proj = e.projectId ? getProjectById(e.projectId) : null;
-            const title = proj ? proj.name : (e.projectName || 'Ohne Baustelle');
+            const title = proj ? formatProjLabel(proj, false) : (e.projectName || 'Ohne Baustelle');
             const place = e.place || (proj ? proj.place : '');
             const subParts = [place, e.task].filter(Boolean).join(' · ');
             const jumpBtn = proj
@@ -6925,7 +7802,7 @@
           if (rec && Array.isArray(rec.entries) && rec.entries.length > 0) {
             rec.entries.forEach((e) => {
               const p = e.projectId ? getProjectById(e.projectId) : null;
-              const nm = p ? p.name : (e.projectName || e.place || '');
+              const nm = p ? formatProjLabel(p, false) : (e.projectName || e.place || '');
               const txt = [nm, e.task].filter(Boolean).join(': ');
               if (txt) subParts.push(txt);
             });
@@ -7121,6 +7998,7 @@
       }
 
       function closeDayEditor() {
+        stopActiveVoice(true);
         dayEditorModal.classList.add('hidden');
         deDateIso = null;
         deCreateProjForRowIdx = null;
@@ -7201,7 +8079,7 @@
             list.forEach((p) => {
               const sel = (p.id === selectedId) ? ' selected' : '';
               html += '<option value="' + escHtml(p.id) + '"' + sel + '>' +
-                escHtml(p.name) + (p.place ? ' (' + escHtml(p.place) + ')' : '') +
+                escHtml(formatProjLabel(p, true)) +
               '</option>';
             });
             html += '</optgroup>';
@@ -7259,7 +8137,10 @@
                 '</div>' +
                 '<div>' +
                   '<label class="field-label">Kurze Tätigkeit</label>' +
-                  '<input class="input" type="text" maxlength="80" placeholder="z. B. Lattung, Rinne" value="' + escHtml(row.task || '') + '" data-de-field="task" data-idx="' + idx + '">' +
+                  '<div class="input-mic-wrap">' +
+                    '<input class="input" type="text" maxlength="80" placeholder="z. B. Lattung, Rinne" value="' + escHtml(row.task || '') + '" data-de-field="task" data-idx="' + idx + '">' +
+                    '<button class="mic-inline-btn is-compact" type="button" data-voice-row="de-task" data-idx="' + idx + '" aria-label="Tätigkeit diktieren" title="Diktieren">🎤</button>' +
+                  '</div>' +
                 '</div>' +
               '</div>' +
 
@@ -7392,8 +8273,9 @@
         const filtered = appData.projects
           .filter((p) => {
             if (q) {
-              const hay = (p.name + ' ' + (p.place || '') + ' ' + (p.notes || '')).toLowerCase();
-              return hay.includes(q);
+              const tokens = q.split(/\s+/).filter(Boolean);
+              const hay = (p.projectNumber || '') + ' ' + normalizeProjNumDigits(p.projectNumber) + ' ' + p.name + ' ' + (p.place || '') + ' ' + (p.notes || '');
+              return textMatchesTokens(hay, tokens);
             }
             return p.status === projectFilter;
           })
@@ -7448,7 +8330,7 @@
             '<article class="project-card ' + statusClass + '" data-open-proj="' + escHtml(p.id) + '">' +
               '<div class="project-top">' +
                 '<div style="min-width:0;">' +
-                  '<h3 class="project-name">' + escHtml(p.name) + '</h3>' +
+                  '<h3 class="project-name">' + formatProjNumHtml(p) + escHtml(p.name) + '</h3>' +
                   '<div class="project-place">' + (p.place ? escHtml(p.place) : 'Ohne Ort') + '</div>' +
                 '</div>' +
                 '<span class="stage-tag ' + (p.status === 'office_open' ? 'is-warn' : (p.status === 'done' ? 'is-live' : 'is-copper')) + '">' + escHtml(getStatusLabel(p.status)) + '</span>' +
@@ -7465,7 +8347,7 @@
           closeDetailModal();
           return;
         }
-        detailTitle.textContent = p.name;
+        detailTitle.textContent = formatProjLabel(p, false);
         detailSubtitle.textContent = (p.place ? p.place + ' · ' : '') + getStatusLabel(p.status) + ' · ' + getDocsLabel(p.requiredDocs);
 
         const missingDocs = getMissingDocs(p);
@@ -7544,6 +8426,7 @@
             '</div>' +
             '<div class="inline-add" style="margin-bottom: 10px;">' +
               '<input class="input" id="detailPackInput" type="text" placeholder="Material / Kleinteile für morgen…" autocomplete="off">' +
+              '<button class="mic-inline-btn" type="button" data-voice-target="detailPackInput" data-voice-mode="smart" aria-label="Mitnehmen diktieren" title="Diktieren">🎤</button>' +
               '<button class="btn btn-primary" id="btnDetailAddPack" type="button">+</button>' +
             '</div>' +
             packHtml +
@@ -7556,6 +8439,7 @@
             '</div>' +
             '<div class="inline-add" style="margin-bottom: 10px;">' +
               '<input class="input" id="detailLeftoverInput" type="text" placeholder="z. B. Kabeltrommel, Leiter, Zange…" autocomplete="off">' +
+              '<button class="mic-inline-btn" type="button" data-voice-target="detailLeftoverInput" data-voice-mode="smart" aria-label="Liegenbleiber diktieren" title="Diktieren">🎤</button>' +
               '<button class="btn btn-primary" id="btnDetailAddLeftover" type="button">+</button>' +
             '</div>' +
             leftoverHtml +
@@ -7579,6 +8463,9 @@
             '<div class="btn-row" style="margin-top: 10px;">' +
               '<button class="btn btn-sm" id="btnDetailNewJobSheet" type="button">+ Regieblatt</button>' +
               '<button class="btn btn-sm" id="btnDetailNewMeasure" type="button">+ Aufmaß</button>' +
+            '</div>' +
+            '<div style="margin-top: 8px;">' +
+              '<button class="btn btn-primary btn-sm" id="btnDetailSummary" type="button" style="width:100%;">📊 Zusammenfassung &amp; A4-PDF</button>' +
             '</div>' +
           '</div>' +
 
@@ -7645,9 +8532,11 @@
             if (jobFilterMode === 'submitted' && !j.submittedAt) return false;
             if (q) {
               const proj = j.projectId ? getProjectById(j.projectId) : null;
+              const pNum = proj ? (proj.projectNumber || '') : '';
               const pName = proj ? proj.name : (j.projectName || '');
-              const hay = (pName + ' ' + (j.place || '') + ' ' + (j.subject || '') + ' ' + (j.workText || '') + ' ' + (j.number || '')).toLowerCase();
-              return hay.includes(q);
+              const tokens = q.split(/\s+/).filter(Boolean);
+              const hay = pNum + ' ' + normalizeProjNumDigits(pNum) + ' ' + pName + ' ' + (j.place || '') + ' ' + (j.subject || '') + ' ' + (j.workText || '') + ' ' + (j.number || '');
+              return textMatchesTokens(hay, tokens);
             }
             return true;
           })
@@ -7672,7 +8561,7 @@
 
         jobSheetListContainer.innerHTML = list.map((j) => {
           const proj = j.projectId ? getProjectById(j.projectId) : null;
-          const pName = proj ? proj.name : (j.projectName || 'Ohne Baustelle');
+          const pName = proj ? formatProjLabel(proj, false) : (j.projectName || 'Ohne Baustelle');
           const place = j.place || (proj ? proj.place : '');
           const typeLbl = JOB_TYPE_LABELS[j.type] || 'Regiebericht';
           const totH = computeJobTeamHours(j.teamHours);
@@ -7715,12 +8604,7 @@
 
       // ---- REGIEBLATT EDITOR MODAL ----
       function stopJsDictation() {
-        if (jsRecognition) {
-          try { jsRecognition.stop(); } catch (err) { /* ignore */ }
-        }
-        jsListening = false;
-        btnJsDictate.classList.remove('is-listening');
-        btnJsDictate.textContent = '🎤 Diktieren';
+        stopActiveVoice(true);
       }
 
       function suggestNextJobNumber() {
@@ -7795,11 +8679,14 @@
           )).join('');
           return (
             '<div class="js-row-card">' +
-              '<div class="js-mat-grid">' +
+              '<div class="js-mat-card-top">' +
                 '<input class="input" type="text" inputmode="decimal" placeholder="Menge" value="' + escHtml(row.qty === '' ? '' : row.qty) + '" data-js-mfield="qty" data-idx="' + idx + '">' +
                 '<select class="select" data-js-mfield="unit" data-idx="' + idx + '">' + unitOpts + '</select>' +
-                '<input class="input" type="text" maxlength="80" placeholder="Material / Gerät" value="' + escHtml(row.name || '') + '" data-js-mfield="name" data-idx="' + idx + '">' +
                 '<button class="task-del" type="button" aria-label="Entfernen" data-js-mdel="' + idx + '">&times;</button>' +
+              '</div>' +
+              '<div class="js-mat-card-bot">' +
+                '<input class="input" type="text" maxlength="80" placeholder="Material / Gerät" value="' + escHtml(row.name || '') + '" data-js-mfield="name" data-idx="' + idx + '">' +
+                '<button class="mic-inline-btn is-compact" type="button" data-voice-row="js-mat" data-idx="' + idx + '" aria-label="Material diktieren" title="Diktieren">🎤</button>' +
               '</div>' +
             '</div>'
           );
@@ -7961,52 +8848,12 @@
       }
 
       function toggleJsDictation() {
-        if (jsListening) {
-          stopJsDictation();
-          return;
-        }
-        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRec) {
-          showToast('Spracheingabe hier nicht aktiv – bitte Tastatur-Mikrofon nutzen');
-          jsWorkText.focus();
-          return;
-        }
-        try {
-          const rec = new SpeechRec();
-          rec.lang = 'de-DE';
-          rec.continuous = false;
-          rec.interimResults = false;
-          jsRecognition = rec;
-          jsListening = true;
-          btnJsDictate.classList.add('is-listening');
-          btnJsDictate.textContent = '⏹ Stopp';
-          jsMicStatus.textContent = 'Höre zu… einfach deutlich sprechen.';
-
-          rec.onresult = (ev) => {
-            let transcript = '';
-            for (let i = ev.resultIndex; i < ev.results.length; i++) {
-              if (ev.results[i][0]) transcript += ev.results[i][0].transcript;
-            }
-            transcript = transcript.trim();
-            if (transcript) {
-              const cur = jsWorkText.value.trim();
-              jsWorkText.value = cur ? (cur + (cur.endsWith('.') ? '\n' : ' ') + transcript) : transcript;
-              showToast('Text übernommen ✓');
-            }
-          };
-          rec.onerror = () => {
-            jsMicStatus.textContent = 'Spracherkennung abgebrochen – Tipp: Tastatur-Mikrofon funktioniert auch offline.';
-            stopJsDictation();
-          };
-          rec.onend = () => {
-            jsMicStatus.textContent = 'Tipp: Mikrofon-Button nutzt Spracheingabe (oder Tastatur-Mikrofon offline).';
-            stopJsDictation();
-          };
-          rec.start();
-        } catch (err) {
-          stopJsDictation();
-          showToast('Mikrofon konnte nicht gestartet werden');
-        }
+        startVoiceInput(btnJsDictate, jsWorkText, {
+          mode: 'append',
+          wideLabel: true,
+          statusEl: jsMicStatus,
+          defaultStatus: 'Tipp: Mikrofon-Button nutzt Spracheingabe (oder Tastatur-Mikrofon offline).'
+        });
       }
 
       function pullHoursFromCalendarIntoJs() {
@@ -8104,7 +8951,7 @@
           : { line1: '', line2: '', line3: '', line4: '' };
         const employeeName = String((appData.settings && appData.settings.employeeName) || '').trim();
         const proj = sheet.projectId ? getProjectById(sheet.projectId) : null;
-        const projName = proj ? proj.name : (sheet.projectName || '—');
+        const projName = formatProjPdfName(proj, sheet.projectName);
         const projPlace = sheet.place || (proj ? proj.place : '');
         const typeTitle = JOB_TYPE_LABELS[sheet.type] || 'Regiebericht';
 
@@ -8635,7 +9482,7 @@
         const customTitle = scanTitleInput.value.trim();
         const headerParts = [
           customTitle,
-          selProj ? (selProj.name + (selProj.place ? (' (' + selProj.place + ')') : '')) : ''
+          selProj ? formatProjLabel(selProj, true) : ''
         ].filter(Boolean);
         const headerText = headerParts.join(' · ');
         const hasHeader = Boolean(headerText);
@@ -9040,10 +9887,12 @@
             if (measureFilterMode === 'submitted' && !m.submittedAt) return false;
             if (q) {
               const proj = m.projectId ? getProjectById(m.projectId) : null;
+              const pNum = proj ? (proj.projectNumber || '') : '';
               const pName = proj ? proj.name : (m.projectName || '');
               const posTxt = (m.items || []).map((x) => x.name || '').join(' ');
-              const hay = (pName + ' ' + (m.place || '') + ' ' + (m.title || '') + ' ' + (m.number || '') + ' ' + posTxt).toLowerCase();
-              return hay.includes(q);
+              const tokens = q.split(/\s+/).filter(Boolean);
+              const hay = pNum + ' ' + normalizeProjNumDigits(pNum) + ' ' + pName + ' ' + (m.place || '') + ' ' + (m.title || '') + ' ' + (m.number || '') + ' ' + posTxt;
+              return textMatchesTokens(hay, tokens);
             }
             return true;
           })
@@ -9068,7 +9917,7 @@
 
         measureListContainer.innerHTML = list.map((m) => {
           const proj = m.projectId ? getProjectById(m.projectId) : null;
-          const pName = proj ? proj.name : (m.projectName || 'Ohne Baustelle');
+          const pName = proj ? formatProjLabel(proj, false) : (m.projectName || 'Ohne Baustelle');
           const place = m.place || (proj ? proj.place : '');
           const tot = computeMeasureTotals(m.items || []);
           const tmplLbl = (m.sketch && m.sketch.template && m.sketch.template !== 'none' && AM_SKETCH_META[m.sketch.template])
@@ -9739,6 +10588,7 @@
       }
 
       function closeMeasureModal() {
+        stopActiveVoice(true);
         measureModal.classList.add('hidden');
         editingMeasureId = null;
         amCreateProjReturn = false;
@@ -9837,7 +10687,7 @@
           : { line1: '', line2: '', line3: '', line4: '' };
         const employeeName = String((appData.settings && appData.settings.employeeName) || '').trim();
         const proj = measure.projectId ? getProjectById(measure.projectId) : null;
-        const projName = proj ? proj.name : (measure.projectName || '—');
+        const projName = formatProjPdfName(proj, measure.projectName);
         const projPlace = measure.place || (proj ? proj.place : '');
         const totals = computeMeasureTotals(measure.items || []);
 
@@ -11260,7 +12110,7 @@
           pctx.fillStyle = '#666666';
           pctx.font = '400 19px ' + sans;
           pctx.textAlign = 'left';
-          pctx.fillText('DachLog v1.0 · Privates Monats-Prüfblatt (100 % lokal erstellt)', mL, H - 46);
+          pctx.fillText('DachLog v1.1 · Privates Monats-Prüfblatt (100 % lokal erstellt)', mL, H - 46);
           pctx.textAlign = 'right';
           pctx.fillText('Seite ' + (idx + 1) + ' / ' + pages.length, W - mR, H - 46);
         });
@@ -11422,7 +12272,7 @@
         btnQuickLock.classList.toggle('hidden', !hasPin);
 
         diagLastBackup.textContent = appData.settings.lastBackupAt
-          ? formatDateDE(appData.settings.lastBackupAt)
+          ? formatTimestampDE(appData.settings.lastBackupAt, true)
           : 'Noch keins';
         diagProjectCount.textContent = String(appData.projects.length);
         diagDayCount.textContent = String(appData.timeEntries.length);
@@ -11447,6 +12297,8 @@
           !measureModal.classList.contains('hidden') ||
           !projectFormModal.classList.contains('hidden') ||
           !projectDetailModal.classList.contains('hidden') ||
+          !globalSearchModal.classList.contains('hidden') ||
+          !projectSummaryModal.classList.contains('hidden') ||
           !pinOverlay.classList.contains('hidden')
         );
       }
@@ -11457,10 +12309,20 @@
         });
       }
 
+      function clearProjDupWarning() {
+        projDupBypassKey = '';
+        if (projDupWarnBox) {
+          projDupWarnBox.innerHTML = '';
+          projDupWarnBox.classList.add('hidden');
+        }
+      }
+
       function openProjectForm(project) {
+        clearProjDupWarning();
         if (project) {
           editingProjectId = project.id;
           projectFormTitle.textContent = 'Baustelle bearbeiten';
+          projNumberInput.value = normalizeProjectNumber(project.projectNumber);
           projNameInput.value = project.name || '';
           projPlaceInput.value = project.place || '';
           formSelectedStatus = project.status || 'active';
@@ -11469,6 +12331,7 @@
         } else {
           editingProjectId = null;
           projectFormTitle.textContent = 'Neue Baustelle';
+          projNumberInput.value = suggestNextProjectNumber();
           projNameInput.value = '';
           projPlaceInput.value = '';
           formSelectedStatus = 'active';
@@ -11482,6 +12345,8 @@
       }
 
       function closeProjectForm() {
+        stopActiveVoice(true);
+        clearProjDupWarning();
         projectFormModal.classList.add('hidden');
         editingProjectId = null;
         deCreateProjForRowIdx = null;
@@ -11498,11 +12363,47 @@
       }
 
       function closeDetailModal() {
+        stopActiveVoice(true);
         projectDetailModal.classList.add('hidden');
         openDetailProjectId = null;
       }
 
-      function saveProjectFromForm() {
+      function applyProjectToCallerOrOpen(proj) {
+        const returnRowIdx = deCreateProjForRowIdx;
+        const returnToJs = jsCreateProjReturn;
+        const returnToAm = amCreateProjReturn;
+        closeProjectForm();
+
+        if (returnRowIdx !== null && deRows[returnRowIdx] && !dayEditorModal.classList.contains('hidden')) {
+          deRows[returnRowIdx].projectId = proj.id;
+          deRows[returnRowIdx].projectName = proj.name;
+          deRows[returnRowIdx].place = proj.place || '';
+          renderDayEditorRows();
+          renderAll();
+          showToast('Baustelle „' + formatProjLabel(proj, false) + '“ übernommen');
+        } else if (returnToJs && !jobSheetModal.classList.contains('hidden')) {
+          jsProjectSelect.innerHTML = buildProjectSelectOptions(proj.id);
+          jsProjectSelect.value = proj.id;
+          jsProjectNameInput.value = proj.name;
+          jsPlaceInput.value = proj.place || '';
+          syncJobSheetProjectUI();
+          renderAll();
+          showToast('Baustelle „' + formatProjLabel(proj, false) + '“ übernommen');
+        } else if (returnToAm && !measureModal.classList.contains('hidden')) {
+          amProjectSelect.innerHTML = buildProjectSelectOptions(proj.id);
+          amProjectSelect.value = proj.id;
+          amProjectNameInput.value = proj.name;
+          amPlaceInput.value = proj.place || '';
+          syncMeasureProjectUI();
+          renderAll();
+          showToast('Baustelle „' + formatProjLabel(proj, false) + '“ übernommen');
+        } else {
+          openDetailModal(proj.id);
+        }
+      }
+
+      function saveProjectFromForm(forceNewDuplicate) {
+        const projNumber = normalizeProjectNumber(projNumberInput.value);
         const name = projNameInput.value.trim();
         const place = projPlaceInput.value.trim();
         const notes = projNotesInput.value.trim();
@@ -11513,10 +12414,54 @@
           return;
         }
 
+        // Weiche Prüfung auf doppelte Projektnummer (nur Hinweis, blockiert nicht)
+        if (projNumber) {
+          const numKey = projNumber.toLowerCase();
+          const clash = appData.projects.find((x) => (
+            x.id !== editingProjectId &&
+            normalizeProjectNumber(x.projectNumber).toLowerCase() === numKey
+          ));
+          if (clash) {
+            const okNum = window.confirm(
+              'Hinweis: Projektnummer #' + projNumber + ' ist bereits bei „' + clash.name + '“ vergeben.\n\nTrotzdem speichern?'
+            );
+            if (!okNum) {
+              projNumberInput.focus();
+              return;
+            }
+          }
+        }
+
+        // Duplikat-Warnung beim Neuanlegen, falls Name/Ort schon existiert
+        const dupKey = normalizeGermanBasic(name) + '|' + normalizeGermanBasic(place);
+        if (!editingProjectId && !forceNewDuplicate && projDupBypassKey !== dupKey) {
+          const dups = findDuplicateProjects(name, place, null);
+          if (dups.length > 0) {
+            const rowsHtml = dups.slice(0, 4).map((d) => (
+              '<div class="dup-item-row">' +
+                '<div style="min-width:0;">' +
+                  '<div class="task-text">' + formatProjNumHtml(d) + escHtml(d.name) + '</div>' +
+                  '<div class="task-meta">' + (d.place ? escHtml(d.place) + ' · ' : '') + escHtml(getStatusLabel(d.status)) + '</div>' +
+                '</div>' +
+                '<button class="btn btn-sm btn-primary" type="button" data-dup-open="' + escHtml(d.id) + '">Bestehende öffnen</button>' +
+              '</div>'
+            )).join('');
+            projDupWarnBox.innerHTML =
+              '<div class="dup-warn-title">Ähnliche Baustelle existiert bereits (' + dups.length + ')</div>' +
+              rowsHtml +
+              '<button class="btn btn-sm" type="button" id="btnDupForceNew" style="width:100%; margin-top:4px;">Als neues Projekt ' +
+                (projNumber ? ('(#' + escHtml(projNumber) + ') ') : '') + 'anlegen</button>';
+            projDupWarnBox.classList.remove('hidden');
+            projDupWarnBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+          }
+        }
+
         const now = new Date().toISOString();
         if (editingProjectId) {
           const existing = getProjectById(editingProjectId);
           if (existing) {
+            existing.projectNumber = projNumber;
             existing.name = name;
             existing.place = place;
             existing.status = formSelectedStatus;
@@ -11534,6 +12479,7 @@
         } else {
           const newProj = {
             id: makeId('proj'),
+            projectNumber: projNumber,
             name: name,
             place: place,
             status: formSelectedStatus,
@@ -11563,7 +12509,7 @@
             deRows[returnRowIdx].place = newProj.place;
             renderDayEditorRows();
             renderAll();
-            showToast('Baustelle „' + name + '“ übernommen');
+            showToast('Baustelle „' + formatProjLabel(newProj, false) + '“ übernommen');
           } else if (returnToJs && !jobSheetModal.classList.contains('hidden')) {
             jsProjectSelect.innerHTML = buildProjectSelectOptions(newProj.id);
             jsProjectSelect.value = newProj.id;
@@ -11571,7 +12517,7 @@
             jsPlaceInput.value = newProj.place || '';
             syncJobSheetProjectUI();
             renderAll();
-            showToast('Baustelle „' + name + '“ übernommen');
+            showToast('Baustelle „' + formatProjLabel(newProj, false) + '“ übernommen');
           } else if (returnToAm && !measureModal.classList.contains('hidden')) {
             amProjectSelect.innerHTML = buildProjectSelectOptions(newProj.id);
             amProjectSelect.value = newProj.id;
@@ -11579,12 +12525,12 @@
             amPlaceInput.value = newProj.place || '';
             syncMeasureProjectUI();
             renderAll();
-            showToast('Baustelle „' + name + '“ übernommen');
+            showToast('Baustelle „' + formatProjLabel(newProj, false) + '“ übernommen');
           } else {
             projectFilter = newProj.status;
             renderAll();
             setActiveTab(2, false);
-            showToast('Baustelle „' + name + '“ angelegt');
+            showToast('Baustelle „' + formatProjLabel(newProj, false) + '“ angelegt');
           }
         }
       }
@@ -11623,6 +12569,7 @@
       }
 
       function openPinOverlay(mode) {
+        stopActiveVoice(true);
         pinMode = mode;
         pinBuffer = '';
         if (mode !== 'setup_2') pinTempFirst = '';
@@ -11691,10 +12638,14 @@
       // BACKUP EXPORT / IMPORT
       // ============================
       function exportLocalBackup() {
+        const nowIso = new Date().toISOString();
+        appData.settings.lastBackupAt = nowIso;
+        saveAppData();
+
         const payload = {
           app: 'DachLog',
-          version: '1.0',
-          exportedAt: new Date().toISOString(),
+          version: '1.1',
+          exportedAt: nowIso,
           ui: uiState,
           data: appData
         };
@@ -11708,10 +12659,8 @@
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-        appData.settings.lastBackupAt = new Date().toISOString();
-        saveAppData();
         renderAll();
-        showToast('Backup-Datei gespeichert');
+        showToast('Backup-Datei gespeichert ✓');
       }
 
       function handleBackupFileSelected(file) {
@@ -11731,9 +12680,13 @@
             const payCount = Array.isArray(parsed.data.payrollChecks) ? parsed.data.payrollChecks.length : 0;
             const teamCount = (parsed.data.settings && Array.isArray(parsed.data.settings.team))
               ? parsed.data.settings.team.length : 0;
+            const genCount =
+              (Array.isArray(parsed.data.generalPackList) ? parsed.data.generalPackList.length : 0) +
+              (Array.isArray(parsed.data.generalLeftovers) ? parsed.data.generalLeftovers.length : 0);
             const ok = window.confirm(
-              'Backup vom ' + formatDateDE(parsed.exportedAt) + ' laden?\n' +
-              'Enthält ' + projCount + ' Baustellen, ' + dayCount + ' Tageinträge, ' + jobCount + ' Regieblätter, ' + msCount + ' Aufmaße, ' + payCount + ' Lohn-Abgleiche und ' + teamCount + ' Team-Kürzel.\n\n' +
+              'Backup vom ' + formatTimestampDE(parsed.exportedAt, true) + ' laden?\n' +
+              'Enthält ' + projCount + ' Baustellen, ' + dayCount + ' Tageinträge, ' + jobCount + ' Regieblätter, ' + msCount + ' Aufmaße, ' + payCount + ' Lohn-Abgleiche, ' + teamCount + ' Team-Kürzel' +
+              (genCount > 0 ? (' und ' + genCount + ' Bus-/Werkzeug-Punkte') : '') + '.\n\n' +
               'Aktuelle Daten auf diesem Gerät werden dadurch ersetzt.'
             );
             if (!ok) return;
@@ -11794,6 +12747,9 @@
         if (lohnViewMode === 'payroll' && !silent) {
           const mData = computePayrollMonthData(payYear, payMonth);
           renderPayrollLiveComparison(mData, readPayrollDraftFromInputs());
+        }
+        if (currentSummaryState && !projectSummaryModal.classList.contains('hidden') && !silent) {
+          renderProjectSummaryModal();
         }
         saveUiState();
         if (!silent) {
@@ -12035,12 +12991,90 @@
         setActiveTab(2, false);
       });
 
+      function addCockpitQuickItem(kind) {
+        stopActiveVoice(true);
+        const isPack = kind === 'pack';
+        const selEl = isPack ? cockpitPackQuickProj : cockpitLeftoverQuickProj;
+        const inpEl = isPack ? cockpitPackQuickInput : cockpitLeftoverQuickInput;
+        const txt = inpEl ? inpEl.value.trim() : '';
+        if (!txt) {
+          showToast('Bitte kurz eingeben oder diktieren');
+          if (inpEl) inpEl.focus();
+          return;
+        }
+        const targetVal = selEl ? selEl.value : '__general__';
+        const nowIso = new Date().toISOString();
+        if (!targetVal || targetVal === '__general__') {
+          if (isPack) {
+            appData.generalPackList = appData.generalPackList || [];
+            appData.generalPackList.unshift({ id: makeId('gp'), text: txt, done: false, createdAt: nowIso });
+          } else {
+            appData.generalLeftovers = appData.generalLeftovers || [];
+            appData.generalLeftovers.unshift({ id: makeId('gl'), text: txt, done: false, createdAt: nowIso });
+          }
+        } else {
+          const p = getProjectById(targetVal);
+          if (!p) return;
+          if (isPack) {
+            p.packList = p.packList || [];
+            p.packList.unshift({ id: makeId('pk'), text: txt, done: false, createdAt: nowIso });
+          } else {
+            p.leftovers = p.leftovers || [];
+            p.leftovers.unshift({ id: makeId('lo'), text: txt, done: false, createdAt: nowIso });
+          }
+          p.updatedAt = nowIso;
+        }
+        inpEl.value = '';
+        saveAppData();
+        renderAll();
+        showToast(isPack ? 'Auf Belade-Liste gesetzt ✓' : 'Eingetragen ✓');
+      }
+
+      btnCockpitQuickPackAdd.addEventListener('click', () => addCockpitQuickItem('pack'));
+      btnCockpitQuickLeftoverAdd.addEventListener('click', () => addCockpitQuickItem('leftover'));
+      cockpitPackQuickInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addCockpitQuickItem('pack'); }
+      });
+      cockpitLeftoverQuickInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addCockpitQuickItem('leftover'); }
+      });
+
       document.getElementById('panel-cockpit').addEventListener('click', (e) => {
+        if (e.target.closest('#btnToggleCockpitAllActive')) {
+          cockpitShowAllActive = !cockpitShowAllActive;
+          renderCockpit();
+          return;
+        }
+        const delGenBtn = e.target.closest('[data-cockpit-del]');
+        if (delGenBtn) {
+          const kind = delGenBtn.getAttribute('data-cockpit-del');
+          const itemId = delGenBtn.getAttribute('data-item');
+          if (kind === 'pack') {
+            appData.generalPackList = (appData.generalPackList || []).filter((x) => x.id !== itemId);
+          } else {
+            appData.generalLeftovers = (appData.generalLeftovers || []).filter((x) => x.id !== itemId);
+          }
+          saveAppData();
+          renderAll();
+          showToast('Eintrag entfernt');
+          return;
+        }
         const toggleBtn = e.target.closest('[data-cockpit-toggle]');
         if (toggleBtn) {
           const kind = toggleBtn.getAttribute('data-cockpit-toggle');
           const projId = toggleBtn.getAttribute('data-proj');
           const itemId = toggleBtn.getAttribute('data-item');
+          if (projId === '__general__') {
+            const list = kind === 'pack' ? appData.generalPackList : appData.generalLeftovers;
+            const item = (list || []).find((x) => x.id === itemId);
+            if (item) {
+              item.done = true;
+              saveAppData();
+              renderAll();
+              showToast(kind === 'pack' ? 'Eingeladen ✓' : 'Erledigt ✓');
+            }
+            return;
+          }
           const p = getProjectById(projId);
           if (!p) return;
           const list = kind === 'pack' ? p.packList : p.leftovers;
@@ -12370,7 +13404,22 @@
         syncChoiceGroup(projDocsChoices, formSelectedDocs);
       });
 
-      btnSaveProjectForm.addEventListener('click', saveProjectFromForm);
+      btnSaveProjectForm.addEventListener('click', () => saveProjectFromForm(false));
+      projNumberInput.addEventListener('input', clearProjDupWarning);
+      projNameInput.addEventListener('input', clearProjDupWarning);
+      projPlaceInput.addEventListener('input', clearProjDupWarning);
+      projDupWarnBox.addEventListener('click', (e) => {
+        const openDup = e.target.closest('[data-dup-open]');
+        if (openDup) {
+          const existing = getProjectById(openDup.getAttribute('data-dup-open'));
+          if (existing) applyProjectToCallerOrOpen(existing);
+          return;
+        }
+        if (e.target.closest('#btnDupForceNew')) {
+          projDupBypassKey = normalizeGermanBasic(projNameInput.value) + '|' + normalizeGermanBasic(projPlaceInput.value);
+          saveProjectFromForm(true);
+        }
+      });
 
       // Project Detail Modal Events
       btnCloseDetailModal.addEventListener('click', closeDetailModal);
@@ -12424,6 +13473,7 @@
         }
 
         if (e.target.closest('#btnDetailAddPack')) {
+          stopActiveVoice(true);
           const inp = document.getElementById('detailPackInput');
           const txt = inp ? inp.value.trim() : '';
           if (!txt) return;
@@ -12437,6 +13487,7 @@
         }
 
         if (e.target.closest('#btnDetailAddLeftover')) {
+          stopActiveVoice(true);
           const inp = document.getElementById('detailLeftoverInput');
           const txt = inp ? inp.value.trim() : '';
           if (!txt) return;
@@ -12498,6 +13549,13 @@
           renderAufmassSection();
           setActiveTab(3, false);
           openMeasureModal(null, pid);
+          return;
+        }
+
+        if (e.target.closest('#btnDetailSummary')) {
+          const pid = p.id;
+          closeDetailModal();
+          openProjectSummary([pid], false, '');
           return;
         }
 
@@ -13456,6 +14514,1537 @@
       window.addEventListener('online', updateDiagnostics);
       window.addEventListener('offline', updateDiagnostics);
 
+      // ============================================================
+      // v1.1 MODUL A: ZENTRALE SPRACHEINGABE (🎤) & AUFMASS-DIKTAT
+      // ============================================================
+      function stopActiveVoice(silent) {
+        if (activeVoiceRec) {
+          const r = activeVoiceRec;
+          activeVoiceRec = null;
+          try { r.stop(); } catch (err) { /* ignore */ }
+        }
+        if (activeVoiceBtn) {
+          activeVoiceBtn.classList.remove('is-listening');
+          if (activeVoiceBtn.dataset && activeVoiceBtn.dataset.micOrigHtml !== undefined) {
+            activeVoiceBtn.innerHTML = activeVoiceBtn.dataset.micOrigHtml;
+          }
+          activeVoiceBtn = null;
+        }
+        jsListening = false;
+        jsRecognition = null;
+      }
+
+      function startVoiceInput(btn, targetInput, opts) {
+        const options = opts || {};
+        if (activeVoiceBtn && activeVoiceBtn === btn) {
+          stopActiveVoice(false);
+          if (options.statusEl && options.defaultStatus) {
+            options.statusEl.textContent = options.defaultStatus;
+          }
+          return;
+        }
+        stopActiveVoice(true);
+
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          if (targetInput && typeof targetInput.focus === 'function') targetInput.focus();
+          showToast('Offline-Tipp: Nutze das Mikrofon auf deiner Tastatur 🎤');
+          if (options.statusEl) {
+            options.statusEl.textContent = 'Browser-Spracheingabe offline nicht verfügbar – Tastatur-Mikrofon funktioniert immer.';
+          }
+          return;
+        }
+
+        try {
+          const rec = new SpeechRec();
+          rec.lang = 'de-DE';
+          rec.continuous = false;
+          rec.interimResults = false;
+
+          activeVoiceRec = rec;
+          activeVoiceBtn = btn;
+          if (btn) {
+            if (btn.dataset.micOrigHtml === undefined) {
+              btn.dataset.micOrigHtml = btn.innerHTML;
+            }
+            btn.classList.add('is-listening');
+            btn.innerHTML = options.wideLabel ? '⏹ Stopp' : '⏹';
+          }
+          if (options.statusEl) {
+            options.statusEl.textContent = 'Höre zu… einfach deutlich sprechen.';
+          }
+
+          rec.onresult = (ev) => {
+            let transcript = '';
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+              if (ev.results[i] && ev.results[i][0]) {
+                transcript += ev.results[i][0].transcript;
+              }
+            }
+            transcript = transcript.trim();
+            if (!transcript) return;
+
+            if (typeof options.onTranscript === 'function') {
+              options.onTranscript(transcript);
+              return;
+            }
+
+            if (targetInput) {
+              const cur = String(targetInput.value || '').trim();
+              const isTextarea = targetInput.tagName === 'TEXTAREA';
+              if (options.mode === 'replace') {
+                targetInput.value = transcript;
+              } else if (options.mode === 'append') {
+                if (!cur) {
+                  targetInput.value = transcript;
+                } else if (isTextarea && /[.!?]$/.test(cur)) {
+                  targetInput.value = cur + '\n' + transcript;
+                } else {
+                  targetInput.value = cur + ' ' + transcript;
+                }
+              } else {
+                targetInput.value = cur ? (cur + ' ' + transcript) : transcript;
+              }
+              targetInput.dispatchEvent(new Event('input', { bubbles: true }));
+              targetInput.dispatchEvent(new Event('change', { bubbles: true }));
+              showToast('Gesprochenes übernommen ✓');
+            }
+          };
+
+          rec.onerror = (ev) => {
+            const code = ev && ev.error ? ev.error : '';
+            if (code === 'not-allowed' || code === 'service-not-allowed') {
+              showToast('Mikrofon-Freigabe prüfen – oder Tastatur-Mikrofon nutzen');
+            } else if (code === 'network') {
+              showToast('Offline: Bitte Tastatur-Mikrofon nutzen 🎤');
+            } else if (code === 'no-speech') {
+              showToast('Nichts erkannt – einfach nochmal tippen');
+            } else if (code !== 'aborted') {
+              showToast('Spracheingabe beendet – Tastatur-Mikrofon geht auch offline');
+            }
+            if (code === 'network' && targetInput && typeof targetInput.focus === 'function') {
+              targetInput.focus();
+            }
+            if (options.statusEl && options.defaultStatus) {
+              options.statusEl.textContent = 'Tipp: Offline funktioniert das Mikrofon deiner Handy-Tastatur zuverlässig.';
+            }
+            stopActiveVoice(true);
+          };
+
+          rec.onend = () => {
+            if (options.statusEl && options.defaultStatus) {
+              options.statusEl.textContent = options.defaultStatus;
+            }
+            stopActiveVoice(true);
+          };
+
+          rec.start();
+        } catch (err) {
+          stopActiveVoice(true);
+          if (targetInput && typeof targetInput.focus === 'function') targetInput.focus();
+          showToast('Offline-Tipp: Tastatur-Mikrofon nutzen 🎤');
+        }
+      }
+
+      // Delegierter Klick-Handler für alle [data-voice-target] und [data-voice-row]
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-voice-target], [data-voice-row]');
+        if (!btn) return;
+        const targetId = btn.getAttribute('data-voice-target');
+        const mode = btn.getAttribute('data-voice-mode') || 'smart';
+        const isWide = btn.classList.contains('btn-mic');
+
+        if (targetId) {
+          const inp = document.getElementById(targetId);
+          if (!inp) return;
+          startVoiceInput(btn, inp, { mode: mode, wideLabel: isWide });
+          return;
+        }
+
+        const rowKind = btn.getAttribute('data-voice-row');
+        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+        if (isNaN(idx)) return;
+        let rowInp = null;
+        if (rowKind === 'de-task') {
+          rowInp = deEntriesList.querySelector('[data-de-field="task"][data-idx="' + idx + '"]');
+        } else if (rowKind === 'js-mat') {
+          rowInp = jsMaterialRows.querySelector('[data-js-mfield="name"][data-idx="' + idx + '"]');
+        }
+        if (rowInp) {
+          startVoiceInput(btn, rowInp, { mode: 'append', wideLabel: false });
+        }
+      });
+
+      // ---- AUFMASS-POSITION PER SPRACHE DIKTIEREN ----
+      function replaceGermanNumberWords(str) {
+        let s = String(str || '');
+        const wordMap = {
+          'dreieinhalb': '3,5', 'zweieinhalb': '2,5', 'eineinhalb': '1,5', 'anderthalb': '1,5', 'einhalb': '0,5',
+          'zwanzig': '20', 'neunzehn': '19', 'achtzehn': '18', 'siebzehn': '17',
+          'sechzehn': '16', 'fünfzehn': '15', 'fuenfzehn': '15', 'vierzehn': '14',
+          'dreizehn': '13', 'zwölf': '12', 'zwoelf': '12', 'elf': '11', 'zehn': '10',
+          'neun': '9', 'acht': '8', 'sieben': '7', 'sechs': '6',
+          'fünf': '5', 'fuenf': '5', 'vier': '4', 'drei': '3',
+          'zwei': '2', 'zwo': '2', 'eins': '1', 'eine': '1', 'einen': '1', 'ein': '1', 'null': '0'
+        };
+        s = s.replace(/\b(\d+)\s*(?:komma|punkt)\s*(\d+)\b/gi, '$1,$2');
+        Object.keys(wordMap).forEach((w) => {
+          const re = new RegExp('(^|[^a-z0-9äöüß])' + w + '(?=$|[^a-z0-9äöüß])', 'gi');
+          s = s.replace(re, '$1' + wordMap[w]);
+        });
+        s = s.replace(/\b(\d+)\s*(?:komma|punkt)\s*(\d+)\b/gi, '$1,$2');
+        s = s.replace(/(\d+)\.(\d+)/g, '$1,$2');
+        return s;
+      }
+
+      function parseDictatedMeasurePosition(rawText) {
+        const normalized = replaceGermanNumberWords(rawText).trim();
+        const low = normalized.toLowerCase();
+
+        const isDeduct = /(?:^|[^a-z0-9äöüß])(abzug|abzüglich|abzueglich|minus|abziehen)(?=$|[^a-z0-9äöüß])/i.test(low);
+        const isPiece = /(?:^|[^a-z0-9äöüß])(stück|stueck|stk\.?|st\.)(?=$|[^a-z0-9äöüß])/i.test(low);
+        const isSqm = /(?:^|[^a-z0-9äöüß])(quadratmeter|m²|m2|qm)(?=$|[^a-z0-9äöüß])/i.test(low);
+        const isTri = /(?:^|[^a-z0-9äöüß])(dreieck|giebeldreieck)(?=$|[^a-z0-9äöüß])/i.test(low);
+        const isTrap = /(?:^|[^a-z0-9äöüß])(trapez)(?=$|[^a-z0-9äöüß])/i.test(low);
+        const isLenElement = /(?:^|[^a-z0-9äöüß])(lfm|laufmeter|laufende\s+meter|traufe|traufen|first|ortgang|ortgänge|grat|grate|kehle|kehlen|dachrinne|rinne|fallrohr|wandanschluss|kappleiste|schneefang|sparren)(?=$|[^a-z0-9äöüß])/i.test(low);
+        const isLenUnit = /(?:^|[^a-z0-9äöüß])(meter|lfm|laufmeter|laufende\s+meter)(?=$|[^a-z0-9äöüß])/i.test(low);
+
+        // 3-Faktor-Multiplikation: z. B. "2 mal 1,14 mal 1,4" -> qty=2, a=1,14, b=1,4
+        const mul3Match = normalized.match(/(\d+(?:,\d+)?)\s*(?:mal|x|×|\*)\s*(\d+(?:,\d+)?)\s*(?:m|meter)?\s*(?:mal|x|×|\*)\s*(\d+(?:,\d+)?)(?:\s*(?:m|meter))?/i);
+        const mulMatch = normalized.match(/(\d+(?:,\d+)?)\s*(?:m|meter)?\s*(?:mal|x|×|\*)\s*(\d+(?:,\d+)?)(?:\s*(?:m|meter))?/i);
+        const allNums = [];
+        const numRe = /\d+(?:,\d+)?/g;
+        let m;
+        while ((m = numRe.exec(normalized)) !== null) {
+          allNums.push(m[0]);
+        }
+
+        let cat = 'area';
+        let mode = 'rect';
+        let qty = '1';
+        let a = '';
+        let b = '';
+        let c = '';
+
+        if (isPiece && !mulMatch && !mul3Match) {
+          cat = 'piece';
+          mode = 'direct';
+          a = allNums[0] || '1';
+        } else if (isTrap && allNums.length >= 3) {
+          cat = isDeduct ? 'deduct' : 'area';
+          mode = 'trap';
+          a = allNums[0];
+          c = allNums[1];
+          b = allNums[2];
+        } else if (mul3Match) {
+          cat = isDeduct ? 'deduct' : 'area';
+          mode = isTri ? 'tri' : 'rect';
+          qty = mul3Match[1];
+          a = mul3Match[2];
+          b = mul3Match[3];
+        } else if (isLenElement && !isSqm && !isDeduct && !isTri && !isTrap && allNums.length >= 1) {
+          // z. B. "2 mal 6,5 Meter Traufe" -> Länge: 2 × 6,50 lfm = 13,00 lfm!
+          cat = 'length';
+          mode = 'direct';
+          if (mulMatch) {
+            qty = mulMatch[1];
+            a = mulMatch[2];
+          } else {
+            a = allNums[0];
+          }
+        } else if (mulMatch) {
+          cat = isDeduct ? 'deduct' : 'area';
+          mode = isTri ? 'tri' : 'rect';
+          a = mulMatch[1];
+          b = mulMatch[2];
+          if (allNums.length >= 3 && allNums[1] === a && allNums[2] === b) {
+            qty = allNums[0];
+          }
+        } else if (isSqm && allNums.length >= 1) {
+          cat = isDeduct ? 'deduct' : 'area';
+          mode = 'direct';
+          a = allNums[0];
+        } else if ((isLenElement || isLenUnit) && allNums.length >= 1) {
+          cat = 'length';
+          mode = 'direct';
+          a = allNums[0];
+        } else if (allNums.length >= 2) {
+          cat = isDeduct ? 'deduct' : 'area';
+          mode = isTri ? 'tri' : 'rect';
+          a = allNums[0];
+          b = allNums[1];
+        } else if (allNums.length === 1) {
+          if (isDeduct) {
+            cat = 'deduct';
+            mode = 'direct';
+            a = allNums[0];
+          } else if (isPiece) {
+            cat = 'piece';
+            mode = 'direct';
+            a = allNums[0];
+          } else {
+            cat = 'length';
+            mode = 'direct';
+            a = allNums[0];
+          }
+        }
+
+        let cleanName = normalized
+          .replace(/(\d+(?:,\d+)?)\s*(?:mal|x|×|\*)\s*(\d+(?:,\d+)?)\s*(?:m|meter)?\s*(?:mal|x|×|\*)\s*(\d+(?:,\d+)?)(?:\s*(?:m|meter))?/gi, ' ')
+          .replace(/(\d+(?:,\d+)?)\s*(?:m²|m2|qm|m|meter|lfm|quadratmeter|stück|stueck|stk\.?|st\.)?\s*(?:mal|x|×|\*)\s*(\d+(?:,\d+)?)(?:\s*(?:m|meter))?/gi, ' ')
+          .replace(/\d+(?:,\d+)?\s*(?:m²|m2|qm|lfm|m\b)?/gi, ' ')
+          .replace(/(?:^|[^a-z0-9äöüß])(abzug|abzüglich|abzueglich|minus|abziehen|stück|stueck|stk\.?|quadratmeter|m²|m2|qm|laufende\s+meter|laufmeter|lfm|meter|mal|und)(?=$|[^a-z0-9äöüß])/gi, ' ')
+          .replace(/[,;:.]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        if (!cleanName) {
+          if (cat === 'deduct') cleanName = 'Abzug';
+          else if (cat === 'piece') cleanName = 'Stück-Position';
+          else if (cat === 'length') cleanName = 'Länge';
+          else cleanName = 'Dachfläche';
+        } else {
+          cleanName = cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
+        }
+
+        return {
+          id: makeId('mp'),
+          cat: cat,
+          name: cleanName.slice(0, 60),
+          mode: mode,
+          qty: qty,
+          a: a,
+          b: b,
+          c: c,
+          note: ''
+        };
+      }
+
+      btnAmDictatePos.addEventListener('click', () => {
+        startVoiceInput(btnAmDictatePos, null, {
+          wideLabel: true,
+          onTranscript: (transcript) => {
+            const item = parseDictatedMeasurePosition(transcript);
+            amItems.push(item);
+            renderMeasurePositions();
+            const catMeta = AM_CAT_META[item.cat] || AM_CAT_META.area;
+            const calc = computeMeasureItem(item);
+            const sign = item.cat === 'deduct' ? '−' : '';
+            const valStr = sign + formatNumDE(calc.abs, item.cat === 'piece' ? 0 : 2) + ' ' + catMeta.unit;
+            showToast('Erkannt: ' + item.name + ' (' + valStr + ') ✓');
+          }
+        });
+      });
+
+      // ============================================================
+      // v1.1 MODUL B: GLOBALE SPRACH- & TEXTSUCHE (🔍 / 🎤 IM HEADER)
+      // ============================================================
+      const SEARCH_FILLER_PHRASES = [
+        /\bsuch\s+mir\b/gi, /\bsuche\s+mir\b/gi, /\bsuch\s+nach\b/gi, /\bsuche\s+nach\b/gi,
+        /\bzeig\s+mir\b/gi, /\bzeige\s+mir\b/gi, /\bmach\s+mir\b/gi, /\berstell\s+mir\b/gi,
+        /\berstelle\s+mir\b/gi, /\bgib\s+mir\b/gi, /\bfasse\s+zusammen\b/gi, /\balles\s+zu\b/gi,
+        /\balles\s+über\b/gi, /\balles\s+von\b/gi
+      ];
+
+      const SEARCH_STOP_WORDS = {
+        'such': 1, 'suche': 1, 'zeige': 1, 'zeig': 1, 'finde': 1, 'öffne': 1, 'oeffne': 1,
+        'mach': 1, 'erstelle': 1, 'erstell': 1, 'gib': 1, 'bitte': 1, 'mal': 1, 'mir': 1,
+        'eine': 1, 'einen': 1, 'ein': 1, 'einem': 1, 'einer': 1, 'die': 1, 'der': 1, 'das': 1,
+        'den': 1, 'dem': 1, 'des': 1, 'von': 1, 'vom': 1, 'für': 1, 'fuer': 1, 'zu': 1, 'zur': 1,
+        'zum': 1, 'über': 1, 'ueber': 1, 'auf': 1, 'in': 1, 'bei': 1, 'nach': 1, 'mit': 1,
+        'baustelle': 1, 'baustellen': 1, 'projekt': 1, 'projekte': 1, 'projektnummer': 1,
+        'nummer': 1, 'nr': 1, 'bauvorhaben': 1, 'zusammenfassung': 1, 'zusammenfassen': 1,
+        'übersicht': 1, 'uebersicht': 1, 'auswertung': 1, 'gesamtübersicht': 1,
+        'bericht': 1, 'komplett': 1, 'alles': 1
+      };
+
+      function parseGlobalSearchQuery(rawStr) {
+        const raw = String(rawStr || '').trim();
+        const wantsSummary = /(?:^|[^a-z0-9äöüß])(zusammenfassung|zusammenfassen|fasse|übersicht|uebersicht|auswertung|gesamtübersicht|bericht|komplett|alles\s+(?:zu|über|von))(?=$|[^a-z0-9äöüß])/i.test(raw);
+
+        let cleaned = raw;
+        // Gesprochene Projektnummern normalisieren: "26 01", "26 punkt 1", "26-01", "26.01" -> "26.01"
+        cleaned = cleaned.replace(/#?\b(\d{2})\s*(?:punkt|\.|,|\-|\/|\s)\s*(\d{1,2})\b/gi, (full, a, b) => {
+          const y = parseInt(a, 10);
+          const n = parseInt(b, 10);
+          if (y >= 24 && y <= 39 && n >= 1 && n <= 99) {
+            return a + '.' + String(n).padStart(2, '0');
+          }
+          return full;
+        });
+        cleaned = cleaned.replace(/#?\b(\d{2})(\d{2})\b/g, (full, a, b) => {
+          const y = parseInt(a, 10);
+          const n = parseInt(b, 10);
+          if (y >= 24 && y <= 39 && n >= 1 && n <= 99) return a + '.' + b;
+          return full;
+        });
+
+        SEARCH_FILLER_PHRASES.forEach((re) => {
+          cleaned = cleaned.replace(re, ' ');
+        });
+
+        const rawTokens = cleaned
+          .replace(/[?!,;:"'()]/g, ' ')
+          .split(/\s+/)
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+        let tokens = rawTokens.filter((t) => !SEARCH_STOP_WORDS[t.toLowerCase()]);
+        if (tokens.length === 0 && rawTokens.length > 0 && !wantsSummary) {
+          tokens = rawTokens;
+        }
+
+        return {
+          raw: raw,
+          wantsSummary: wantsSummary,
+          tokens: tokens,
+          cleanQuery: tokens.join(' ')
+        };
+      }
+
+      function executeLocalSearch(parsed) {
+        const tokens = parsed.tokens;
+        const outRes = {
+          projects: [],
+          general: [],
+          days: [],
+          jobSheets: [],
+          measures: [],
+          payroll: [],
+          unlinkedDays: [],
+          unlinkedJobs: [],
+          unlinkedMeasures: []
+        };
+        if (!tokens || tokens.length === 0) return outRes;
+
+        // 1. Baustellen (inkl. Nummer, Ort, Notizen, Mitnehmen, Liegenbleiber)
+        (appData.projects || []).forEach((p) => {
+          const packTxt = (p.packList || []).map((x) => x.text).join(' ');
+          const leftTxt = (p.leftovers || []).map((x) => x.text).join(' ');
+          const hay = [
+            p.projectNumber || '',
+            normalizeProjNumDigits(p.projectNumber),
+            p.name || '',
+            p.place || '',
+            p.notes || '',
+            packTxt,
+            leftTxt
+          ].join(' ');
+          if (textMatchesTokens(hay, tokens)) {
+            outRes.projects.push(p);
+          }
+        });
+
+        // 2. Allgemein / Bus & Werkzeug
+        (appData.generalPackList || []).forEach((it) => {
+          if (textMatchesTokens('allgemein bus beladen mitnehmen ' + (it.text || ''), tokens)) {
+            outRes.general.push({ kind: 'pack', item: it });
+          }
+        });
+        (appData.generalLeftovers || []).forEach((it) => {
+          if (textMatchesTokens('allgemein bus werkzeug liegenbleiber wartung ' + (it.text || ''), tokens)) {
+            outRes.general.push({ kind: 'leftover', item: it });
+          }
+        });
+
+        // 3. Kalender-Tage
+        (appData.timeEntries || []).forEach((dayRec) => {
+          const entryParts = [];
+          let hasUnlinkedHit = false;
+          (dayRec.entries || []).forEach((e) => {
+            const lp = e.projectId ? getProjectById(e.projectId) : null;
+            const eHay = [
+              lp ? (lp.projectNumber || '') : '',
+              lp ? normalizeProjNumDigits(lp.projectNumber) : '',
+              lp ? lp.name : (e.projectName || ''),
+              e.place || (lp ? lp.place : ''),
+              e.task || ''
+            ].join(' ');
+            entryParts.push(eHay);
+            if (!lp && textMatchesTokens((e.projectName || '') + ' ' + (e.place || '') + ' ' + (e.task || ''), tokens)) {
+              hasUnlinkedHit = true;
+            }
+          });
+          const hay = [
+            formatDateDE(dayRec.date),
+            dayRec.note || '',
+            dayRec.manualAdjNote || '',
+            entryParts.join(' ')
+          ].join(' ');
+          if (textMatchesTokens(hay, tokens)) {
+            outRes.days.push(dayRec);
+          }
+          if (hasUnlinkedHit) {
+            outRes.unlinkedDays.push(dayRec);
+          }
+        });
+        outRes.days.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+        // 4. Regieblätter & Material
+        (appData.jobSheets || []).forEach((j) => {
+          const lp = j.projectId ? getProjectById(j.projectId) : null;
+          const mats = (j.materials || []).map((m) => (m.qty || '') + ' ' + (m.unit || '') + ' ' + (m.name || '')).join(' ');
+          const team = (j.teamHours || []).map((t) => (t.code || '') + ' ' + (t.note || '')).join(' ');
+          const hay = [
+            lp ? (lp.projectNumber || '') : '',
+            lp ? normalizeProjNumDigits(lp.projectNumber) : '',
+            lp ? lp.name : (j.projectName || ''),
+            j.place || (lp ? lp.place : ''),
+            j.number || '',
+            j.subject || '',
+            j.workText || '',
+            mats,
+            team
+          ].join(' ');
+          if (textMatchesTokens(hay, tokens)) {
+            outRes.jobSheets.push(j);
+            if (!lp) outRes.unlinkedJobs.push(j);
+          }
+        });
+        outRes.jobSheets.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+        // 5. Aufmaße & Positionen
+        (appData.measures || []).forEach((m) => {
+          const lp = m.projectId ? getProjectById(m.projectId) : null;
+          const pos = (m.items || []).map((x) => (x.name || '') + ' ' + (x.note || '')).join(' ');
+          const hay = [
+            lp ? (lp.projectNumber || '') : '',
+            lp ? normalizeProjNumDigits(lp.projectNumber) : '',
+            lp ? lp.name : (m.projectName || ''),
+            m.place || (lp ? lp.place : ''),
+            m.number || '',
+            m.title || '',
+            m.note || '',
+            pos
+          ].join(' ');
+          if (textMatchesTokens(hay, tokens)) {
+            outRes.measures.push(m);
+            if (!lp) outRes.unlinkedMeasures.push(m);
+          }
+        });
+        outRes.measures.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+        // 6. Lohn-Notizen
+        (appData.payrollChecks || []).forEach((pc) => {
+          if (!pc) return;
+          const parts = String(pc.monthKey || '').split('-');
+          const mLabel = parts.length === 2 ? ((MONTH_NAMES[Number(parts[1]) - 1] || '') + ' ' + parts[0]) : '';
+          const hay = mLabel + ' ' + (pc.monthKey || '') + ' ' + (pc.note || '');
+          if (textMatchesTokens(hay, tokens)) {
+            outRes.payroll.push(pc);
+          }
+        });
+
+        return outRes;
+      }
+
+      function renderGlobalSearchResults(autoRouteSummary) {
+        const raw = globalSearchInput.value.trim();
+        globalSearchDisambig.innerHTML = '';
+        globalSearchDisambig.classList.add('hidden');
+
+        if (!raw) {
+          globalSearchHint.textContent = 'Tipp: Sag z. B. „Mach mir eine Zusammenfassung von Baustelle Müller“ oder suche nach „26.01“, Ort oder Material.';
+          globalSearchResults.innerHTML =
+            '<div class="empty-box"><strong>Lokale Volltext-Suche bereit</strong><span>Durchsucht Baustellen, Kalender-Tage, Regieblätter, Material, Aufmaße, Bus/Werkzeug &amp; Lohn-Notizen – 100 % offline.</span></div>';
+          return;
+        }
+
+        const parsed = parseGlobalSearchQuery(raw);
+        if (parsed.tokens.length === 0) {
+          globalSearchHint.textContent = parsed.wantsSummary
+            ? 'Für welche Baustelle soll die Zusammenfassung erstellt werden? (Name, Ort oder Nummer ergänzen)'
+            : 'Bitte Suchbegriff eingeben.';
+          globalSearchResults.innerHTML = '';
+          return;
+        }
+
+        const res = executeLocalSearch(parsed);
+        const unlinkedTotal = res.unlinkedDays.length + res.unlinkedJobs.length + res.unlinkedMeasures.length;
+        const totalHits = res.projects.length + res.general.length + res.days.length + res.jobSheets.length + res.measures.length + res.payroll.length;
+
+        globalSearchHint.textContent = 'Suche nach „' + parsed.cleanQuery + '“ · ' + totalHits + ' Treffer';
+
+        // Direkte Zusammenfassungs-Logik & Rückfrage-Dialog bei mehreren Treffern
+        if (parsed.wantsSummary) {
+          if (autoRouteSummary && res.projects.length === 1 && unlinkedTotal === 0) {
+            closeGlobalSearch();
+            openProjectSummary([res.projects[0].id], false, '');
+            return;
+          }
+
+          if (res.projects.length > 0 || unlinkedTotal > 0) {
+            let disHtml = '<div class="disambig-box">';
+            if (res.projects.length > 1) {
+              disHtml += '<h3 class="disambig-title">' + res.projects.length + ' Projekte gefunden – einzeln oder zusammen auswerten?</h3>';
+            } else if (res.projects.length === 1) {
+              disHtml += '<h3 class="disambig-title">Zusammenfassung für „' + escHtml(formatProjLabel(res.projects[0], false)) + '“</h3>';
+            } else {
+              disHtml += '<h3 class="disambig-title">Kein festes Projekt, aber ' + unlinkedTotal + ' Freitext-Einträge gefunden</h3>';
+            }
+
+            if (unlinkedTotal > 0) {
+              disHtml +=
+                '<div class="wk-opt-row" style="margin: 8px 0; background: var(--bg-elev);">' +
+                  '<div>' +
+                    '<div class="wk-opt-title" style="font-size:12.5px;">' + unlinkedTotal + ' unzugeordnete Freitext-Einträge gefunden</div>' +
+                    '<div class="wk-opt-sub">Tage/Regie/Aufmaße ohne feste Baustelle mit „' + escHtml(parsed.cleanQuery) + '“ mit einbeziehen</div>' +
+                  '</div>' +
+                  '<label class="switch"><input type="checkbox" id="chkIncludeUnlinkedSummary" checked><span class="slider"></span></label>' +
+                '</div>';
+            }
+
+            res.projects.forEach((p) => {
+              disHtml +=
+                '<button class="btn btn-sm" type="button" style="width:100%; justify-content:space-between; margin-bottom:6px;" data-sum-single="' + escHtml(p.id) + '">' +
+                  '<span>' + formatProjNumHtml(p) + escHtml(p.name) + (p.place ? ' (' + escHtml(p.place) + ')' : '') + '</span>' +
+                  '<span>Einzeln →</span>' +
+                '</button>';
+            });
+
+            if (res.projects.length > 1) {
+              const allIds = res.projects.map((p) => p.id).join(',');
+              disHtml +=
+                '<button class="btn btn-primary" type="button" style="margin-top:4px;" data-sum-multi="' + escHtml(allIds) + '">Alle ' + res.projects.length + ' Projekte zusammen auswerten</button>';
+            } else if (res.projects.length === 0 && unlinkedTotal > 0) {
+              disHtml +=
+                '<button class="btn btn-primary" type="button" style="margin-top:4px;" data-sum-freetext="' + escHtml(parsed.cleanQuery) + '">Zusammenfassung aus Freitext erstellen</button>';
+            }
+            disHtml += '</div>';
+            globalSearchDisambig.innerHTML = disHtml;
+            globalSearchDisambig.classList.remove('hidden');
+          }
+        } else if (res.projects.length > 1) {
+          const allIds = res.projects.map((p) => p.id).join(',');
+          globalSearchDisambig.innerHTML =
+            '<div class="disambig-box" style="padding:10px 12px;">' +
+              '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">' +
+                '<span style="font-size:12.5px; font-weight:800;">' + res.projects.length + ' passende Projekte gefunden</span>' +
+                '<button class="btn btn-xs btn-primary" type="button" data-sum-multi="' + escHtml(allIds) + '">📊 Zusammen auswerten</button>' +
+              '</div>' +
+            '</div>';
+          globalSearchDisambig.classList.remove('hidden');
+        }
+
+        if (totalHits === 0) {
+          globalSearchResults.innerHTML =
+            '<div class="empty-box"><strong>Keine Treffer gefunden</strong><span>Prüfe die Schreibweise oder probiere einen kürzeren Suchbegriff (z. B. Nachname, Ort oder 26.01).</span></div>';
+          return;
+        }
+
+        let html = '';
+
+        if (res.projects.length > 0) {
+          html += '<div class="search-group-head"><span>Baustellen</span><span>' + res.projects.length + '</span></div>';
+          html += res.projects.map((p) => (
+            '<div class="search-hit-row" data-srch-proj="' + escHtml(p.id) + '">' +
+              '<div class="search-hit-main">' +
+                '<div class="search-hit-title">' + formatProjNumHtml(p) + escHtml(p.name) + '</div>' +
+                '<div class="search-hit-sub">' + (p.place ? escHtml(p.place) + ' · ' : '') + escHtml(getStatusLabel(p.status)) + (p.notes ? (' · ' + escHtml(p.notes.slice(0, 50))) : '') + '</div>' +
+              '</div>' +
+              '<button class="btn btn-xs btn-primary" type="button" data-sum-single="' + escHtml(p.id) + '" title="Zusammenfassung">📊</button>' +
+            '</div>'
+          )).join('');
+        }
+
+        if (res.general.length > 0) {
+          html += '<div class="search-group-head"><span>Allgemein / Bus &amp; Werkzeug</span><span>' + res.general.length + '</span></div>';
+          html += res.general.map((g) => (
+            '<button class="search-hit-row" type="button" data-srch-cockpit="1">' +
+              '<div class="search-hit-main">' +
+                '<div class="search-hit-title">' + escHtml(g.item.text) + '</div>' +
+                '<div class="search-hit-sub">' + (g.kind === 'pack' ? 'Morgens beladen (Allgemein)' : 'Liegenbleiber / Bus &amp; Werkzeug') + (g.item.done ? ' · Erledigt' : ' · Offen') + '</div>' +
+              '</div>' +
+              '<span class="stage-tag">Cockpit</span>' +
+            '</button>'
+          )).join('');
+        }
+
+        if (res.days.length > 0) {
+          html += '<div class="search-group-head"><span>Kalender-Tage</span><span>' + res.days.length + '</span></div>';
+          html += res.days.slice(0, 20).map((d) => {
+            const sum = computeDaySummary(d.date, d);
+            const names = (d.entries || []).map((e) => {
+              const lp = e.projectId ? getProjectById(e.projectId) : null;
+              return (lp ? formatProjLabel(lp, false) : (e.projectName || '')) + (e.task ? (': ' + e.task) : '');
+            }).filter(Boolean).join(' · ');
+            const hrsReal = formatNumDE(sum.workHours, 1) + ' h';
+            return (
+              '<button class="search-hit-row" type="button" data-srch-day="' + escHtml(d.date) + '">' +
+                '<div class="search-hit-main">' +
+                  '<div class="search-hit-title">' + escHtml(formatDateDE(d.date)) + ' · ' + escHtml(names || (DAY_STATUS_META[d.status] ? DAY_STATUS_META[d.status].label : 'Tag')) + '</div>' +
+                  (d.note ? '<div class="search-hit-sub">Notiz: ' + escHtml(d.note.slice(0, 70)) + '</div>' : '') +
+                '</div>' +
+                '<span class="stage-tag is-copper discreet-val" data-real="' + escHtml(hrsReal) + '">' + (uiState.discreet ? '•••' : escHtml(hrsReal)) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        if (res.jobSheets.length > 0) {
+          html += '<div class="search-group-head"><span>Regie- &amp; Auftragsblätter</span><span>' + res.jobSheets.length + '</span></div>';
+          html += res.jobSheets.slice(0, 20).map((j) => {
+            const lp = j.projectId ? getProjectById(j.projectId) : null;
+            const title = (lp ? formatProjLabel(lp, false) : (j.projectName || 'Ohne Baustelle')) + (j.subject ? (' · ' + j.subject) : '');
+            return (
+              '<button class="search-hit-row" type="button" data-srch-job="' + escHtml(j.id) + '">' +
+                '<div class="search-hit-main">' +
+                  '<div class="search-hit-title">' + escHtml(title) + '</div>' +
+                  '<div class="search-hit-sub">' + escHtml(formatDateDE(j.date)) + (j.workText ? (' · ' + escHtml(j.workText.slice(0, 65))) : '') + '</div>' +
+                '</div>' +
+                '<span class="stage-tag">Regie</span>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        if (res.measures.length > 0) {
+          html += '<div class="search-group-head"><span>Digitale Aufmaße</span><span>' + res.measures.length + '</span></div>';
+          html += res.measures.slice(0, 20).map((m) => {
+            const lp = m.projectId ? getProjectById(m.projectId) : null;
+            const tot = computeMeasureTotals(m.items || []);
+            const title = (lp ? formatProjLabel(lp, false) : (m.projectName || 'Ohne Baustelle')) + (m.title ? (' · ' + m.title) : '');
+            return (
+              '<button class="search-hit-row" type="button" data-srch-measure="' + escHtml(m.id) + '">' +
+                '<div class="search-hit-main">' +
+                  '<div class="search-hit-title">' + escHtml(title) + '</div>' +
+                  '<div class="search-hit-sub">' + escHtml(formatDateDE(m.date)) + ' · ' + escHtml(formatNumDE(tot.netArea, 2)) + ' m² netto · ' + escHtml(formatNumDE(tot.totalLength, 2)) + ' lfm</div>' +
+                '</div>' +
+                '<span class="stage-tag is-info">Aufmaß</span>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        if (res.payroll.length > 0) {
+          html += '<div class="search-group-head"><span>Lohn-Abgleich Notizen</span><span>' + res.payroll.length + '</span></div>';
+          html += res.payroll.map((pc) => {
+            const pts = String(pc.monthKey || '').split('-');
+            const mLbl = pts.length === 2 ? ((MONTH_NAMES[Number(pts[1]) - 1] || '') + ' ' + pts[0]) : pc.monthKey;
+            return (
+              '<button class="search-hit-row" type="button" data-srch-pay="' + escHtml(pc.monthKey) + '">' +
+                '<div class="search-hit-main">' +
+                  '<div class="search-hit-title">Lohn-Abgleich ' + escHtml(mLbl) + '</div>' +
+                  '<div class="search-hit-sub">' + escHtml(pc.note || 'Keine Notiz') + '</div>' +
+                '</div>' +
+                '<span class="stage-tag">Lohn</span>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        globalSearchResults.innerHTML = html;
+      }
+
+      function openGlobalSearch(startListeningImmediately) {
+        globalSearchModal.classList.remove('hidden');
+        renderGlobalSearchResults(false);
+        if (startListeningImmediately) {
+          startVoiceInput(btnGlobalSearchMic, globalSearchInput, {
+            mode: 'replace',
+            onTranscript: (transcript) => {
+              globalSearchInput.value = transcript;
+              renderGlobalSearchResults(true);
+            }
+          });
+        } else {
+          setTimeout(() => globalSearchInput.focus(), 100);
+        }
+      }
+
+      function closeGlobalSearch() {
+        stopActiveVoice(true);
+        globalSearchModal.classList.add('hidden');
+      }
+
+      btnGlobalSearch.addEventListener('click', () => openGlobalSearch(false));
+      btnHeaderVoiceSearch.addEventListener('click', () => openGlobalSearch(true));
+      btnCloseGlobalSearch.addEventListener('click', closeGlobalSearch);
+      globalSearchModal.addEventListener('click', (e) => {
+        if (e.target === globalSearchModal) closeGlobalSearch();
+      });
+      globalSearchInput.addEventListener('input', () => renderGlobalSearchResults(false));
+      globalSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          globalSearchInput.blur();
+          renderGlobalSearchResults(true);
+        }
+      });
+      btnGlobalSearchClear.addEventListener('click', () => {
+        globalSearchInput.value = '';
+        renderGlobalSearchResults(false);
+        globalSearchInput.focus();
+      });
+      btnGlobalSearchMic.addEventListener('click', () => {
+        startVoiceInput(btnGlobalSearchMic, globalSearchInput, {
+          mode: 'replace',
+          onTranscript: (transcript) => {
+            globalSearchInput.value = transcript;
+            renderGlobalSearchResults(true);
+          }
+        });
+      });
+
+      function handleSearchSummaryClick(e) {
+        const chk = document.getElementById('chkIncludeUnlinkedSummary');
+        const parsed = parseGlobalSearchQuery(globalSearchInput.value.trim());
+        const includeFree = chk ? chk.checked : false;
+        const singleBtn = e.target.closest('[data-sum-single]');
+        if (singleBtn) {
+          const pid = singleBtn.getAttribute('data-sum-single');
+          closeGlobalSearch();
+          openProjectSummary([pid], includeFree, includeFree ? parsed.cleanQuery : '');
+          return true;
+        }
+        const multiBtn = e.target.closest('[data-sum-multi]');
+        if (multiBtn) {
+          const ids = multiBtn.getAttribute('data-sum-multi').split(',').filter(Boolean);
+          closeGlobalSearch();
+          openProjectSummary(ids, includeFree, includeFree ? parsed.cleanQuery : '');
+          return true;
+        }
+        const freeBtn = e.target.closest('[data-sum-freetext]');
+        if (freeBtn) {
+          const fq = freeBtn.getAttribute('data-sum-freetext');
+          closeGlobalSearch();
+          openProjectSummary([], true, fq);
+          return true;
+        }
+        return false;
+      }
+
+      globalSearchDisambig.addEventListener('click', (e) => {
+        handleSearchSummaryClick(e);
+      });
+
+      globalSearchResults.addEventListener('click', (e) => {
+        if (handleSearchSummaryClick(e)) return;
+
+        const projRow = e.target.closest('[data-srch-proj]');
+        if (projRow) {
+          const pid = projRow.getAttribute('data-srch-proj');
+          closeGlobalSearch();
+          openDetailModal(pid);
+          return;
+        }
+        if (e.target.closest('[data-srch-cockpit]')) {
+          closeGlobalSearch();
+          setActiveTab(0, false);
+          return;
+        }
+        const dayBtn = e.target.closest('[data-srch-day]');
+        if (dayBtn) {
+          const iso = dayBtn.getAttribute('data-srch-day');
+          closeGlobalSearch();
+          const dObj = parseIsoDate(iso);
+          calYear = Math.max(MIN_CAL_YEAR, dObj.getFullYear());
+          calMonth = dObj.getMonth();
+          selectedDayIso = iso;
+          calViewMode = 'calendar';
+          renderCalendarSection();
+          setActiveTab(1, false);
+          openDayEditor(iso);
+          return;
+        }
+        const jobBtn = e.target.closest('[data-srch-job]');
+        if (jobBtn) {
+          const sheet = getJobSheetById(jobBtn.getAttribute('data-srch-job'));
+          if (!sheet) return;
+          closeGlobalSearch();
+          aufmassViewMode = 'jobs';
+          renderAufmassSection();
+          setActiveTab(3, false);
+          openJobSheetModal(sheet, null);
+          return;
+        }
+        const msBtn = e.target.closest('[data-srch-measure]');
+        if (msBtn) {
+          const ms = getMeasureById(msBtn.getAttribute('data-srch-measure'));
+          if (!ms) return;
+          closeGlobalSearch();
+          aufmassViewMode = 'measure';
+          renderAufmassSection();
+          setActiveTab(3, false);
+          openMeasureModal(ms, null);
+          return;
+        }
+        const payBtn = e.target.closest('[data-srch-pay]');
+        if (payBtn) {
+          const mk = payBtn.getAttribute('data-srch-pay');
+          const pts = String(mk || '').split('-');
+          closeGlobalSearch();
+          if (pts.length === 2) {
+            payYear = Math.max(MIN_CAL_YEAR, Number(pts[0]) || payYear);
+            payMonth = Math.max(0, Math.min(11, (Number(pts[1]) || 1) - 1));
+          }
+          lohnViewMode = 'payroll';
+          renderLohnSection();
+          setActiveTab(4, false);
+        }
+      });
+
+      // ============================================================
+      // v1.1 MODUL C: BAUSTELLEN-ZUSAMMENFASSUNG & DIN-A4-PDF
+      // ============================================================
+      function buildProjectSummaryModel(projectIds, includeFreeText, freeTextQuery) {
+        const idSet = {};
+        const projects = [];
+        (projectIds || []).forEach((id) => {
+          const p = getProjectById(id);
+          if (p && !idSet[p.id]) {
+            idSet[p.id] = true;
+            projects.push(p);
+          }
+        });
+        const freeTokens = (includeFreeText && freeTextQuery)
+          ? parseGlobalSearchQuery(freeTextQuery).tokens
+          : [];
+
+        // 1. Stunden & Tage
+        let totalWork = 0;
+        let totalTravel = 0;
+        const dayItems = [];
+        const dayDates = [];
+        const dayNotes = [];
+
+        (appData.timeEntries || []).forEach((dayRec) => {
+          if (!dayRec || !dayRec.date) return;
+          let dWork = 0;
+          let dTravel = 0;
+          const tasks = [];
+          let matched = false;
+
+          (dayRec.entries || []).forEach((e) => {
+            const lp = e.projectId ? getProjectById(e.projectId) : null;
+            const byId = Boolean(lp && idSet[lp.id]);
+            const byFree = Boolean(!lp && freeTokens.length > 0 &&
+              textMatchesTokens((e.projectName || '') + ' ' + (e.place || '') + ' ' + (e.task || ''), freeTokens));
+            if (byId || byFree) {
+              matched = true;
+              dWork = round2(dWork + Math.max(0, parseDecimalDE(e.workHours)));
+              dTravel = round2(dTravel + Math.max(0, parseDecimalDE(e.travelHours)));
+              const nm = lp ? formatProjLabel(lp, false) : (e.projectName || 'Freitext');
+              tasks.push((projects.length > 1 || byFree ? (nm + ': ') : '') + (e.task || 'Arbeit'));
+            }
+          });
+
+          if (matched) {
+            totalWork = round2(totalWork + dWork);
+            totalTravel = round2(totalTravel + dTravel);
+            dayDates.push(dayRec.date);
+            dayItems.push({
+              date: dayRec.date,
+              work: dWork,
+              travel: dTravel,
+              tasks: tasks.join(' · ')
+            });
+            if (dayRec.note) {
+              dayNotes.push({ date: dayRec.date, text: dayRec.note });
+            }
+          }
+        });
+        dayItems.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        dayDates.sort();
+
+        // 2. Regieblätter & gebündeltes Material
+        const jobSheets = [];
+        let totalJobTeamH = 0;
+        const matAggMap = {};
+        const matAggOrder = [];
+
+        (appData.jobSheets || []).forEach((j) => {
+          const lp = j.projectId ? getProjectById(j.projectId) : null;
+          const byId = Boolean(lp && idSet[lp.id]);
+          const byFree = Boolean(!lp && freeTokens.length > 0 &&
+            textMatchesTokens((j.projectName || '') + ' ' + (j.place || '') + ' ' + (j.subject || '') + ' ' + (j.workText || ''), freeTokens));
+          if (!byId && !byFree) return;
+          const teamH = computeJobTeamHours(j.teamHours);
+          totalJobTeamH = round2(totalJobTeamH + teamH);
+          jobSheets.push({ sheet: j, teamH: teamH });
+          (j.materials || []).forEach((m) => {
+            const name = String(m.name || '').trim();
+            if (!name) return;
+            const unit = String(m.unit || 'Stk').trim();
+            const key = name.toLowerCase() + '|' + unit.toLowerCase();
+            if (!matAggMap[key]) {
+              matAggMap[key] = { name: name, unit: unit, qtyNum: 0, hasNum: false, rawList: [] };
+              matAggOrder.push(key);
+            }
+            const parsedQ = parseOptionalDecimalDE(m.qty);
+            if (parsedQ !== null) {
+              matAggMap[key].qtyNum = round2(matAggMap[key].qtyNum + parsedQ);
+              matAggMap[key].hasNum = true;
+            } else if (m.qty) {
+              matAggMap[key].rawList.push(String(m.qty));
+            }
+          });
+        });
+        jobSheets.sort((a, b) => String(a.sheet.date || '').localeCompare(String(b.sheet.date || '')));
+        const materials = matAggOrder.map((k) => {
+          const x = matAggMap[k];
+          let qtyStr = x.hasNum ? formatNumDE(x.qtyNum, x.qtyNum % 1 === 0 ? 0 : 2) : '';
+          if (x.rawList.length > 0) qtyStr = [qtyStr].concat(x.rawList).filter(Boolean).join(' + ');
+          return { name: x.name, unit: x.unit, qty: qtyStr || '—' };
+        });
+
+        // 3. Aufmaße
+        const measures = [];
+        let grossArea = 0, deductArea = 0, netArea = 0, totalLength = 0, totalPieces = 0;
+        (appData.measures || []).forEach((m) => {
+          const lp = m.projectId ? getProjectById(m.projectId) : null;
+          const byId = Boolean(lp && idSet[lp.id]);
+          const byFree = Boolean(!lp && freeTokens.length > 0 &&
+            textMatchesTokens((m.projectName || '') + ' ' + (m.place || '') + ' ' + (m.title || ''), freeTokens));
+          if (!byId && !byFree) return;
+          const tot = computeMeasureTotals(m.items || []);
+          grossArea = round2(grossArea + tot.grossArea);
+          deductArea = round2(deductArea + tot.deductArea);
+          netArea = round2(netArea + tot.netArea);
+          totalLength = round2(totalLength + tot.totalLength);
+          totalPieces = round2(totalPieces + tot.totalPieces);
+          measures.push({ measure: m, tot: tot });
+        });
+        measures.sort((a, b) => String(a.measure.date || '').localeCompare(String(b.measure.date || '')));
+
+        // 4. Offene Punkte & Private Notizen
+        const openDocs = [];
+        const openPack = [];
+        const openLeftovers = [];
+        const projNotes = [];
+
+        projects.forEach((p) => {
+          const miss = getMissingDocs(p);
+          if (miss.length > 0) {
+            openDocs.push({ project: p, missing: miss.join(' & ') });
+          }
+          (p.packList || []).forEach((it) => {
+            if (!it.done) openPack.push({ project: p, text: it.text });
+          });
+          (p.leftovers || []).forEach((it) => {
+            if (!it.done) openLeftovers.push({ project: p, text: it.text });
+          });
+          if (p.notes && p.notes.trim()) {
+            projNotes.push({ project: p, text: p.notes.trim() });
+          }
+        });
+
+        // Titel & Untertitel
+        let title = 'Baustellen-Zusammenfassung';
+        let places = [];
+        if (projects.length === 1) {
+          title = formatProjLabel(projects[0], false);
+          if (projects[0].place) places.push(projects[0].place);
+        } else if (projects.length > 1) {
+          title = projects.length + ' Projekte: ' + projects.map((p) => formatProjLabel(p, false)).join(' + ');
+          projects.forEach((p) => { if (p.place && places.indexOf(p.place) < 0) places.push(p.place); });
+        } else if (freeTextQuery) {
+          title = 'Freitext-Auswertung: ' + freeTextQuery;
+        }
+
+        const dateRange = dayDates.length > 0
+          ? (dayDates[0] === dayDates[dayDates.length - 1]
+              ? formatDateDE(dayDates[0])
+              : (formatDateDE(dayDates[0]) + ' – ' + formatDateDE(dayDates[dayDates.length - 1])))
+          : 'Keine gebuchten Tage';
+
+        return {
+          projects: projects,
+          includeFreeText: Boolean(includeFreeText && freeTokens.length > 0),
+          freeTextQuery: freeTextQuery || '',
+          title: title,
+          placeStr: places.join(', '),
+          dateRange: dateRange,
+          totalWork: totalWork,
+          totalTravel: totalTravel,
+          dayItems: dayItems,
+          jobSheets: jobSheets,
+          totalJobTeamH: totalJobTeamH,
+          materials: materials,
+          measures: measures,
+          measureTotals: {
+            grossArea: grossArea,
+            deductArea: deductArea,
+            netArea: netArea,
+            totalLength: totalLength,
+            totalPieces: totalPieces
+          },
+          openDocs: openDocs,
+          openPack: openPack,
+          openLeftovers: openLeftovers,
+          projNotes: projNotes,
+          dayNotes: dayNotes
+        };
+      }
+
+      function renderProjectSummaryModal() {
+        if (!currentSummaryState) return;
+        const m = buildProjectSummaryModel(
+          currentSummaryState.projectIds,
+          currentSummaryState.includeFreeText,
+          currentSummaryState.freeTextQuery
+        );
+
+        summaryModalTitle.textContent = m.title;
+        summaryModalSub.textContent = [m.placeStr, m.dateRange, m.includeFreeText ? ('inkl. Freitext „' + m.freeTextQuery + '“') : ''].filter(Boolean).join(' · ');
+
+        const workReal = formatNumDE(m.totalWork, 2) + ' h';
+        const travelReal = formatNumDE(m.totalTravel, 2) + ' h';
+        const jobTeamReal = formatNumDE(m.totalJobTeamH, 1) + ' h';
+
+        let html = '';
+
+        if (uiState.discreet) {
+          html +=
+            '<div class="wk-notice is-info" style="margin-bottom:10px;">' +
+              '<span>Diskret-Modus aktiv: Stunden sind auf dem Bildschirm maskiert.</span>' +
+            '</div>';
+        }
+
+        html +=
+          '<div class="sum-kpi-grid">' +
+            '<div class="sum-kpi"><span>Arbeitszeit (' + m.dayItems.length + ' Tage)</span><strong class="is-copper discreet-val" data-real="' + escHtml(workReal) + '">' + (uiState.discreet ? '•••' : escHtml(workReal)) + '</strong></div>' +
+            '<div class="sum-kpi"><span>Fahrtzeit gesamt</span><strong class="discreet-val" data-real="' + escHtml(travelReal) + '">' + (uiState.discreet ? '•••' : escHtml(travelReal)) + '</strong></div>' +
+            '<div class="sum-kpi"><span>Regieblätter (' + m.jobSheets.length + ')</span><strong class="discreet-val" data-real="' + escHtml(jobTeamReal) + '">' + (uiState.discreet ? '•••' : escHtml(jobTeamReal)) + '</strong></div>' +
+            '<div class="sum-kpi"><span>Aufmaß Netto (' + m.measures.length + ')</span><strong class="is-copper">' + escHtml(formatNumDE(m.measureTotals.netArea, 2)) + ' m²</strong></div>' +
+          '</div>';
+
+        if (m.projects.length > 0) {
+          html += '<div class="card"><div class="card-head"><h3 class="card-title">Projekte &amp; Büro-Status</h3><span class="stage-tag">' + m.projects.length + '</span></div>';
+          html += m.projects.map((p) => {
+            const miss = getMissingDocs(p);
+            const docTxt = miss.length > 0 ? ('Büro offen: ' + miss.join(' & ')) : (p.requiredDocs === 'none' ? 'Keine Büro-Abgabe' : 'Büro komplett ✓');
+            return (
+              '<div class="sum-list-row">' +
+                '<div><strong>' + formatProjNumHtml(p) + escHtml(p.name) + '</strong>' + (p.place ? (' · ' + escHtml(p.place)) : '') + '</div>' +
+                '<div class="task-meta">' + escHtml(getStatusLabel(p.status)) + ' · ' + escHtml(docTxt) + '</div>' +
+              '</div>'
+            );
+          }).join('') + '</div>';
+        }
+
+        html += '<div class="card"><div class="card-head"><h3 class="card-title">Stunden &amp; Einsatztage</h3><span class="stage-tag is-copper">' + m.dayItems.length + ' Tage</span></div>';
+        if (m.dayItems.length === 0) {
+          html += '<p class="muted">Noch keine Stunden im Kalender gebucht.</p>';
+        } else {
+          html += m.dayItems.map((d) => {
+            const hStr = formatNumDE(d.work, 2) + ' h' + (d.travel > 0 ? (' (+' + formatNumDE(d.travel, 2) + ' h F)') : '');
+            return (
+              '<div class="sum-list-row" style="display:flex; justify-content:space-between; gap:8px;">' +
+                '<div style="min-width:0;"><strong>' + escHtml(formatDateDE(d.date)) + '</strong> · ' + escHtml(d.tasks) + '</div>' +
+                '<strong class="discreet-val" style="white-space:nowrap; color:var(--copper-hi);" data-real="' + escHtml(hStr) + '">' + (uiState.discreet ? '•••' : escHtml(hStr)) + '</strong>' +
+              '</div>'
+            );
+          }).join('');
+        }
+        html += '</div>';
+
+        html += '<div class="card"><div class="card-head"><h3 class="card-title">Regieblätter &amp; Material</h3><span class="stage-tag">' + m.jobSheets.length + ' Blätter</span></div>';
+        if (m.jobSheets.length === 0) {
+          html += '<p class="muted">Keine Regie- oder Auftragsblätter vorhanden.</p>';
+        } else {
+          html += m.jobSheets.map((item) => {
+            const j = item.sheet;
+            const tReal = formatNumDE(item.teamH, 1) + ' h Team';
+            return (
+              '<div class="sum-list-row">' +
+                '<div style="display:flex; justify-content:space-between; gap:8px;">' +
+                  '<strong>' + escHtml(formatDateDE(j.date)) + ' · ' + escHtml(JOB_TYPE_LABELS[j.type] || 'Regie') + (j.number ? (' (' + escHtml(j.number) + ')') : '') + '</strong>' +
+                  '<span class="discreet-val" style="font-weight:800;" data-real="' + escHtml(tReal) + '">' + (uiState.discreet ? '•••' : escHtml(tReal)) + '</span>' +
+                '</div>' +
+                (j.workText ? '<div class="task-meta" style="margin-top:3px;">' + escHtml(j.workText) + '</div>' : '') +
+              '</div>'
+            );
+          }).join('');
+        }
+        if (m.materials.length > 0) {
+          html += '<div class="divider"></div><div class="field-label">Gebündeltes Material (' + m.materials.length + ' Pos.)</div>';
+          html += m.materials.map((mat) => (
+            '<div class="sum-list-row" style="display:flex; justify-content:space-between; gap:8px;">' +
+              '<span>' + escHtml(mat.name) + '</span>' +
+              '<strong>' + escHtml(mat.qty + ' ' + mat.unit) + '</strong>' +
+            '</div>'
+          )).join('');
+        }
+        html += '</div>';
+
+        html += '<div class="card"><div class="card-head"><h3 class="card-title">Aufmaße (Gesamtsummen)</h3><span class="stage-tag is-info">' + m.measures.length + ' Blätter</span></div>';
+        if (m.measures.length === 0) {
+          html += '<p class="muted">Keine digitalen Aufmaße vorhanden.</p>';
+        } else {
+          html +=
+            '<div class="diag-grid" style="margin-top:0; margin-bottom:10px;">' +
+              '<span class="muted">Bruttofläche / Abzüge</span><span class="diag-val">' + escHtml(formatNumDE(m.measureTotals.grossArea, 2)) + ' m² / −' + escHtml(formatNumDE(m.measureTotals.deductArea, 2)) + ' m²</span>' +
+              '<span class="muted">Netto-Dachfläche gesamt</span><span class="diag-val" style="color:var(--copper-hi);">' + escHtml(formatNumDE(m.measureTotals.netArea, 2)) + ' m²</span>' +
+              '<span class="muted">Längen (Traufe/First/Rinne…)</span><span class="diag-val">' + escHtml(formatNumDE(m.measureTotals.totalLength, 2)) + ' lfm</span>' +
+              '<span class="muted">Stück-Positionen</span><span class="diag-val">' + escHtml(formatNumDE(m.measureTotals.totalPieces, 0)) + ' Stk</span>' +
+            '</div>';
+          html += m.measures.map((item) => {
+            const ms = item.measure;
+            const tot = item.tot;
+            return (
+              '<div class="sum-list-row">' +
+                '<strong>' + escHtml(formatDateDE(ms.date)) + (ms.title ? (' · ' + escHtml(ms.title)) : '') + (ms.number ? (' (' + escHtml(ms.number) + ')') : '') + '</strong>' +
+                '<div class="task-meta">' + escHtml(formatNumDE(tot.netArea, 2)) + ' m² netto · ' + escHtml(formatNumDE(tot.totalLength, 2)) + ' lfm · ' + escHtml(formatNumDE(tot.totalPieces, 0)) + ' Stk</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+        html += '</div>';
+
+        const openTotal = m.openPack.length + m.openLeftovers.length;
+        html += '<div class="card"><div class="card-head"><h3 class="card-title">Offene Punkte (Mitnehmen &amp; Liegenbleiber)</h3><span class="stage-tag ' + (openTotal > 0 ? 'is-warn' : 'is-live') + '">' + openTotal + ' offen</span></div>';
+        if (openTotal === 0) {
+          html += '<p class="muted">Keine offenen Mitnehm-Punkte oder Werkzeug-Liegenbleiber.</p>';
+        } else {
+          m.openPack.forEach((x) => {
+            html += '<div class="sum-list-row">📦 <strong>Mitnehmen:</strong> ' + escHtml(x.text) + (m.projects.length > 1 ? (' (' + escHtml(x.project.name) + ')') : '') + '</div>';
+          });
+          m.openLeftovers.forEach((x) => {
+            html += '<div class="sum-list-row">🔧 <strong>Liegenbleiber:</strong> ' + escHtml(x.text) + (m.projects.length > 1 ? (' (' + escHtml(x.project.name) + ')') : '') + '</div>';
+          });
+        }
+        html += '</div>';
+
+        const noteCount = m.projNotes.length + m.dayNotes.length;
+        html += '<div class="card"><div class="card-head"><h3 class="card-title">Private Notizen</h3><span class="stage-tag">' + (toggleSummaryHideNotes.checked ? 'Im PDF ausgeblendet' : 'Im PDF sichtbar') + '</span></div>';
+        if (noteCount === 0) {
+          html += '<p class="muted">Keine privaten Notizen hinterlegt.</p>';
+        } else {
+          m.projNotes.forEach((n) => {
+            html += '<div class="sum-list-row"><strong>' + escHtml(formatProjLabel(n.project, false)) + ':</strong> ' + escHtml(n.text) + '</div>';
+          });
+          m.dayNotes.forEach((n) => {
+            html += '<div class="sum-list-row"><strong>' + escHtml(formatDateDE(n.date)) + ':</strong> ' + escHtml(n.text) + '</div>';
+          });
+        }
+        html += '</div>';
+
+        summaryModalContent.innerHTML = html;
+      }
+
+      function openProjectSummary(projectIds, includeFreeText, freeTextQuery) {
+        currentSummaryState = {
+          projectIds: projectIds || [],
+          includeFreeText: Boolean(includeFreeText),
+          freeTextQuery: freeTextQuery || ''
+        };
+        toggleSummaryHideNotes.checked = true;
+        renderProjectSummaryModal();
+        projectSummaryModal.classList.remove('hidden');
+      }
+
+      function closeProjectSummary() {
+        projectSummaryModal.classList.add('hidden');
+        currentSummaryState = null;
+      }
+
+      // ---- DIN A4 HOCHFORMAT PDF-RENDERER FÜR BAUSTELLEN-ZUSAMMENFASSUNG ----
+      function renderProjectSummaryCanvases(m, hidePrivateNotes) {
+        const W = 1654;
+        const H = 2339;
+        const mL = 110;
+        const mR = 96;
+        const mT = 88;
+        const mB = 104;
+        const cW = W - mL - mR;
+        const sans = 'Arial, Helvetica, sans-serif';
+        const serif = 'Georgia, "Times New Roman", Times, serif';
+
+        const stamp = (appData.settings && appData.settings.companyStamp)
+          ? appData.settings.companyStamp
+          : { line1: '', line2: '', line3: '', line4: '' };
+        const employeeName = String((appData.settings && appData.settings.employeeName) || '').trim();
+
+        const pages = [];
+        let canvas = null;
+        let ctx = null;
+        let y = mT;
+
+        function startSumPage(isFirst) {
+          canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, W, H);
+          pages.push(canvas);
+          y = mT;
+
+          if (isFirst) {
+            const stampLines = [stamp.line1, stamp.line2, stamp.line3, stamp.line4]
+              .map((s) => String(s || '').trim()).filter(Boolean);
+            let sy = y + 26;
+            ctx.fillStyle = '#111111';
+            if (stampLines.length > 0) {
+              drawFittedText(ctx, stampLines[0], mL, sy, 680, 'left', '700 27px ' + sans, 0.72);
+              sy += 32;
+              for (let i = 1; i < stampLines.length; i++) {
+                drawFittedText(ctx, stampLines[i], mL, sy, 680, 'left', '400 20px ' + sans, 0.72);
+                sy += 27;
+              }
+            } else if (appData.settings.formHeader) {
+              drawFittedText(ctx, appData.settings.formHeader, mL, sy, 680, 'left', '700 25px ' + sans, 0.72);
+              sy += 32;
+            }
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#111111';
+            ctx.font = '700 44px ' + serif;
+            ctx.fillText('Baustellen-Übersicht', W - mR, y + 46);
+            ctx.font = '400 22px ' + sans;
+            ctx.fillStyle = '#444444';
+            ctx.fillText('Stand: ' + formatDateDE(todayIso()), W - mR, y + 84);
+
+            y = Math.max(sy + 14, y + 116);
+            ctx.strokeStyle = '#111111';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(mL, y); ctx.lineTo(W - mR, y);
+            ctx.stroke();
+            y += 22;
+
+            const boxH = 122;
+            ctx.fillStyle = '#F5F6F8';
+            ctx.fillRect(mL, y, cW, boxH);
+            ctx.strokeStyle = '#BDBDBD';
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(mL, y, cW, boxH);
+
+            ctx.fillStyle = '#444444';
+            ctx.textAlign = 'left';
+            ctx.font = '700 19px ' + sans;
+            ctx.fillText('BAUVORHABEN / PROJEKT(E)', mL + 18, y + 30);
+            ctx.fillText('ORT', mL + 840, y + 30);
+            ctx.fillText('ZEITRAUM', mL + 18, y + 84);
+            ctx.fillText('ERSTELLT VON', mL + 840, y + 84);
+
+            ctx.fillStyle = '#111111';
+            drawFittedText(ctx, m.title, mL + 18, y + 56, 800, 'left', '700 25px ' + sans, 0.65);
+            drawFittedText(ctx, m.placeStr || '—', mL + 840, y + 56, cW - 860, 'left', '600 24px ' + sans, 0.7);
+            drawFittedText(ctx, m.dateRange, mL + 18, y + 109, 800, 'left', '400 23px ' + sans, 0.7);
+            drawFittedText(ctx, employeeName || '—', mL + 840, y + 109, cW - 860, 'left', '400 23px ' + sans, 0.7);
+            y += boxH + 26;
+          } else {
+            ctx.fillStyle = '#111111';
+            ctx.textAlign = 'left';
+            drawFittedText(ctx, 'Baustellen-Übersicht (Fortsetzung) · ' + m.title, mL, y + 24, cW - 220, 'left', '700 24px ' + serif, 0.7);
+            ctx.textAlign = 'right';
+            ctx.font = '400 20px ' + sans;
+            ctx.fillStyle = '#444444';
+            ctx.fillText(formatDateDE(todayIso()), W - mR, y + 24);
+            y += 42;
+            ctx.strokeStyle = '#111111';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(mL, y); ctx.lineTo(W - mR, y);
+            ctx.stroke();
+            y += 24;
+          }
+        }
+
+        function ensureSumSpace(needH) {
+          if (y + needH > H - mB - 32) {
+            startSumPage(false);
+            return true;
+          }
+          return false;
+        }
+
+        function drawSumSection(title) {
+          ensureSumSpace(72);
+          ctx.fillStyle = '#1F242D';
+          ctx.fillRect(mL, y, cW, 38);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'left';
+          ctx.font = '700 21px ' + sans;
+          ctx.fillText(title, mL + 14, y + 26);
+          y += 50;
+        }
+
+        function drawKeyValLine(leftTxt, rightTxt, bold) {
+          ensureSumSpace(36);
+          const font = (bold ? '700 ' : '400 ') + '22px ' + sans;
+          ctx.fillStyle = '#111111';
+          drawFittedText(ctx, leftTxt, mL + 10, y + 22, cW - 340, 'left', font, 0.7);
+          drawFittedText(ctx, rightTxt, W - mR - 10, y + 22, 310, 'right', '700 22px ' + sans, 0.72);
+          ctx.strokeStyle = '#E2E6EC';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(mL, y + 32); ctx.lineTo(W - mR, y + 32);
+          ctx.stroke();
+          y += 35;
+        }
+
+        function drawWrappedBlock(text) {
+          const lines = wrapCanvasTextLines(ctx, text, cW - 24, '400 21px ' + sans);
+          lines.forEach((ln) => {
+            ensureSumSpace(30);
+            ctx.fillStyle = '#222222';
+            ctx.font = '400 21px ' + sans;
+            ctx.textAlign = 'left';
+            if (ln) ctx.fillText(ln, mL + 12, y + 20);
+            y += 28;
+          });
+        }
+
+        startSumPage(true);
+
+        if (m.projects.length > 1) {
+          drawSumSection('ENTHALTENE PROJEKTE (' + m.projects.length + ')');
+          m.projects.forEach((p) => {
+            const miss = getMissingDocs(p);
+            const st = getStatusLabel(p.status) + (miss.length > 0 ? (' · offen: ' + miss.join(' & ')) : '');
+            drawKeyValLine(formatProjLabel(p, true), st, false);
+          });
+          y += 14;
+        }
+
+        drawSumSection('1. STUNDEN & EINSATZTAGE');
+        drawKeyValLine('Arbeitszeit gesamt (' + m.dayItems.length + ' gebuchte Tage)', formatNumDE(m.totalWork, 2) + ' h', true);
+        drawKeyValLine('Fahrtzeit gesamt', formatNumDE(m.totalTravel, 2) + ' h', false);
+        y += 8;
+        if (m.dayItems.length === 0) {
+          drawWrappedBlock('Keine Kalender-Einträge vorhanden.');
+        } else {
+          m.dayItems.forEach((d) => {
+            const rStr = formatNumDE(d.work, 2) + ' h' + (d.travel > 0 ? (' (+' + formatNumDE(d.travel, 2) + ' h F)') : '');
+            drawKeyValLine(formatDateDE(d.date) + ' · ' + d.tasks, rStr, false);
+          });
+        }
+        y += 18;
+
+        drawSumSection('2. REGIEBLÄTTER & MATERIAL');
+        if (m.jobSheets.length === 0) {
+          drawWrappedBlock('Keine Regie- oder Auftragsblätter vorhanden.');
+        } else {
+          drawKeyValLine('Regieblätter gesamt (' + m.jobSheets.length + ' Stück)', formatNumDE(m.totalJobTeamH, 2) + ' h Team', true);
+          m.jobSheets.forEach((item) => {
+            const j = item.sheet;
+            const head = formatDateDE(j.date) + ' · ' + (JOB_TYPE_LABELS[j.type] || 'Regie') + (j.number ? (' (' + j.number + ')') : '') + (j.subject ? (' – ' + j.subject) : '');
+            drawKeyValLine(head, formatNumDE(item.teamH, 2) + ' h', false);
+            if (j.workText) drawWrappedBlock('Arbeiten: ' + j.workText);
+          });
+        }
+        if (m.materials.length > 0) {
+          y += 10;
+          ensureSumSpace(36);
+          ctx.fillStyle = '#111111';
+          ctx.font = '700 21px ' + sans;
+          ctx.textAlign = 'left';
+          ctx.fillText('Gebündeltes Material:', mL + 10, y + 22);
+          y += 32;
+          m.materials.forEach((mat) => {
+            drawKeyValLine(mat.name, mat.qty + ' ' + mat.unit, false);
+          });
+        }
+        y += 18;
+
+        drawSumSection('3. AUFMASSE (GESAMTSUMMEN)');
+        if (m.measures.length === 0) {
+          drawWrappedBlock('Keine digitalen Aufmaße vorhanden.');
+        } else {
+          drawKeyValLine('Brutto-Dachfläche / Abzüge', formatNumDE(m.measureTotals.grossArea, 2) + ' m² / −' + formatNumDE(m.measureTotals.deductArea, 2) + ' m²', false);
+          drawKeyValLine('Netto-Dachfläche gesamt', formatNumDE(m.measureTotals.netArea, 2) + ' m²', true);
+          drawKeyValLine('Längen gesamt (lfm)', formatNumDE(m.measureTotals.totalLength, 2) + ' lfm', false);
+          drawKeyValLine('Stück-Positionen gesamt', formatNumDE(m.measureTotals.totalPieces, 0) + ' Stk', false);
+          y += 6;
+          m.measures.forEach((item) => {
+            const ms = item.measure;
+            const tot = item.tot;
+            const head = formatDateDE(ms.date) + (ms.title ? (' · ' + ms.title) : '') + (ms.number ? (' (' + ms.number + ')') : '');
+            drawKeyValLine(head, formatNumDE(tot.netArea, 2) + ' m² · ' + formatNumDE(tot.totalLength, 2) + ' lfm', false);
+          });
+        }
+        y += 18;
+
+        drawSumSection('4. OFFENE PUNKTE & BÜRO-STATUS');
+        if (m.openDocs.length === 0 && m.openPack.length === 0 && m.openLeftovers.length === 0) {
+          drawWrappedBlock('Alle Büro-Abgaben, Mitnehm-Punkte und Liegenbleiber sind erledigt.');
+        } else {
+          m.openDocs.forEach((d) => {
+            drawKeyValLine('Büro offen: ' + formatProjLabel(d.project, false), d.missing, false);
+          });
+          m.openPack.forEach((x) => {
+            drawWrappedBlock('• Mitnehmen: ' + x.text + (m.projects.length > 1 ? (' (' + x.project.name + ')') : ''));
+          });
+          m.openLeftovers.forEach((x) => {
+            drawWrappedBlock('• Liegenbleiber: ' + x.text + (m.projects.length > 1 ? (' (' + x.project.name + ')') : ''));
+          });
+        }
+
+        if (!hidePrivateNotes && (m.projNotes.length > 0 || m.dayNotes.length > 0)) {
+          y += 18;
+          drawSumSection('5. NOTIZEN');
+          m.projNotes.forEach((n) => {
+            drawWrappedBlock(formatProjLabel(n.project, false) + ': ' + n.text);
+          });
+          m.dayNotes.forEach((n) => {
+            drawWrappedBlock(formatDateDE(n.date) + ': ' + n.text);
+          });
+        }
+
+        pages.forEach((cv, idx) => {
+          const pctx = cv.getContext('2d');
+          pctx.fillStyle = '#666666';
+          pctx.font = '400 19px ' + sans;
+          pctx.textAlign = 'left';
+          pctx.fillText('DachLog v1.1 · Baustellen-Zusammenfassung (100 % lokal erstellt)', mL, H - 42);
+          pctx.textAlign = 'right';
+          pctx.fillText('Seite ' + (idx + 1) + ' / ' + pages.length, W - mR, H - 42);
+        });
+
+        return pages;
+      }
+
+      async function exportSummaryPdf(preferShare) {
+        if (!currentSummaryState) return;
+        const m = buildProjectSummaryModel(
+          currentSummaryState.projectIds,
+          currentSummaryState.includeFreeText,
+          currentSummaryState.freeTextQuery
+        );
+        const hideNotes = Boolean(toggleSummaryHideNotes.checked);
+        const canvases = renderProjectSummaryCanvases(m, hideNotes);
+        const specs = canvases.map((cv) => ({ canvas: cv, widthPt: 595.28, heightPt: 841.89 }));
+        const pdfBlob = buildOfflinePdfBlob(specs, 0.92);
+        const safeName = m.title.replace(/[^A-Za-z0-9ÄÖÜäöüß._-]+/g, '_').slice(0, 32);
+        const filename = 'Zusammenfassung_' + safeName + '_' + todayIso() + '.pdf';
+
+        if (preferShare && navigator.share && window.File) {
+          try {
+            const file = new File([pdfBlob], filename, { type: 'application/pdf' });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: filename, files: [file] });
+              showToast('Zusammenfassung geteilt ✓');
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        triggerBlobDownload(pdfBlob, filename);
+        showToast('DIN-A4-PDF gespeichert ✓');
+      }
+
+      btnCloseSummaryModal.addEventListener('click', closeProjectSummary);
+      projectSummaryModal.addEventListener('click', (e) => {
+        if (e.target === projectSummaryModal) closeProjectSummary();
+      });
+      toggleSummaryHideNotes.addEventListener('change', renderProjectSummaryModal);
+      btnSummaryPdfSave.addEventListener('click', () => exportSummaryPdf(false));
+      btnSummaryPdfShare.addEventListener('click', () => exportSummaryPdf(true));
+      btnSummaryPrint.addEventListener('click', () => {
+        if (!currentSummaryState) return;
+        const m = buildProjectSummaryModel(
+          currentSummaryState.projectIds,
+          currentSummaryState.includeFreeText,
+          currentSummaryState.freeTextQuery
+        );
+        const canvases = renderProjectSummaryCanvases(m, Boolean(toggleSummaryHideNotes.checked));
+        openPrintCanvases(canvases, 'a4-port');
+      });
+
       // ============================
       // INITIALIZE APP
       // ============================
@@ -13468,6 +16057,14 @@
       initWeekSwipe();
       updateDiagnostics();
       registerServiceWorker();
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          renderTodayHeader();
+          renderBackupBanner();
+        }
+      });
+      setInterval(renderBackupBanner, 60000);
 
       if (appData.settings.pinHash) {
         openPinOverlay('unlock');
