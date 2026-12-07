@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="DachLog">
   <meta name="description" content="DachLog – Persönliche Offline-Arbeits-App für Baustellen, Stunden, Aufmaße und Lohn-Abgleich.">
-  <meta name="dachlog-version" content="1.4">
+  <meta name="dachlog-version" content="1.4.1">
   <meta name="dachlog-update-ui" content="1">
-  <meta name="dachlog-changelog" content="Update-Kachel mit Was-ist-neu &amp; 1-Klick-Sichern-und-Aktualisieren|Stiller Notfall-Schnappschuss vor jedem Update (im Setup wiederherstellbar)|Minutengenaue Fahrtzeit-Eingabe im Tages-Editor (z. B. 6 Min)|Automatischer Split für Fahrzeiten- und Überstundenzettel (DIN A5 quer)">
+  <meta name="dachlog-changelog" content="Bugfix: Eingefrorene untere Tab-Leiste nach Update auf v1.4 behoben|Update-Kachel mit Was-ist-neu &amp; 1-Klick-Sichern-und-Aktualisieren|Stiller Notfall-Schnappschuss vor jedem Update (im Setup wiederherstellbar)|Minutengenaue Fahrtzeit-Eingabe &amp; automatischer Split für Fahrzeiten-/Überstundenzettel (DIN A5 quer)">
   <title>DachLog</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icon-512.png">
@@ -3934,7 +3934,7 @@
         <div class="brand-text">
           <div class="brand-title">
             <span>DachLog</span>
-            <span class="brand-badge">v1.4</span>
+            <span class="brand-badge">v1.4.1</span>
           </div>
           <div class="brand-sub" id="headerSubtitle">Cockpit · 100 % lokal</div>
         </div>
@@ -3992,7 +3992,7 @@
           <div class="update-card hidden" id="updateBannerCard" role="region" aria-label="App-Update verfügbar">
             <div class="card-head" style="margin-bottom: 4px;">
               <h2 class="card-title">Neues Update verfügbar</h2>
-              <span class="stage-tag is-copper" id="updateBannerVer">v1.4</span>
+              <span class="stage-tag is-copper" id="updateBannerVer">v1.4.1</span>
             </div>
             <p class="muted" id="updateBannerIntro">Eine neue Version von DachLog liegt bereit. Vor dem Wechsel wird automatisch ein Notfall-Stand gesichert.</p>
             <ul class="update-list" id="updateChangelogList"></ul>
@@ -4965,7 +4965,7 @@
             </div>
             <div class="diag-grid">
               <span class="muted">App-Version</span>
-              <span class="diag-val" id="diagAppVersion">Release v1.4</span>
+              <span class="diag-val" id="diagAppVersion">Release v1.4.1</span>
               <span class="muted">Start-Modus</span>
               <span class="diag-val" id="diagDisplayMode">Browser</span>
               <span class="muted">Offline-Cache (SW)</span>
@@ -4976,7 +4976,7 @@
               <span class="diag-val" id="diagOnlineStatus">Prüfe…</span>
             </div>
             <div class="changelog-box">
-              <div style="font-size: 12.5px; font-weight: 800; color: var(--copper-hi); margin-bottom: 5px;">Was ist neu in v1.4?</div>
+              <div style="font-size: 12.5px; font-weight: 800; color: var(--copper-hi); margin-bottom: 5px;">Was ist neu in v1.4.1?</div>
               <ul class="update-list" id="setupChangelogList" style="margin: 0; font-size: 12.5px;"></ul>
             </div>
             <div style="margin-top: 12px;">
@@ -5851,8 +5851,9 @@
       const UI_STORAGE_KEY = 'dachlog_ui_v1';
       const DATA_STORAGE_KEY = 'dachlog_data_v1';
       const EMERGENCY_SNAPSHOT_KEY = 'dachlog_emergency_snapshot_v1';
-      const APP_VERSION = '1.4';
+      const APP_VERSION = '1.4.1';
       const APP_CHANGELOG = [
+        'Bugfix: Eingefrorene untere Tab-Leiste nach Update auf v1.4 behoben',
         'Automatische Update-Kachel mit „Was ist neu?“ & 1-Klick „Sichern & Aktualisieren“',
         'Stiller interner Notfall-Schnappschuss vor jedem Update (im Setup wiederherstellbar)',
         'Minutengenaue Fahrtzeit-Eingabe im Tages-Editor (z. B. 6 Min direkt vom Bordcomputer)',
@@ -8522,7 +8523,7 @@
               label: 'Fahrtzeit',
               cells: travelDaysMin.map((m) => formatMinutesHM(m)),
               sumText: formatMinutesHM(totalTravelMin),
-              tasksText: 'Fahrzeiten (minuten­genau)'.replace('­', '')
+              tasksText: 'Fahrzeiten (minutengenau)'
             });
           }
         }
@@ -14610,9 +14611,7 @@
           return;
         }
         const ok = window.confirm(
-          'Notfall-Schnappschuss vom ' + formatTimestampDE(snap.savedAt, true) + ' (v' + (snap.version || '?') + ') wiederherstellen?
-
-' +
+          'Notfall-Schnappschuss vom ' + formatTimestampDE(snap.savedAt, true) + ' (v' + (snap.version || '?') + ') wiederherstellen?\n\n' +
           'Alle aktuellen Einträge werden auf diesen Sicherheits-Stand zurückgesetzt.'
         );
         if (!ok) return;
