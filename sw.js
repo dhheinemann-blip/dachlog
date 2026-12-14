@@ -1,21 +1,22 @@
-/* DachLog Service Worker – v1.4 (Offline-First + sicheres 1-Klick-Update)
+/* DachLog Service Worker – v1.6 (Variante A: Netz zuerst mit 3s-Timeout, offline sofort aus Speicher)
  * 100 % lokal & offlinefähig für GitHub Pages.
  * Strategie:
  * - sw.js selbst: niemals abfangen
  * - Update-Prüfung (?dachlog_check=1): direkt vom Netz (no-store), Cache bleibt unberührt
  * - Update anwenden (?dachlog_apply=1 oder Message APPLY_UPDATE): frisch vom Netz (no-store) laden & Cache erneuern
  * - HTML / Navigation:
- *     * Wenn die gespeicherte App die v1.4-Update-Kachel kennt (dachlog-update-ui):
- *       Cache-First (sofortiger Start offline & online, neue Version erst per Update-Kachel laden)
- *     * Solange noch eine ältere Version (<= v1.3) im Cache liegt:
- *       Network-First (no-cache), damit das einmalige Upgrade auf v1.4 automatisch ankommt
+ *   * Offline (navigator.onLine === false): sofort aus dem Speicher (Cache) starten
+ *   * Online: Netz zuerst (no-cache) mit kurzem 3-Sekunden-Timeout -> neue Version kommt nach
+ *     GitHub-Upload automatisch an; bei Funkloch/Timeout sofort Fallback auf gespeicherten Stand
  * - Statische Assets (Manifest, Icon): Cache-First mit stillem Hintergrund-Abgleich
  * - Löscht beim Aktivieren ausschließlich alte dachlog-cache-* Caches (schützt andere Apps)
  */
 'use strict';
 
-const CACHE_NAME = 'dachlog-cache-v1.4';
+const SW_VERSION = '1.6';
+const CACHE_NAME = 'dachlog-cache-v1.6';
 const CACHE_PREFIX = 'dachlog-cache-';
+const NET_TIMEOUT_MS = 3000;
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -30,9 +31,55 @@ function isHtmlRequest(req, url) {
   return accept.includes('text/html');
 }
 
-async function fetchFreshHtml() {
-  const freshReq = new Request('./index.html', { cache: 'no-store' });
-  const netResp = await fetch(freshReq);
+function fetchWithTimeout(url, options, timeoutMs) {
+  const ms = Number(timeoutMs) || NET_TIMEOUT_MS;
+  const opts = Object.assign({}, options || {});
+
+  if (typeof AbortController === 'function') {
+    const controller = new AbortController();
+    opts.signal = controller.signal;
+    const timer = setTimeout(() => {
+      try {
+        controller.abort();
+      } catch (err) {
+        // ignore abort error
+      }
+    }, ms);
+    return fetch(url, opts).finally(() => clearTimeout(timer));
+  }
+
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        reject(new Error('Network timeout'));
+      }
+    }, ms);
+    fetch(url, opts).then(
+      (resp) => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(resp);
+        }
+      },
+      (err) => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          reject(err);
+        }
+      }
+    );
+  });
+}
+
+async function fetchFreshHtml(cacheMode, timeoutMs) {
+  const mode = cacheMode || 'no-store';
+  const netResp = timeoutMs
+    ? await fetchWithTimeout('./index.html', { cache: mode }, timeoutMs)
+    : await fetch('./index.html', { cache: mode });
   if (!netResp || !netResp.ok) {
     throw new Error('HTTP ' + (netResp ? netResp.status : 'offline'));
   }
@@ -44,23 +91,13 @@ async function fetchFreshHtml() {
   return netResp;
 }
 
-async function hasInteractiveUpdateUi(cachedResponse) {
-  if (!cachedResponse) return false;
-  try {
-    const html = await cachedResponse.clone().text();
-    return html.indexOf('name="dachlog-update-ui"') !== -1;
-  } catch (err) {
-    return false;
-  }
-}
-
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await Promise.all(
       CORE_ASSETS.map(async (assetUrl) => {
         try {
-          const resp = await fetch(new Request(assetUrl, { cache: 'no-cache' }));
+          const resp = await fetchWithTimeout(assetUrl, { cache: 'no-cache' }, 5000);
           if (resp && resp.ok) {
             await cache.put(assetUrl, resp);
           }
@@ -105,7 +142,7 @@ self.addEventListener('fetch', (event) => {
   if (url.searchParams.has('dachlog_apply')) {
     event.respondWith((async () => {
       try {
-        return await fetchFreshHtml();
+        return await fetchFreshHtml('no-store', 8000);
       } catch (err) {
         const cache = await caches.open(CACHE_NAME);
         return (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
@@ -114,27 +151,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. HTML / App-Start (Navigation)
+  // 3. HTML / App-Start (Navigation): Variante A – Netz zuerst mit 3s-Timeout, offline sofort aus Cache
   if (isHtmlRequest(req, url)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = (await cache.match('./index.html')) || (await cache.match('./')) || (await cache.match(req));
 
-      // Wenn bereits eine Version mit Update-Kachel (>= v1.4) im Cache liegt:
-      // Sofort aus dem Cache starten -> Update-Kachel fragt sicher vor dem Wechsel!
-      if (cached && await hasInteractiveUpdateUi(cached)) {
+      // Offline sofort aus dem lokalen Speicher starten (0 ms Wartezeit)
+      if (self.navigator && self.navigator.onLine === false && cached) {
         return cached;
       }
 
-      // Erstbesuch oder ältere Version (<= v1.3): frisch vom Netz laden, offline Cache nutzen
+      // Online: bis zu 3 Sekunden frisch vom Netz holen & Cache direkt aktualisieren
       try {
-        const netResp = await fetch(new Request(req.url, { cache: 'no-cache' }));
-        if (netResp && netResp.ok) {
-          cache.put('./index.html', netResp.clone()).catch(() => {});
-          cache.put('./', netResp.clone()).catch(() => {});
-        }
-        return netResp;
+        return await fetchFreshHtml('no-cache', NET_TIMEOUT_MS);
       } catch (err) {
+        // Timeout, Funkloch oder Server-Aussetzer -> sofort gespeicherten Stand nutzen
         return cached || Response.error();
       }
     })());
@@ -145,7 +177,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(req);
-    const netPromise = fetch(req)
+    const netPromise = fetch(req, { cache: 'no-cache' })
       .then((netResp) => {
         if (netResp && netResp.ok) {
           cache.put(req, netResp.clone()).catch(() => {});
@@ -172,12 +204,20 @@ self.addEventListener('message', (event) => {
     return;
   }
 
+  if (data.type === 'GET_VERSION') {
+    const replyPort = event.ports && event.ports[0] ? event.ports[0] : null;
+    if (replyPort) {
+      replyPort.postMessage({ version: SW_VERSION, cacheName: CACHE_NAME });
+    }
+    return;
+  }
+
   if (data.type === 'APPLY_UPDATE') {
     const replyPort = event.ports && event.ports[0] ? event.ports[0] : null;
     event.waitUntil((async () => {
       try {
-        await fetchFreshHtml();
-        if (replyPort) replyPort.postMessage({ ok: true });
+        await fetchFreshHtml('no-store', 8000);
+        if (replyPort) replyPort.postMessage({ ok: true, version: SW_VERSION });
       } catch (err) {
         if (replyPort) {
           replyPort.postMessage({ ok: false, error: String(err && err.message ? err.message : err) });
