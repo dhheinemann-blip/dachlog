@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="DachLog">
   <meta name="description" content="DachLog – Persönliche Offline-Arbeits-App für Baustellen, Stunden, Nachweise und Aufmaße.">
-  <meta name="dachlog-version" content="1.6">
+  <meta name="dachlog-version" content="1.7">
   <meta name="dachlog-update-ui" content="1">
-  <meta name="dachlog-changelog" content="Angedockte 3er-Schnellstart-Leiste überdeckungsfrei auf allen 4 Tabs|Neues Fach Mängel &amp; Hof (Kategorien, Spracheingabe, Foto, Offline-Liste, WhatsApp &amp; E-Mail)|DIN-A5 Vollbild-Zoom für Wochenzettel &amp; Fahrzeiten-/Überstundenzettel (2-Finger-Zoom, Doppeltipp, Schieben)|Lohn-Abgleich aus Oberfläche entfernt (Daten bleiben 100 % geschützt für separate Lohn-App)|Fahrtzeit überall durchgängig minutengenau berechnet &amp; angezeigt|Dauerhafter Update-Fix (Netz zuerst mit 3s-Timeout, offline sofort aus Speicher)">
+  <meta name="dachlog-changelog" content="Erweiterter Baustellenstunden- &amp; Materialnachweis mit 5 Reitern, Gesamtliste, Büro-Ampel, Anfahrt, Geräten, Entsorgung, Wetter &amp; Besonderheiten|Selbstlernende Offline-Worterkennung getrennt für Material, Geräte &amp; Entsorgung (im Setup bereinigbar)|Optionale digitale Kundenunterschrift &amp; Durchschrift (100 % offline, Vollbild-Kundenvorschau &amp; Änderungsschutz)|Einheitliche Touch-Buttons (Speichern oben &amp; unten, Versenden-Menü, dezenter Papierkorb) in allen Eingabe-Fenstern|Chronologische Reihenfolge (oben nach unten) auf Zettel 2, in Nachweisen &amp; Listen|Freischaltcode-Sperre (30 Tage Offline-Frist, Backup auf Sperrbildschirm) vorbereitet &amp; sw.js v1.7">
   <title>DachLog</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icon-512.png">
@@ -4318,6 +4318,399 @@
         object-fit: contain;
       }
     }
+
+    /* ======================== */
+    /* DACHLOG v1.7 ADDITIONS   */
+    /* ======================== */
+    .modal-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .modal-head-btn {
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+
+    .modal-head-btn:active { transform: scale(0.95); }
+
+    .modal-head-btn.is-save {
+      background: linear-gradient(135deg, var(--copper) 0%, #B85B27 100%);
+      border-color: var(--copper-hi);
+      color: #FFFFFF;
+    }
+
+    .modal-foot-trash {
+      flex: 0 0 auto !important;
+      width: 44px !important;
+      min-width: 44px;
+      min-height: 45px;
+      padding: 0 !important;
+      font-size: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--err);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .modal-foot-trash:active {
+      transform: scale(0.94);
+      background: var(--err-dim);
+      border-color: var(--err);
+    }
+
+    /* Nachweis: schmale 5er-Reiter-Leiste direkt unter Modal-Kopf */
+    .js-tab-bar {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 5px;
+      padding: 7px 10px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border-strong);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .js-tab-bar::-webkit-scrollbar { display: none; }
+
+    .js-tab-btn {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .js-tab-btn.is-active {
+      background: var(--copper-dim);
+      border-color: var(--copper);
+      color: var(--copper-hi);
+    }
+
+    .js-tab-cnt {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      color: var(--text);
+    }
+
+    .js-tab-btn.is-active .js-tab-cnt {
+      background: var(--copper);
+      color: #FFFFFF;
+    }
+
+    /* Büro-Ampel (Baustelle fertig vs. Folgetermin nötig) */
+    .ampel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ampel-btn {
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ampel-btn:active { transform: scale(0.97); }
+
+    .ampel-btn.is-done-active {
+      background: var(--ok-dim);
+      border-color: var(--ok);
+      color: var(--ok);
+      box-shadow: 0 0 0 1px var(--ok);
+    }
+
+    .ampel-btn.is-follow-active {
+      background: var(--err-dim);
+      border-color: var(--err);
+      color: var(--err);
+      box-shadow: 0 0 0 1px var(--err);
+    }
+
+    /* Wetter-Chips (mehrfach wählbar) */
+    .weather-chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .weather-chip {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .weather-chip.is-on {
+      background: var(--info-dim);
+      border-color: var(--info);
+      color: var(--info);
+    }
+
+    /* Selbstlernende Offline-Worterkennung Vorschlags-Leiste */
+    .suggest-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .suggest-chip {
+      min-height: 30px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--copper-border);
+      background: var(--copper-dim);
+      color: var(--copper-hi);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .suggest-chip:active {
+      transform: scale(0.95);
+      background: var(--copper);
+      color: #FFFFFF;
+    }
+
+    /* Gesamtliste-Modal & Versand-Menü & Kundenunterschrift */
+    #jsOverviewModal { z-index: 88; }
+    #unifiedSendModal { z-index: 89; }
+    #clientSignModal { z-index: 99; }
+
+    .ov-row {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .ov-row:active { border-color: var(--copper); transform: scale(0.99); }
+    .ov-row-left { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+    .ov-row-right { flex-shrink: 0; font-weight: 800; color: var(--copper-hi); font-size: 12.5px; }
+
+    /* Abgesperrte Kundenunterschrift (Vollbild) */
+    .sign-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      overscroll-behavior: none;
+    }
+
+    .sign-head {
+      flex: 0 0 auto;
+      padding: calc(10px + var(--safe-top)) 14px 10px 14px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--copper-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sign-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px calc(18px + var(--safe-bottom)) 14px;
+    }
+
+    .sign-foot {
+      flex: 0 0 auto;
+      padding: 10px 14px calc(12px + var(--safe-bottom)) 14px;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      gap: 8px;
+    }
+
+    .sign-canvas-wrap {
+      background: #FFFFFF;
+      border: 2px solid var(--copper);
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: none;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .sign-canvas {
+      display: block;
+      width: 100%;
+      height: 210px;
+      touch-action: none;
+      cursor: crosshair;
+      background: #FFFFFF;
+    }
+
+    .sign-canvas-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: #8A94A6;
+      pointer-events: none;
+    }
+
+    .sign-doc-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sign-doc-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #FFFFFF;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .sign-status-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--ok);
+      background: var(--ok-dim);
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    /* Freischaltcode-Sperrbildschirm */
+    .license-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px calc(24px + var(--safe-bottom)) 20px;
+      overflow-y: auto;
+    }
+
+    .license-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-elev);
+      border: 1px solid var(--copper-border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .license-input {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--copper-border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-align: center;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .license-input:focus { border-color: var(--copper-hi); }
+
+    .license-msg {
+      font-size: 13px;
+      min-height: 20px;
+      margin: 0 0 14px 0;
+      color: var(--text-muted);
+    }
+
+    .license-msg.is-err { color: var(--err); font-weight: 700; }
+    .license-msg.is-ok { color: var(--ok); font-weight: 700; }
+
+    @media (max-width: 390px) {
+      .modal-head-btn { font-size: 11.5px; padding: 4px 8px; min-height: 34px; }
+      .js-tab-btn { font-size: 11.5px; padding: 5px 8px; }
+      .ampel-btn { font-size: 12px; padding: 7px 6px; }
+    }
   </style>
   <style id="dynamicPrintPageRule">@media print { @page { size: 210mm 148mm; margin: 0; } }</style>
 </head>
@@ -4336,7 +4729,7 @@
         <div class="brand-text">
           <div class="brand-title">
             <span>DachLog</span>
-            <span class="brand-badge">v1.6</span>
+            <span class="brand-badge">v1.7</span>
           </div>
           <div class="brand-sub" id="headerSubtitle">Cockpit</div>
         </div>
@@ -4386,7 +4779,7 @@
           <div class="update-card hidden" id="updateBannerCard" role="region" aria-label="App-Update verfügbar">
             <div class="card-head" style="margin-bottom: 4px;">
               <h2 class="card-title">Neues Update verfügbar</h2>
-              <span class="stage-tag is-copper" id="updateBannerVer">v1.6</span>
+              <span class="stage-tag is-copper" id="updateBannerVer">v1.7</span>
             </div>
             <p class="muted" id="updateBannerIntro">Eine neue Version von DachLog liegt bereit. Vor dem Wechsel wird automatisch ein Notfall-Stand gesichert.</p>
             <ul class="update-list" id="updateChangelogList"></ul>
@@ -5045,6 +5438,25 @@
                 <div class="team-grid" id="actChipSetupList"></div>
               </div>
 
+              <!-- Wortvorschläge (Material, Geräte, Entsorgung) -->
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Wortvorschläge (Nachweis)</h2>
+                  <span class="stage-tag is-live" id="dictWordCountBadge">Offline</span>
+                </div>
+                <p class="muted" style="margin-bottom: 10px;">Gelernte Begriffe für Material, Geräte und Entsorgung (im JSON-Backup enthalten). Tippe auf × zum Bereinigen.</p>
+                <div class="seg-bar" id="setupDictCatBar" style="margin-bottom: 9px;">
+                  <button class="seg-btn is-active" type="button" data-dictcat="material">Material</button>
+                  <button class="seg-btn" type="button" data-dictcat="equipment">Geräte</button>
+                  <button class="seg-btn" type="button" data-dictcat="disposal">Entsorg.</button>
+                </div>
+                <div class="inline-add">
+                  <input class="input" id="inputDictWord" type="text" maxlength="48" placeholder="Neuen Begriff hinzufügen…" autocomplete="off">
+                  <button class="btn btn-primary" id="btnAddDictWord" type="button">+</button>
+                </div>
+                <div class="team-grid" id="setupDictList"></div>
+              </div>
+
               <!-- PIN-Sperre -->
               <div class="card">
                 <div class="card-head">
@@ -5066,7 +5478,7 @@
                 </div>
                 <div class="diag-grid">
                   <span class="muted">App-Version</span>
-                  <span class="diag-val" id="diagAppVersion">Release v1.6</span>
+                  <span class="diag-val" id="diagAppVersion">Release v1.7</span>
                   <span class="muted">Start-Modus</span>
                   <span class="diag-val" id="diagDisplayMode">Browser</span>
                   <span class="muted">Offline-Cache (SW)</span>
@@ -5075,6 +5487,8 @@
                   <span class="diag-val" id="diagStorageStatus">Prüfe…</span>
                   <span class="muted">Verbindung</span>
                   <span class="diag-val" id="diagOnlineStatus">Prüfe…</span>
+                  <span class="muted">Zugangscode</span>
+                  <span class="diag-val" id="diagLicenseStatus">Vorbereitet (aus)</span>
                 </div>
                 <div class="emergency-snap-box hidden" id="emergencySnapBox">
                   <div style="min-width: 0;">
@@ -5084,7 +5498,7 @@
                   <button class="btn btn-xs btn-danger" id="btnRestoreEmergencySnap" type="button">Wiederherstellen</button>
                 </div>
                 <div class="changelog-box">
-                  <div style="font-size: 12.5px; font-weight: 800; color: var(--copper-hi); margin-bottom: 5px;">Was ist neu in v1.6?</div>
+                  <div style="font-size: 12.5px; font-weight: 800; color: var(--copper-hi); margin-bottom: 5px;">Was ist neu in v1.7?</div>
                   <ul class="update-list" id="setupChangelogList" style="margin: 0; font-size: 12.5px;"></ul>
                 </div>
                 <div style="margin-top: 12px;">
@@ -5162,7 +5576,10 @@
             <h2 class="modal-title" id="dayEditorTitle">Tag buchen</h2>
             <div class="brand-sub" id="dayEditorSub">Tages-Soll</div>
           </div>
-          <button class="modal-close" id="btnCloseDayEditor" type="button" aria-label="Schließen">&times;</button>
+          <div class="modal-head-actions">
+            <button class="modal-head-btn is-save" id="btnDeSaveTop" type="button">✓ Speichern</button>
+            <button class="modal-close" id="btnCloseDayEditor" type="button" aria-label="Schließen">&times;</button>
+          </div>
         </div>
         <div class="modal-body has-foot">
           <!-- Lücken- / Wochenend-Hinweis (nur bei Bedarf sichtbar) -->
@@ -5294,14 +5711,14 @@
         </div>
         <!-- Feststehende Fußleiste unten -->
         <div class="modal-foot">
-          <button class="btn btn-primary" id="btnDeSave" type="button">Speichern</button>
+          <button class="btn btn-primary" id="btnDeSave" type="button">✓ Speichern</button>
           <button class="btn btn-ok hidden" id="btnDeSaveNext" type="button">Speichern &amp; weiter →</button>
-          <button class="btn btn-danger hidden" id="btnDeDelete" type="button">Löschen</button>
+          <button class="modal-foot-trash hidden" id="btnDeDelete" type="button" aria-label="Tag löschen" title="Löschen">🗑</button>
         </div>
       </div>
     </div>
 
-    <!-- MODAL: BAUSTELLENSTUNDEN- UND MATERIALNACHWEIS (INKL. OPTIONALEM AUFMASS) -->
+    <!-- MODAL: BAUSTELLENSTUNDEN- UND MATERIALNACHWEIS (v1.7 – 5 REITER, AMPEL, GERÄTE, ENTSORGUNG, UNTERSCHRIFT) -->
     <div class="modal-backdrop hidden" id="jobSheetModal" data-no-tab-swipe="true">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -5309,101 +5726,218 @@
             <h2 class="modal-title" id="jsModalTitle">Stunden &amp; Material</h2>
             <div class="brand-sub" id="jsModalSub">Baustellenstunden- und Materialnachweis · DIN A4</div>
           </div>
-          <button class="modal-close" id="btnCloseJobSheet" type="button" aria-label="Schließen">&times;</button>
+          <div class="modal-head-actions">
+            <button class="modal-head-btn" id="btnJsOpenOverview" type="button" title="Gesamtliste öffnen">📋 Liste</button>
+            <button class="modal-head-btn is-save" id="btnJsSaveTop" type="button">✓ Speichern</button>
+            <button class="modal-close" id="btnCloseJobSheet" type="button" aria-label="Schließen">&times;</button>
+          </div>
         </div>
-        <div class="modal-body has-foot">
-          <!-- Baustelle (neue Baustelle wird beim Speichern automatisch mit angelegt) -->
-          <div class="field">
-            <label class="field-label" for="jsProjectSelect">Baustelle / Bauvorhaben</label>
-            <div class="inline-add">
-              <select class="select" id="jsProjectSelect"></select>
-              <button class="btn btn-sm" id="btnJsNewProject" type="button" title="Neue Baustelle anlegen">+ Neu</button>
-            </div>
-          </div>
 
-          <div class="field" id="jsFreeProjectWrap">
-            <label class="field-label" for="jsProjectNameInput">Neue Baustelle (wird automatisch angelegt)</label>
-            <div class="input-mic-wrap">
-              <input class="input" id="jsProjectNameInput" type="text" maxlength="70" placeholder="z. B. Müller · Dachreparatur" autocomplete="off">
-              <button class="mic-inline-btn" type="button" data-voice-target="jsProjectNameInput" data-voice-mode="smart" aria-label="Baustelle diktieren" title="Diktieren">🎤</button>
-            </div>
-          </div>
+        <!-- Schmale 5er-Reiter-Leiste mit Zählern -->
+        <div class="js-tab-bar" id="jsTabBar" role="tablist">
+          <button class="js-tab-btn is-active" type="button" data-jstab="head" role="tab">Kopf &amp; Info</button>
+          <button class="js-tab-btn" type="button" data-jstab="hours" role="tab">Stunden <span class="js-tab-cnt" id="jsTabCntHours">0</span></button>
+          <button class="js-tab-btn" type="button" data-jstab="mat" role="tab">Material <span class="js-tab-cnt" id="jsTabCntMat">0</span></button>
+          <button class="js-tab-btn" type="button" data-jstab="equip" role="tab">Geräte &amp; Entsorg. <span class="js-tab-cnt" id="jsTabCntEquip">0</span></button>
+          <button class="js-tab-btn" type="button" data-jstab="measure" role="tab">Aufmaß <span class="js-tab-cnt" id="jsTabCntMeasure">0</span></button>
+        </div>
 
-          <div class="form-grid-2" style="margin-bottom: 12px;">
-            <div>
-              <label class="field-label" for="jsPlaceInput">Ort</label>
-              <input class="input" id="jsPlaceInput" type="text" maxlength="50" placeholder="Ort" autocomplete="off">
-            </div>
-            <div>
-              <label class="field-label">Zeitraum (automatisch)</label>
-              <div class="js-range-box" id="jsAutoRangeDisplay">—</div>
-            </div>
-          </div>
-
-          <!-- Was wurde gemacht? -->
-          <div class="field">
-            <div class="mic-row">
-              <label class="field-label" for="jsWorkText" style="margin: 0;">Was wurde gemacht?</label>
-              <button class="btn-mic" id="btnJsDictate" type="button">🎤 Diktieren</button>
-            </div>
-            <textarea class="textarea" id="jsWorkText" style="min-height: 86px;" placeholder="Kurz beschreiben oder per Mikrofon einsprechen…"></textarea>
-            <div class="setting-desc" id="jsMicStatus" style="margin-top: 4px;">Tipp: Mikrofon-Button oder Tastatur-Mikrofon (offline) nutzen.</div>
-          </div>
-
-          <!-- Stunden-Block -->
-          <div class="divider"></div>
-          <div class="field">
-            <div class="card-head" style="margin-bottom: 6px;">
-              <label class="field-label" style="margin: 0;">Stunden (Tage &amp; Leute)</label>
-              <button class="btn btn-xs" id="btnJsPullCalHours" type="button">Aus Kalender</button>
-            </div>
-
-            <div class="js-active-date-bar">
-              <button class="cal-arrow" id="btnJsActiveDatePrev" type="button" aria-label="Einen Tag zurück">&#8249;</button>
-              <input class="input" id="jsActiveDateInput" type="date" aria-label="Aktives Tagesdatum für Stundenzeilen">
-              <button class="cal-arrow" id="btnJsActiveDateNext" type="button" aria-label="Einen Tag vor">&#8250;</button>
-              <button class="btn btn-xs" id="btnJsActiveDateToday" type="button">Heute</button>
-            </div>
-
-            <div class="quick-code-bar" id="jsQuickCodes"></div>
-            <div id="jsTeamRows"></div>
-
-            <div class="js-sum-strip">
-              <div class="js-sum-line">
-                <span>Gesamtstunden</span>
-                <span id="jsTeamSumLabel" style="color: var(--copper-hi);">0,0 h</span>
-              </div>
-              <div class="js-sum-line is-sub hidden" id="jsExtraSumRow">
-                <span>davon Zusatz / Std.-Lohn</span>
-                <span id="jsExtraSumLabel">0,0 h</span>
+        <div class="modal-body has-foot" id="jsModalBody">
+          <!-- REITER 1: KOPF & INFO -->
+          <div id="jsPaneHead">
+            <div class="field">
+              <label class="field-label" for="jsProjectSelect">Baustelle / Bauvorhaben</label>
+              <div class="inline-add">
+                <select class="select" id="jsProjectSelect"></select>
+                <button class="btn btn-sm" id="btnJsNewProject" type="button" title="Neue Baustelle anlegen">+ Neu</button>
               </div>
             </div>
-            <button class="btn btn-sm" id="btnJsAddManualCode" type="button" style="width: 100%;">+ Stundenzeile manuell hinzufügen</button>
-          </div>
 
-          <!-- Material-Block -->
-          <div class="divider"></div>
-          <div class="field">
-            <div class="card-head" style="margin-bottom: 6px;">
-              <label class="field-label" style="margin: 0;">Material (Stk · lfm · m² · kg)</label>
-              <span class="stage-tag" id="jsMatCountBadge">0 Pos.</span>
+            <div class="field" id="jsFreeProjectWrap">
+              <label class="field-label" for="jsProjectNameInput">Neue Baustelle (wird automatisch angelegt)</label>
+              <div class="input-mic-wrap">
+                <input class="input" id="jsProjectNameInput" type="text" maxlength="70" placeholder="z. B. Müller · Dachreparatur" autocomplete="off">
+                <button class="mic-inline-btn" type="button" data-voice-target="jsProjectNameInput" data-voice-mode="smart" aria-label="Baustelle diktieren" title="Diktieren">🎤</button>
+              </div>
             </div>
-            <div id="jsMaterialRows"></div>
-            <button class="btn" id="btnJsAddMaterial" type="button">+ Material-Zeile hinzufügen</button>
+
+            <div class="form-grid-2" style="margin-bottom: 12px;">
+              <div>
+                <label class="field-label" for="jsPlaceInput">Ort</label>
+                <div class="input-mic-wrap">
+                  <input class="input" id="jsPlaceInput" type="text" maxlength="50" placeholder="Ort" autocomplete="off">
+                  <button class="mic-inline-btn is-compact" type="button" data-voice-target="jsPlaceInput" data-voice-mode="smart" aria-label="Ort diktieren" title="Diktieren">🎤</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label">Zeitraum (automatisch)</label>
+                <div class="js-range-box" id="jsAutoRangeDisplay">—</div>
+              </div>
+            </div>
+
+            <!-- Büro-Ampel -->
+            <div class="field">
+              <label class="field-label">Büro-Ampel (optional – gut sichtbar im PDF-Kopf)</label>
+              <div class="ampel-grid" id="jsAmpelGrid">
+                <button class="ampel-btn" type="button" data-ampel="done" id="btnJsAmpelDone">✓ Baustelle fertig</button>
+                <button class="ampel-btn" type="button" data-ampel="followup" id="btnJsAmpelFollow">✕ Folgetermin nötig</button>
+              </div>
+              <div class="hidden" id="jsFollowUpReasonWrap" style="margin-top: 6px;">
+                <div class="input-mic-wrap">
+                  <input class="input" id="jsFollowUpReason" type="text" maxlength="120" placeholder="Grund für Folgetermin (optional)…" autocomplete="off">
+                  <button class="mic-inline-btn" type="button" data-voice-target="jsFollowUpReason" data-voice-mode="append" aria-label="Grund diktieren" title="Diktieren">🎤</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Was wurde gemacht? -->
+            <div class="field">
+              <div class="mic-row">
+                <label class="field-label" for="jsWorkText" style="margin: 0;">Was wurde gemacht?</label>
+                <button class="btn-mic" id="btnJsDictate" type="button">🎤 Diktieren</button>
+              </div>
+              <textarea class="textarea" id="jsWorkText" style="min-height: 82px;" placeholder="Kurz beschreiben oder per Mikrofon einsprechen…"></textarea>
+              <div class="setting-desc" id="jsMicStatus" style="margin-top: 4px;">Tipp: Mikrofon-Button oder Tastatur-Mikrofon (offline) nutzen.</div>
+            </div>
+
+            <!-- Anfahrt / Abfahrt (optional) -->
+            <div class="field">
+              <label class="field-label">Anfahrt / Abfahrt (optional)</label>
+              <div class="form-grid-2">
+                <div>
+                  <input class="input" id="jsTravelKm" type="text" inputmode="decimal" maxlength="20" placeholder="Entfernung (km), z. B. 42">
+                </div>
+                <div>
+                  <input class="input" id="jsTravelTime" type="text" maxlength="30" placeholder="Zeit, z. B. 45 Min">
+                </div>
+              </div>
+            </div>
+
+            <!-- Wetter (optional, mehrfach wählbar) -->
+            <div class="field">
+              <label class="field-label">Wetter (optional – mehrfach wählbar)</label>
+              <div class="weather-chip-bar" id="jsWeatherChips">
+                <button class="weather-chip" type="button" data-weather="Trocken">Trocken</button>
+                <button class="weather-chip" type="button" data-weather="Regen">Regen</button>
+                <button class="weather-chip" type="button" data-weather="Wind">Wind</button>
+                <button class="weather-chip" type="button" data-weather="Sturm">Sturm</button>
+                <button class="weather-chip" type="button" data-weather="Frost">Frost</button>
+                <button class="weather-chip" type="button" data-weather="Schnee">Schnee</button>
+                <button class="weather-chip" type="button" data-weather="Gewitter">Gewitter</button>
+              </div>
+              <div class="input-mic-wrap">
+                <input class="input" id="jsWeatherNote" type="text" maxlength="80" placeholder="Zusatz zum Wetter (z. B. 3,5 Std. Regenunterbrechung)…" autocomplete="off">
+                <button class="mic-inline-btn" type="button" data-voice-target="jsWeatherNote" data-voice-mode="append" aria-label="Wetter-Zusatz diktieren" title="Diktieren">🎤</button>
+              </div>
+            </div>
+
+            <!-- Besonderheiten (optional) -->
+            <div class="field">
+              <div class="mic-row">
+                <label class="field-label" for="jsSpecialNotes" style="margin: 0;">Besonderheiten (optional)</label>
+                <button class="btn-mic" type="button" data-voice-target="jsSpecialNotes" data-voice-mode="append">🎤 Diktieren</button>
+              </div>
+              <textarea class="textarea" id="jsSpecialNotes" style="min-height: 58px;" placeholder="z. B. Bedenken angemeldet, bauseitige Vorleistung fehlte…"></textarea>
+            </div>
+
+            <!-- Kundenunterschrift-Hinweis (wenn unterschrieben) -->
+            <div class="sign-status-card hidden" id="jsSignStatusCard"></div>
+
+            <!-- 3 klare Zustände: In Arbeit -> Bereit fürs Büro -> Abgegeben (speichert sofort mit!) -->
+            <div class="divider"></div>
+            <div class="field">
+              <div class="js-workflow-box" id="jsWorkflowBox">
+                <div class="card-head" style="margin-bottom: 6px;">
+                  <span style="font-size: 13.5px; font-weight: 800;">Status des Nachweises</span>
+                  <span class="stage-tag is-copper" id="jsWorkflowBadge">In Arbeit</span>
+                </div>
+                <div class="muted" id="jsWorkflowDesc" style="font-size: 12.5px; margin-bottom: 10px;">Kann täglich weitergeführt werden – erscheint erst nach Abschluss auf dem Cockpit.</div>
+                <button class="btn btn-ok" id="btnJsMarkReady" type="button">✓ Arbeit abgeschlossen → Bereit fürs Büro</button>
+                <div class="btn-row hidden" id="jsReadyActionsRow" style="margin-top: 8px;">
+                  <button class="btn btn-ok btn-sm" id="btnJsMarkSubmitted" type="button" style="width:100%;">✓ Als abgegeben abhaken</button>
+                  <button class="btn btn-sm" id="btnJsBackToWork" type="button" style="width:100%;">↺ Wieder in Arbeit</button>
+                </div>
+                <div class="hidden" id="jsSubmittedActionsRow" style="margin-top: 8px;">
+                  <button class="btn btn-sm" id="btnJsReopenFromSubmitted" type="button" style="width:100%;">↺ Wieder öffnen (In Arbeit)</button>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- Optionales Aufmaß (aufklappbar – erscheint im PDF/Bild nur, wenn ausgefüllt) -->
-          <div class="divider"></div>
-          <div class="field">
-            <button class="soft-collapse-btn" id="btnToggleJsAufmass" type="button" aria-expanded="false">
-              <span>📐 Aufmaß &amp; Handskizze (optional)</span>
-              <span style="display:inline-flex; align-items:center; gap:6px;">
+          <!-- REITER 2: STUNDEN -->
+          <div id="jsPaneHours" class="hidden">
+            <div class="field">
+              <div class="card-head" style="margin-bottom: 6px;">
+                <label class="field-label" style="margin: 0;">Stunden (chronologisch · Tage &amp; Leute)</label>
+                <button class="btn btn-xs" id="btnJsPullCalHours" type="button">Aus Kalender</button>
+              </div>
+
+              <div class="js-active-date-bar">
+                <button class="cal-arrow" id="btnJsActiveDatePrev" type="button" aria-label="Einen Tag zurück">&#8249;</button>
+                <input class="input" id="jsActiveDateInput" type="date" aria-label="Aktives Tagesdatum für Stundenzeilen">
+                <button class="cal-arrow" id="btnJsActiveDateNext" type="button" aria-label="Einen Tag vor">&#8250;</button>
+                <button class="btn btn-xs" id="btnJsActiveDateToday" type="button">Heute</button>
+              </div>
+
+              <div class="quick-code-bar" id="jsQuickCodes"></div>
+              <div id="jsTeamRows"></div>
+
+              <div class="js-sum-strip">
+                <div class="js-sum-line">
+                  <span>Gesamtstunden</span>
+                  <span id="jsTeamSumLabel" style="color: var(--copper-hi);">0,0 h</span>
+                </div>
+                <div class="js-sum-line is-sub hidden" id="jsExtraSumRow">
+                  <span>davon Zusatz / Std.-Lohn</span>
+                  <span id="jsExtraSumLabel">0,0 h</span>
+                </div>
+              </div>
+              <button class="btn btn-sm" id="btnJsAddManualCode" type="button" style="width: 100%;">+ Stundenzeile manuell hinzufügen</button>
+            </div>
+          </div>
+
+          <!-- REITER 3: MATERIAL -->
+          <div id="jsPaneMat" class="hidden">
+            <div class="field">
+              <div class="card-head" style="margin-bottom: 6px;">
+                <label class="field-label" style="margin: 0;">Material (Stk · lfm · m² · kg)</label>
+                <span class="stage-tag" id="jsMatCountBadge">0 Pos.</span>
+              </div>
+              <div id="jsMaterialRows"></div>
+              <button class="btn" id="btnJsAddMaterial" type="button">+ Material-Zeile hinzufügen</button>
+            </div>
+          </div>
+
+          <!-- REITER 4: GERÄTE & ENTSORGUNG -->
+          <div id="jsPaneEquip" class="hidden">
+            <div class="field">
+              <div class="card-head" style="margin-bottom: 6px;">
+                <label class="field-label" style="margin: 0;">Geräte, Gerüst, Kran, LKW &amp; Sonderwerkzeug</label>
+                <span class="stage-tag" id="jsEquipCountBadge">0 Pos.</span>
+              </div>
+              <p class="muted" style="font-size: 12px; margin-bottom: 8px;">Std. · Tage · Wo. · lfm + Bezeichnung (erscheint im PDF nur, wenn ausgefüllt).</p>
+              <div id="jsEquipRows"></div>
+              <button class="btn" id="btnJsAddEquip" type="button">+ Gerät / Maschine / Gerüst hinzufügen</button>
+            </div>
+
+            <div class="divider"></div>
+            <div class="field">
+              <div class="card-head" style="margin-bottom: 6px;">
+                <label class="field-label" style="margin: 0;">Entsorgung (m³ · lfm · m² · kg)</label>
+                <span class="stage-tag" id="jsDisposalCountBadge">0 Pos.</span>
+              </div>
+              <div id="jsDisposalRows"></div>
+              <button class="btn" id="btnJsAddDisposal" type="button">+ Entsorgungs-Zeile hinzufügen</button>
+            </div>
+          </div>
+
+          <!-- REITER 5: AUFMASS & HANDSKIZZE -->
+          <div id="jsPaneMeasure" class="hidden">
+            <div class="field">
+              <div class="card-head" style="margin-bottom: 6px;">
+                <label class="field-label" style="margin: 0;">📐 Aufmaß &amp; Handskizze (optional)</label>
                 <span class="stage-tag" id="jsAufmassBadge">Leer</span>
-                <span id="jsAufmassArrow">▾</span>
-              </span>
-            </button>
-
-            <div id="jsAufmassBody" class="hidden" style="margin-top: 8px;">
+              </div>
               <p class="muted" style="font-size: 12px; margin-bottom: 8px;">Erscheint auf dem DIN-A4-Nachweis nur, wenn mindestens eine Maßzeile oder Skizze eingetragen ist.</p>
 
               <div id="jsMeasureLinesList"></div>
@@ -5438,43 +5972,12 @@
               <div id="jsSketchList"></div>
             </div>
           </div>
-
-          <!-- 3 klare Zustände: In Arbeit -> Bereit fürs Büro -> Abgegeben -->
-          <div class="divider"></div>
-          <div class="field">
-            <div class="js-workflow-box" id="jsWorkflowBox">
-              <div class="card-head" style="margin-bottom: 6px;">
-                <span style="font-size: 13.5px; font-weight: 800;">Status des Nachweises</span>
-                <span class="stage-tag is-copper" id="jsWorkflowBadge">In Arbeit</span>
-              </div>
-              <div class="muted" id="jsWorkflowDesc" style="font-size: 12.5px; margin-bottom: 10px;">Kann täglich weitergeführt werden – nervt nicht auf dem Cockpit.</div>
-              <button class="btn btn-ok" id="btnJsMarkReady" type="button">✓ Arbeit abgeschlossen → Bereit fürs Büro</button>
-              <div class="btn-row hidden" id="jsReadyActionsRow" style="margin-top: 8px;">
-                <button class="btn btn-ok btn-sm" id="btnJsMarkSubmitted" type="button" style="width:100%;">✓ Als abgegeben abhaken</button>
-                <button class="btn btn-sm" id="btnJsBackToWork" type="button" style="width:100%;">↺ Wieder in Arbeit</button>
-              </div>
-              <div class="hidden" id="jsSubmittedActionsRow" style="margin-top: 8px;">
-                <button class="btn btn-sm" id="btnJsReopenFromSubmitted" type="button" style="width:100%;">↺ Wieder öffnen (In Arbeit)</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2-Knopf Versand + kleiner Druckansicht-Link -->
-          <div class="divider"></div>
-          <div class="field">
-            <label class="field-label">Nachweis versenden / ausgeben (DIN A4)</label>
-            <div class="export-two-grid">
-              <button class="btn btn-ok" id="btnJsExportPng" type="button">Per WhatsApp (Bild)</button>
-              <button class="btn btn-primary" id="btnJsExportPdf" type="button">PDF fürs Büro</button>
-            </div>
-            <div class="export-link-row">
-              <button class="btn-text-link" id="btnJsPrint" type="button">Druckansicht</button>
-            </div>
-          </div>
         </div>
+
         <div class="modal-foot">
-          <button class="btn btn-primary" id="btnJsSave" type="button">Nachweis speichern</button>
-          <button class="btn btn-danger hidden" id="btnJsDelete" type="button">Löschen</button>
+          <button class="btn btn-primary" id="btnJsSave" type="button">✓ Speichern</button>
+          <button class="btn btn-ok" id="btnJsOpenSendMenu" type="button">📤 Versenden</button>
+          <button class="modal-foot-trash hidden" id="btnJsDelete" type="button" aria-label="Nachweis löschen" title="Löschen">🗑</button>
         </div>
       </div>
     </div>
@@ -5487,7 +5990,10 @@
             <h2 class="modal-title" id="amModalTitle">Neues Aufmaß</h2>
             <div class="brand-sub" id="amModalSub">DIN A4 · Freie Maße &amp; Skizzen-Foto</div>
           </div>
-          <button class="modal-close" id="btnCloseMeasure" type="button" aria-label="Schließen">&times;</button>
+          <div class="modal-head-actions">
+            <button class="modal-head-btn is-save" id="btnAmSaveTop" type="button">✓ Speichern</button>
+            <button class="modal-close" id="btnCloseMeasure" type="button" aria-label="Schließen">&times;</button>
+          </div>
         </div>
         <div class="modal-body has-foot">
           <!-- Baustelle -->
@@ -5595,22 +6101,11 @@
             </div>
           </div>
 
-          <!-- Export -->
-          <div class="divider"></div>
-          <div class="field">
-            <label class="field-label">Aufmaß versenden / ausgeben (DIN A4)</label>
-            <div class="export-two-grid">
-              <button class="btn btn-ok" id="btnAmExportPng" type="button">Per WhatsApp (Bild)</button>
-              <button class="btn btn-primary" id="btnAmExportPdf" type="button">PDF fürs Büro</button>
-            </div>
-            <div class="export-link-row">
-              <button class="btn-text-link" id="btnAmPrint" type="button">Druckansicht</button>
-            </div>
-          </div>
         </div>
         <div class="modal-foot">
-          <button class="btn btn-primary" id="btnAmSave" type="button">Aufmaß speichern</button>
-          <button class="btn btn-danger hidden" id="btnAmDelete" type="button">Löschen</button>
+          <button class="btn btn-primary" id="btnAmSave" type="button">✓ Speichern</button>
+          <button class="btn btn-ok" id="btnAmOpenSendMenu" type="button">📤 Versenden</button>
+          <button class="modal-foot-trash hidden" id="btnAmDelete" type="button" aria-label="Aufmaß löschen" title="Löschen">🗑</button>
         </div>
       </div>
     </div>
@@ -5640,9 +6135,12 @@
       <div class="modal-sheet">
         <div class="modal-head">
           <h2 class="modal-title" id="projectFormTitle">Neue Baustelle</h2>
-          <button class="modal-close" id="btnCloseFormModal" type="button" aria-label="Schließen">&times;</button>
+          <div class="modal-head-actions">
+            <button class="modal-head-btn is-save" id="btnProjSaveTop" type="button">✓ Speichern</button>
+            <button class="modal-close" id="btnCloseFormModal" type="button" aria-label="Schließen">&times;</button>
+          </div>
         </div>
-        <div class="modal-body">
+        <div class="modal-body has-foot">
           <div class="field">
             <label class="field-label" for="projNameInput">Baustelle / Name *</label>
             <div class="input-mic-wrap">
@@ -5697,7 +6195,9 @@
           </div>
 
           <div class="dup-warn-box hidden" id="projDupWarnBox"></div>
-          <button class="btn btn-primary" id="btnSaveProjectForm" type="button">Baustelle speichern</button>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-primary" id="btnSaveProjectForm" type="button">✓ Speichern</button>
         </div>
       </div>
     </div>
@@ -6042,9 +6542,12 @@
             <h2 class="modal-title">Mängel &amp; Hof</h2>
             <div class="brand-sub">Fahrzeuge, Maschinen &amp; Lager · Offline-Merkliste</div>
           </div>
-          <button class="modal-close" id="btnCloseYardDefect" type="button" aria-label="Schließen">&times;</button>
+          <div class="modal-head-actions">
+            <button class="modal-head-btn is-save" id="btnYdSaveTop" type="button">✓ Speichern</button>
+            <button class="modal-close" id="btnCloseYardDefect" type="button" aria-label="Schließen">&times;</button>
+          </div>
         </div>
-        <div class="modal-body">
+        <div class="modal-body has-foot">
           <!-- Neue Meldung erfassen -->
           <div class="card is-copper-card" style="padding: 12px; margin-bottom: 12px;">
             <div class="field-label" style="margin-bottom: 6px;">Kategorie wählen</div>
@@ -6099,6 +6602,9 @@
 
           <div id="ydReportsList"></div>
         </div>
+        <div class="modal-foot">
+          <button class="btn btn-primary" id="btnYdAddReportFoot" type="button">✓ Meldung merken (offline)</button>
+        </div>
       </div>
     </div>
 
@@ -6124,6 +6630,128 @@
           <button class="sz-ctrl-btn hidden" id="btnSzNextPage" type="button" aria-label="Nächste Seite">›</button>
         </div>
         <div class="sz-hint">2 Finger = Zoomen · Doppeltipp = Rein/Raus · 1 Finger = Schieben</div>
+      </div>
+    </div>
+
+    <!-- MODAL: NACHWEIS GESAMTLISTE (v1.7) -->
+    <div class="modal-backdrop hidden is-top" id="jsOverviewModal" data-no-tab-swipe="true">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div style="min-width: 0;">
+            <h2 class="modal-title">📋 Gesamtliste</h2>
+            <div class="brand-sub">Tippen springt direkt zum Bearbeiten</div>
+          </div>
+          <button class="modal-close" id="btnCloseJsOverview" type="button" aria-label="Schließen">&times;</button>
+        </div>
+        <div class="modal-body" id="jsOverviewBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: EINHEITLICHES VERSAND-MENÜ (v1.7) -->
+    <div class="modal-backdrop hidden is-top" id="unifiedSendModal" data-no-tab-swipe="true">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div style="min-width: 0;">
+            <h2 class="modal-title" id="usModalTitle">📤 Versenden</h2>
+            <div class="brand-sub" id="usModalSub">DIN A4 · Offline erstellt</div>
+          </div>
+          <button class="modal-close" id="btnCloseUnifiedSend" type="button" aria-label="Schließen">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="export-two-grid" style="margin-bottom: 10px;">
+            <button class="btn btn-ok" id="btnUsWhatsApp" type="button">💬 WhatsApp (Bild)</button>
+            <button class="btn btn-primary" id="btnUsPdf" type="button">📄 PDF fürs Büro</button>
+          </div>
+          <button class="btn" id="btnUsPrint" type="button" style="margin-bottom: 10px;">🖨 Druckansicht</button>
+
+          <div id="usNachweisExtras" class="hidden">
+            <div class="divider"></div>
+            <button class="btn btn-primary" id="btnUsClientSign" type="button" style="margin-bottom: 8px;">✍️ Kundenunterschrift einholen</button>
+            <div class="muted hidden" id="usClientSignInfo" style="font-size: 12px; margin-bottom: 10px;"></div>
+            <button class="btn btn-ok" id="btnUsMarkSubmitted" type="button">✓ Als abgegeben abhaken</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOLLBILD: DIGITALE KUNDENUNTERSCHRIFT & DURCHSCHRIFT (v1.7 – 100 % OFFLINE) -->
+    <div class="sign-overlay hidden" id="clientSignModal" data-no-tab-swipe="true" role="dialog" aria-modal="true" aria-label="Kundenunterschrift">
+      <div class="sign-head">
+        <div style="min-width: 0;">
+          <h2 class="modal-title" id="csTitle">Kundenansicht · Nachweis</h2>
+          <div class="brand-sub" id="csSub">Nur dieses Dokument sichtbar · 100 % offline</div>
+        </div>
+        <button class="modal-close" id="btnCloseClientSign" type="button" aria-label="Abbrechen">&times;</button>
+      </div>
+
+      <div class="sign-body">
+        <!-- Schritt 1: Abgesperrte DIN-A4-Vorschau -->
+        <div id="csStepPreview">
+          <div class="sign-doc-preview" id="csPreviewPages"></div>
+        </div>
+
+        <!-- Schritt 2: Unterschriftsfeld -->
+        <div id="csStepSign" class="hidden">
+          <p class="muted" style="margin-bottom: 10px;">Hiermit bestätige ich die aufgeführten Arbeiten und Materialien:</p>
+          <div class="sign-canvas-wrap">
+            <canvas class="sign-canvas" id="csCanvas" width="720" height="320"></canvas>
+            <div class="sign-canvas-hint">Mit Finger oder Stift unterschreiben</div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; margin-bottom: 12px;">
+            <button class="btn btn-sm" id="btnCsClear" type="button">↺ Neu unterschreiben</button>
+          </div>
+          <div class="field">
+            <label class="field-label" for="csSignerName">Name in Druckbuchstaben (optional)</label>
+            <input class="input" id="csSignerName" type="text" maxlength="60" placeholder="z. B. Max Mustermann" autocomplete="off">
+          </div>
+          <div class="wk-opt-row" style="margin-top: 8px;">
+            <div>
+              <div class="wk-opt-title">Digitale Durchschrift an Bauherrn</div>
+              <div class="wk-opt-sub">Wird auf dem Blatt vermerkt und kann im nächsten Schritt sofort geteilt werden.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chkCsClientCopy" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Schritt 3: Kontroll-Ansicht MIT Unterschrift & 1-Klick-Durchschrift -->
+        <div id="csStepConfirm" class="hidden">
+          <div class="sign-status-card" id="csConfirmInfo">Unterschrift eingefügt ✓</div>
+          <div class="sign-doc-preview" id="csConfirmPages"></div>
+        </div>
+      </div>
+
+      <div class="sign-foot" id="csFootPreview">
+        <button class="btn btn-primary" id="btnCsToSign" type="button">✍️ Weiter zur Unterschrift →</button>
+      </div>
+      <div class="sign-foot hidden" id="csFootSign">
+        <button class="btn btn-sm" id="btnCsBackPreview" type="button">← Zurück</button>
+        <button class="btn btn-primary" id="btnCsApplySign" type="button">Unterschrift prüfen →</button>
+      </div>
+      <div class="sign-foot hidden" id="csFootConfirm">
+        <button class="btn btn-ok" id="btnCsSendCopy" type="button">📤 Durchschrift an Bauherrn</button>
+        <button class="btn btn-primary" id="btnCsFinish" type="button">✓ Fertig</button>
+      </div>
+    </div>
+
+    <!-- FREISCHALTCODE-SPERRBILDSCHIRM (v1.7 – SCHLAFEND SOLANGE KEINE URL HINTERLEGT) -->
+    <div class="license-overlay hidden" id="licenseOverlay" data-no-tab-swipe="true" role="dialog" aria-modal="true" aria-label="DachLog Freischaltung">
+      <div class="license-box">
+        <div class="pin-logo" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+            <path d="M10 31L32 13L54 31" stroke="#E89B66" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="42" r="12" stroke="#D97E48" stroke-width="3.6"/>
+            <path d="M32 42L27 38M32 42L38 38.5" stroke="#F4B684" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 class="pin-title" id="licTitle">DachLog Freischaltung</h2>
+        <p class="license-msg" id="licMsg">Bitte deinen persönlichen Freischaltcode eingeben.</p>
+        <input class="license-input" id="licCodeInput" type="text" maxlength="32" placeholder="DL-XXXX-XX" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+        <button class="btn btn-primary" id="btnLicActivate" type="button" style="margin-bottom: 10px;">Freischalten</button>
+        <button class="btn btn-sm hidden" id="btnLicBackup" type="button" style="width: 100%; margin-top: 6px;">💾 Eigenes Backup sichern</button>
+        <p class="muted" style="font-size: 11.5px; margin-top: 12px;">Es wird nur Code + zufällige Geräte-ID geprüft. Alle Arbeitsdaten bleiben 100 % lokal auf deinem Handy.</p>
       </div>
     </div>
 
@@ -6174,15 +6802,23 @@
       const UI_STORAGE_KEY = 'dachlog_ui_v1';
       const DATA_STORAGE_KEY = 'dachlog_data_v1';
       const EMERGENCY_SNAPSHOT_KEY = 'dachlog_emergency_snapshot_v1';
-      const APP_VERSION = '1.6';
+      const LICENSE_STORAGE_KEY = 'dachlog_license_v1';
+      const LICENSE_ENDPOINT_URL = ''; // Hier später die Google Apps Script /exec-URL eintragen (leer = Sperre aus)
+      const LICENSE_OFFLINE_GRACE_DAYS = 30;
+      const APP_VERSION = '1.7';
       const APP_CHANGELOG = [
-        'Feste, angedockte 3er-Schnellstart-Leiste (+ Stunden, + Nachweis, + Materialliste) überdeckungsfrei auf allen 4 Tabs',
-        'Neues Fach „Mängel & Hof“ auf dem Cockpit (1-Klick-Kategorien, Mikrofon, Foto, Offline-Merkliste, WhatsApp & E-Mail)',
-        'DIN-A5 Vollbild-Zoom für Wochenzettel & Fahrzeiten-/Überstundenzettel (2-Finger-Zoom, Doppeltipp, +/− & freies Schieben)',
-        'Lohn-Abgleich aus der Oberfläche entfernt – alle bisherigen Daten bleiben für die spätere Lohn-App 100 % erhalten',
-        'Fahrtzeit in der gesamten App durchgängig minutengenau berechnet & angezeigt (z. B. 6 Min / 1:06 h F)',
-        'Dauerhafter Update-Fix (Netz zuerst mit 3-Sekunden-Timeout, offline sofort aus Speicher)'
+        'Erweiterter Baustellenstunden- & Materialnachweis mit 5 Reitern, Gesamtliste, Büro-Ampel, Anfahrt, Geräten, Entsorgung, Wetter & Besonderheiten',
+        'Selbstlernende Offline-Worterkennung getrennt für Material, Geräte & Entsorgung (im JSON-Backup gesichert & im Setup bereinigbar)',
+        'Optionale digitale Kundenunterschrift & Durchschrift (100 % offline, abgesperrte Vollbild-Vorschau & Änderungsschutz)',
+        'Einheitliche Touch-Buttons (Speichern oben & unten, Versenden-Menü, dezentes Papierkorb-Symbol) in allen Eingabe-Fenstern',
+        'Konsequent chronologische Reihenfolge (oben nach unten) auf Zettel 2, in Nachweisen & Listen',
+        'Freischaltcode-Sperre (30 Tage Offline-Frist, Backup auf Sperrbildschirm) vorbereitet & sw.js auf v1.7 aktualisiert'
       ];
+      const DEFAULT_WORD_DICTS = {
+        material: ['Dachlatten', 'Konterlatten', 'Unterspannbahn', 'Glaswolle', 'Holzfaser', 'Dachziegel', 'Firstziegel', 'Schrauben', 'Dichtband', 'Zinkblech', 'OSB-Platte', 'KVH'],
+        equipment: ['Kran', 'LKW', 'Gerüst', 'Gerüstböcke', 'Sandwich-Säge', 'Schrägaufzug', 'Bauaufzug', 'Kompressor', 'Bautrockner', 'Rüttelplatte'],
+        disposal: ['Glaswolle', 'Bauschutt', 'Altholz', 'Bitumen', 'Folie / Kunststoff', 'Eternit / KMF', 'Metallschrott', 'Mischabfall']
+      };
       const MIN_CAL_YEAR = 2025;
 
       const TAB_TITLES = [
@@ -6263,7 +6899,12 @@
             pinHash: null,
             backupReminderDays: 7,
             lastBackupAt: null,
-            activityChips: ['Eindecken', 'Lattung', 'Klempnerei', 'Flachdach', 'Reparatur', 'Holzbau']
+            activityChips: ['Eindecken', 'Lattung', 'Klempnerei', 'Flachdach', 'Reparatur', 'Holzbau'],
+            wordDictionaries: {
+              material: DEFAULT_WORD_DICTS.material.slice(),
+              equipment: DEFAULT_WORD_DICTS.equipment.slice(),
+              disposal: DEFAULT_WORD_DICTS.disposal.slice()
+            }
           },
           timeEntries: [],
           measures: [],
@@ -6363,11 +7004,24 @@
       let deMoreStatusOpen = false;
       let deMoreOpen = false;
       let jsAufmassOpen = false;
+      let jsActiveTab = 'head';
+      let jsSiteStatus = '';
+      let jsWeatherSelected = [];
+      let jsEquipEntries = [];
+      let jsDisposalEntries = [];
+      let jsClientSignature = null;
+      let jsClientSignerName = '';
+      let jsClientSignedAt = null;
+      let jsClientCopyRequested = false;
+      let jsClientCopySentAt = null;
+      let jsSignedContentHash = '';
       let jsMeasureLines = [];
       let jsMeasureSketches = [];
       let jsPendingDeleteSketchIds = [];
       let jsCreatedUnsavedSketchIds = [];
       let jsWorkflowState = 'in_progress';
+      let setupDictCat = 'material';
+      let unifiedSendKind = null;
       let sketchPickerTarget = 'am';
       let quickSendSheetId = null;
       let setupBasicOpen = false;
@@ -6484,10 +7138,92 @@
       const btnToggleDoneArchive = document.getElementById('btnToggleDoneArchive');
       const projectArchiveWrap = document.getElementById('projectArchiveWrap');
       const projectArchiveContainer = document.getElementById('projectArchiveContainer');
-      const btnToggleJsAufmass = document.getElementById('btnToggleJsAufmass');
       const jsAufmassBadge = document.getElementById('jsAufmassBadge');
-      const jsAufmassArrow = document.getElementById('jsAufmassArrow');
-      const jsAufmassBody = document.getElementById('jsAufmassBody');
+      const jsTabBar = document.getElementById('jsTabBar');
+      const jsModalBody = document.getElementById('jsModalBody');
+      const jsTabCntHours = document.getElementById('jsTabCntHours');
+      const jsTabCntMat = document.getElementById('jsTabCntMat');
+      const jsTabCntEquip = document.getElementById('jsTabCntEquip');
+      const jsTabCntMeasure = document.getElementById('jsTabCntMeasure');
+      const jsPaneHead = document.getElementById('jsPaneHead');
+      const jsPaneHours = document.getElementById('jsPaneHours');
+      const jsPaneMat = document.getElementById('jsPaneMat');
+      const jsPaneEquip = document.getElementById('jsPaneEquip');
+      const jsPaneMeasure = document.getElementById('jsPaneMeasure');
+      const btnJsOpenOverview = document.getElementById('btnJsOpenOverview');
+      const btnJsSaveTop = document.getElementById('btnJsSaveTop');
+      const btnJsOpenSendMenu = document.getElementById('btnJsOpenSendMenu');
+      const btnDeSaveTop = document.getElementById('btnDeSaveTop');
+      const btnAmSaveTop = document.getElementById('btnAmSaveTop');
+      const btnAmOpenSendMenu = document.getElementById('btnAmOpenSendMenu');
+      const btnProjSaveTop = document.getElementById('btnProjSaveTop');
+      const btnYdSaveTop = document.getElementById('btnYdSaveTop');
+      const btnYdAddReportFoot = document.getElementById('btnYdAddReportFoot');
+      const jsAmpelGrid = document.getElementById('jsAmpelGrid');
+      const btnJsAmpelDone = document.getElementById('btnJsAmpelDone');
+      const btnJsAmpelFollow = document.getElementById('btnJsAmpelFollow');
+      const jsFollowUpReasonWrap = document.getElementById('jsFollowUpReasonWrap');
+      const jsFollowUpReason = document.getElementById('jsFollowUpReason');
+      const jsTravelKm = document.getElementById('jsTravelKm');
+      const jsTravelTime = document.getElementById('jsTravelTime');
+      const jsWeatherChips = document.getElementById('jsWeatherChips');
+      const jsWeatherNote = document.getElementById('jsWeatherNote');
+      const jsSpecialNotes = document.getElementById('jsSpecialNotes');
+      const jsSignStatusCard = document.getElementById('jsSignStatusCard');
+      const jsEquipCountBadge = document.getElementById('jsEquipCountBadge');
+      const jsEquipRows = document.getElementById('jsEquipRows');
+      const btnJsAddEquip = document.getElementById('btnJsAddEquip');
+      const jsDisposalCountBadge = document.getElementById('jsDisposalCountBadge');
+      const jsDisposalRows = document.getElementById('jsDisposalRows');
+      const btnJsAddDisposal = document.getElementById('btnJsAddDisposal');
+      const jsOverviewModal = document.getElementById('jsOverviewModal');
+      const btnCloseJsOverview = document.getElementById('btnCloseJsOverview');
+      const jsOverviewBody = document.getElementById('jsOverviewBody');
+      const unifiedSendModal = document.getElementById('unifiedSendModal');
+      const usModalTitle = document.getElementById('usModalTitle');
+      const usModalSub = document.getElementById('usModalSub');
+      const btnCloseUnifiedSend = document.getElementById('btnCloseUnifiedSend');
+      const btnUsWhatsApp = document.getElementById('btnUsWhatsApp');
+      const btnUsPdf = document.getElementById('btnUsPdf');
+      const btnUsPrint = document.getElementById('btnUsPrint');
+      const usNachweisExtras = document.getElementById('usNachweisExtras');
+      const btnUsClientSign = document.getElementById('btnUsClientSign');
+      const usClientSignInfo = document.getElementById('usClientSignInfo');
+      const btnUsMarkSubmitted = document.getElementById('btnUsMarkSubmitted');
+      const clientSignModal = document.getElementById('clientSignModal');
+      const csTitle = document.getElementById('csTitle');
+      const csSub = document.getElementById('csSub');
+      const btnCloseClientSign = document.getElementById('btnCloseClientSign');
+      const csStepPreview = document.getElementById('csStepPreview');
+      const csPreviewPages = document.getElementById('csPreviewPages');
+      const csStepSign = document.getElementById('csStepSign');
+      const csCanvas = document.getElementById('csCanvas');
+      const btnCsClear = document.getElementById('btnCsClear');
+      const csSignerName = document.getElementById('csSignerName');
+      const chkCsClientCopy = document.getElementById('chkCsClientCopy');
+      const csStepConfirm = document.getElementById('csStepConfirm');
+      const csConfirmInfo = document.getElementById('csConfirmInfo');
+      const csConfirmPages = document.getElementById('csConfirmPages');
+      const csFootPreview = document.getElementById('csFootPreview');
+      const btnCsToSign = document.getElementById('btnCsToSign');
+      const csFootSign = document.getElementById('csFootSign');
+      const btnCsBackPreview = document.getElementById('btnCsBackPreview');
+      const btnCsApplySign = document.getElementById('btnCsApplySign');
+      const csFootConfirm = document.getElementById('csFootConfirm');
+      const btnCsSendCopy = document.getElementById('btnCsSendCopy');
+      const btnCsFinish = document.getElementById('btnCsFinish');
+      const dictWordCountBadge = document.getElementById('dictWordCountBadge');
+      const setupDictCatBar = document.getElementById('setupDictCatBar');
+      const inputDictWord = document.getElementById('inputDictWord');
+      const btnAddDictWord = document.getElementById('btnAddDictWord');
+      const setupDictList = document.getElementById('setupDictList');
+      const diagLicenseStatus = document.getElementById('diagLicenseStatus');
+      const licenseOverlay = document.getElementById('licenseOverlay');
+      const licTitle = document.getElementById('licTitle');
+      const licMsg = document.getElementById('licMsg');
+      const licCodeInput = document.getElementById('licCodeInput');
+      const btnLicActivate = document.getElementById('btnLicActivate');
+      const btnLicBackup = document.getElementById('btnLicBackup');
       const jsMeasureLinesList = document.getElementById('jsMeasureLinesList');
       const btnJsAddMeasureLine = document.getElementById('btnJsAddMeasureLine');
       const btnJsDictateMeasureLine = document.getElementById('btnJsDictateMeasureLine');
@@ -6842,9 +7578,7 @@
       const jsMatCountBadge = document.getElementById('jsMatCountBadge');
       const jsMaterialRows = document.getElementById('jsMaterialRows');
       const btnJsAddMaterial = document.getElementById('btnJsAddMaterial');
-      const btnJsExportPdf = document.getElementById('btnJsExportPdf');
-      const btnJsExportPng = document.getElementById('btnJsExportPng');
-      const btnJsPrint = document.getElementById('btnJsPrint');
+      // v1.7: Nachweis-Versand läuft über das einheitliche Versand-Menü
       const btnJsSave = document.getElementById('btnJsSave');
       const btnJsDelete = document.getElementById('btnJsDelete');
 
@@ -6874,9 +7608,7 @@
       const amSketchList = document.getElementById('amSketchList');
       const toggleAmSubmitted = document.getElementById('toggleAmSubmitted');
       const amSubmittedSub = document.getElementById('amSubmittedSub');
-      const btnAmExportPdf = document.getElementById('btnAmExportPdf');
-      const btnAmExportPng = document.getElementById('btnAmExportPng');
-      const btnAmPrint = document.getElementById('btnAmPrint');
+      // v1.7: Aufmaß-Versand läuft über das einheitliche Versand-Menü
       const btnAmSave = document.getElementById('btnAmSave');
       const btnAmDelete = document.getElementById('btnAmDelete');
 
@@ -7254,6 +7986,14 @@
         merged.weekSubmissions = (rawObj.weekSubmissions && typeof rawObj.weekSubmissions === 'object' && !Array.isArray(rawObj.weekSubmissions))
           ? Object.assign({}, rawObj.weekSubmissions)
           : {};
+        const rawDicts = (rawObj.settings && rawObj.settings.wordDictionaries && typeof rawObj.settings.wordDictionaries === 'object')
+          ? rawObj.settings.wordDictionaries
+          : {};
+        merged.settings.wordDictionaries = {
+          material: Array.isArray(rawDicts.material) ? rawDicts.material.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 120) : DEFAULT_WORD_DICTS.material.slice(),
+          equipment: Array.isArray(rawDicts.equipment) ? rawDicts.equipment.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 120) : DEFAULT_WORD_DICTS.equipment.slice(),
+          disposal: Array.isArray(rawDicts.disposal) ? rawDicts.disposal.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 120) : DEFAULT_WORD_DICTS.disposal.slice()
+        };
         // Bundesland bleibt still auf NI (Backup-Kompatibilität)
         merged.settings.federalState = 'NI';
         return merged;
@@ -8693,6 +9433,8 @@
         const otProjOrder = [];
         const trvProjMap = {};
         const trvProjOrder = [];
+        const otChronOrder = [];
+        const otChronSeen = {};
         const otDailyDetails = [[], [], [], [], [], []];
 
         function ensureAbsenceRow(code) {
@@ -8746,6 +9488,10 @@
                   };
                   trvProjOrder.push(key);
                 }
+                if (!otChronSeen['trv:' + key]) {
+                  otChronSeen['trv:' + key] = true;
+                  otChronOrder.push({ kind: 'travel', key: key });
+                }
                 trvProjMap[key].mins[i] += tMin;
                 trvProjMap[key].totalMin += tMin;
                 otDailyDetails[i].push({ type: 'travel', label: displayName, mins: tMin });
@@ -8791,6 +9537,10 @@
                       taskKeys: {}
                     };
                     otProjOrder.push(key);
+                  }
+                  if (!otChronSeen['ot:' + key]) {
+                    otChronSeen['ot:' + key] = true;
+                    otChronOrder.push({ kind: 'overtime', key: key });
                   }
                   const oRow = otProjMap[key];
                   oRow.mins[i] += otMin;
@@ -8867,28 +9617,26 @@
           });
         });
 
-        // ---- ZETTEL 2: FAHRZEITEN- UND ÜBERSTUNDENZETTEL (Std:Min) ----
+        // ---- ZETTEL 2: FAHRZEITEN- UND ÜBERSTUNDENZETTEL (Std:Min, streng chronologisch Mo->Sa) ----
         const overtimeRows = [];
         let totalOvertimeMin = 0;
 
-        otProjOrder.forEach((key) => {
-          const o = otProjMap[key];
-          if (o.totalMin <= 0) return;
-          totalOvertimeMin += o.totalMin;
-          overtimeRows.push({
-            kind: 'overtime',
-            label: o.label,
-            cells: o.mins.map((m) => formatMinutesHM(m)),
-            sumText: formatMinutesHM(o.totalMin),
-            tasksText: o.tasks.join(', ')
-          });
-        });
-
-        if (totalTravelMin > 0) {
-          if (wkTravelByProject && trvProjOrder.length > 0) {
-            trvProjOrder.forEach((key) => {
-              const tr = trvProjMap[key];
-              if (tr.totalMin <= 0) return;
+        if (wkTravelByProject) {
+          otChronOrder.forEach((ev) => {
+            if (ev.kind === 'overtime') {
+              const o = otProjMap[ev.key];
+              if (!o || o.totalMin <= 0) return;
+              totalOvertimeMin += o.totalMin;
+              overtimeRows.push({
+                kind: 'overtime',
+                label: o.label,
+                cells: o.mins.map((m) => formatMinutesHM(m)),
+                sumText: formatMinutesHM(o.totalMin),
+                tasksText: o.tasks.join(', ')
+              });
+            } else if (ev.kind === 'travel') {
+              const tr = trvProjMap[ev.key];
+              if (!tr || tr.totalMin <= 0) return;
               overtimeRows.push({
                 kind: 'travel',
                 label: tr.label,
@@ -8896,8 +9644,22 @@
                 sumText: formatMinutesHM(tr.totalMin),
                 tasksText: 'Fahrtzeit'
               });
+            }
+          });
+        } else {
+          otProjOrder.forEach((key) => {
+            const o = otProjMap[key];
+            if (o.totalMin <= 0) return;
+            totalOvertimeMin += o.totalMin;
+            overtimeRows.push({
+              kind: 'overtime',
+              label: o.label,
+              cells: o.mins.map((m) => formatMinutesHM(m)),
+              sumText: formatMinutesHM(o.totalMin),
+              tasksText: o.tasks.join(', ')
             });
-          } else {
+          });
+          if (totalTravelMin > 0) {
             overtimeRows.push({
               kind: 'travel',
               label: 'Fahrtzeit',
@@ -10649,7 +11411,7 @@
         // 1. Alle Nachweise ("Stunden & Material") dieser Baustelle
         const projSheets = appData.jobSheets
           .filter((j) => j.projectId === p.id)
-          .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+          .sort((a, b) => String(a.date || a.createdAt || '').localeCompare(String(b.date || b.createdAt || '')));
 
         let sheetsHtml = '';
         if (projSheets.length === 0) {
@@ -10686,7 +11448,7 @@
         // Altbestand: Frühere Einzel-Aufmaße aus appData.measures bleiben 100 % lesbar in der Akte!
         const legacyMeasures = appData.measures
           .filter((m) => m.projectId === p.id)
-          .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+          .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
         let legacyMeasuresHtml = '';
         if (legacyMeasures.length > 0) {
           legacyMeasuresHtml =
@@ -10936,6 +11698,7 @@
 
         const hrs = computeJobHoursBreakdown(jsTeamEntries);
         jsTeamSumLabel.textContent = formatNumDE(hrs.total, 1) + ' h (' + jsTeamEntries.length + (jsTeamEntries.length === 1 ? ' Zeile)' : ' Zeilen)');
+        updateJsTabCounts();
         if (hrs.extra > 0) {
           jsExtraSumRow.classList.remove('hidden');
           jsExtraSumLabel.textContent = formatNumDE(hrs.extra, 1) + ' h';
@@ -10994,15 +11757,170 @@
         )).join('');
       }
 
+      function getWordDictionary(cat) {
+        if (!appData.settings.wordDictionaries || typeof appData.settings.wordDictionaries !== 'object') {
+          appData.settings.wordDictionaries = {
+            material: DEFAULT_WORD_DICTS.material.slice(),
+            equipment: DEFAULT_WORD_DICTS.equipment.slice(),
+            disposal: DEFAULT_WORD_DICTS.disposal.slice()
+          };
+        }
+        if (!Array.isArray(appData.settings.wordDictionaries[cat])) {
+          appData.settings.wordDictionaries[cat] = (DEFAULT_WORD_DICTS[cat] || []).slice();
+        }
+        return appData.settings.wordDictionaries[cat];
+      }
+
+      function learnWordInDictionary(cat, rawTerm) {
+        const term = String(rawTerm || '').trim();
+        if (term.length < 2 || term.length > 48) return;
+        const dict = getWordDictionary(cat);
+        const low = term.toLowerCase();
+        const idx = dict.findIndex((w) => String(w).toLowerCase() === low);
+        if (idx >= 0) {
+          const found = dict.splice(idx, 1)[0];
+          dict.unshift(found);
+        } else {
+          dict.unshift(term);
+        }
+        if (dict.length > 120) {
+          appData.settings.wordDictionaries[cat] = dict.slice(0, 120);
+        }
+      }
+
+      function getWordSuggestions(cat, queryStr) {
+        const q = String(queryStr || '').trim().toLowerCase();
+        const dict = getWordDictionary(cat);
+        if (!q) return dict.slice(0, 6);
+        const starts = [];
+        const contains = [];
+        dict.forEach((w) => {
+          const wl = String(w).toLowerCase();
+          if (wl === q) return;
+          if (wl.startsWith(q)) starts.push(w);
+          else if (wl.indexOf(q) >= 0) contains.push(w);
+        });
+        return starts.concat(contains).slice(0, 6);
+      }
+
+      function buildSuggestBarHtml(cat, queryStr, idx) {
+        const list = getWordSuggestions(cat, queryStr);
+        if (list.length === 0) return '';
+        return '<div class="suggest-bar" data-sbar="' + cat + '" data-idx="' + idx + '">' +
+          list.map((w) => '<button class="suggest-chip" type="button" data-pick-dict="' + cat + '" data-idx="' + idx + '" data-val="' + escHtml(w) + '">' + escHtml(w) + '</button>').join('') +
+          '</div>';
+      }
+
+      function updateSuggestBarLive(containerEl, cat, idx, val) {
+        const card = containerEl ? containerEl.querySelector('[data-dict-card="' + cat + '-' + idx + '"]') : null;
+        if (!card) return;
+        const oldBar = card.querySelector('.suggest-bar');
+        const htmlStr = buildSuggestBarHtml(cat, val, idx);
+        if (oldBar) {
+          if (htmlStr) {
+            oldBar.outerHTML = htmlStr;
+          } else {
+            oldBar.remove();
+          }
+        } else if (htmlStr) {
+          card.insertAdjacentHTML('beforeend', htmlStr);
+        }
+      }
+
+      function setJsActiveTab(tabKey) {
+        jsActiveTab = tabKey || 'head';
+        if (jsTabBar) {
+          Array.from(jsTabBar.querySelectorAll('[data-jstab]')).forEach((b) => {
+            b.classList.toggle('is-active', b.getAttribute('data-jstab') === jsActiveTab);
+          });
+        }
+        if (jsPaneHead) jsPaneHead.classList.toggle('hidden', jsActiveTab !== 'head');
+        if (jsPaneHours) jsPaneHours.classList.toggle('hidden', jsActiveTab !== 'hours');
+        if (jsPaneMat) jsPaneMat.classList.toggle('hidden', jsActiveTab !== 'mat');
+        if (jsPaneEquip) jsPaneEquip.classList.toggle('hidden', jsActiveTab !== 'equip');
+        if (jsPaneMeasure) jsPaneMeasure.classList.toggle('hidden', jsActiveTab !== 'measure');
+        if (jsModalBody) jsModalBody.scrollTop = 0;
+      }
+
+      function updateJsTabCounts() {
+        if (jsTabCntHours) jsTabCntHours.textContent = String(jsTeamEntries.length);
+        if (jsTabCntMat) jsTabCntMat.textContent = String(jsMaterialEntries.length);
+        if (jsTabCntEquip) jsTabCntEquip.textContent = String(jsEquipEntries.length + jsDisposalEntries.length);
+        const mLineCnt = jsMeasureLines.filter((l) => (l.label && l.label.trim()) || (l.value && l.value.trim())).length;
+        if (jsTabCntMeasure) jsTabCntMeasure.textContent = String(mLineCnt + jsMeasureSketches.length);
+      }
+
+      function syncJsAmpelUI() {
+        if (btnJsAmpelDone) btnJsAmpelDone.classList.toggle('is-done-active', jsSiteStatus === 'done');
+        if (btnJsAmpelFollow) btnJsAmpelFollow.classList.toggle('is-follow-active', jsSiteStatus === 'followup');
+        if (jsFollowUpReasonWrap) jsFollowUpReasonWrap.classList.toggle('hidden', jsSiteStatus !== 'followup');
+      }
+
+      function syncJsWeatherUI() {
+        if (!jsWeatherChips) return;
+        Array.from(jsWeatherChips.querySelectorAll('[data-weather]')).forEach((b) => {
+          const w = b.getAttribute('data-weather');
+          b.classList.toggle('is-on', jsWeatherSelected.indexOf(w) >= 0);
+        });
+      }
+
+      function syncJsSignStatusCard() {
+        if (!jsSignStatusCard) return;
+        if (jsClientSignature) {
+          const parts = ['✓ Kundenunterschrift liegt vor'];
+          if (jsClientSignerName) parts.push('Name: ' + jsClientSignerName);
+          if (jsClientSignedAt) parts.push(formatTimestampDE(jsClientSignedAt, true));
+          if (jsClientCopyRequested) {
+            parts.push(jsClientCopySentAt
+              ? ('Durchschrift gesendet: ' + formatTimestampDE(jsClientCopySentAt, true))
+              : 'Durchschrift gewünscht (noch nicht gesendet)');
+          }
+          jsSignStatusCard.innerHTML = '<strong>' + escHtml(parts[0]) + '</strong><div class="task-meta" style="margin-top:2px;">' + escHtml(parts.slice(1).join(' · ')) + '</div>';
+          jsSignStatusCard.classList.remove('hidden');
+        } else {
+          jsSignStatusCard.classList.add('hidden');
+          jsSignStatusCard.innerHTML = '';
+        }
+      }
+
+      function normalizeJobEquipEntry(eq) {
+        if (!eq || typeof eq !== 'object') {
+          return { id: makeId('jeq'), std: '', tage: '', wo: '', lfm: '', name: '' };
+        }
+        return {
+          id: eq.id || makeId('jeq'),
+          std: String(eq.std == null ? '' : eq.std),
+          tage: String(eq.tage == null ? '' : eq.tage),
+          wo: String(eq.wo == null ? '' : eq.wo),
+          lfm: String(eq.lfm == null ? '' : eq.lfm),
+          name: String(eq.name || '')
+        };
+      }
+
+      function normalizeJobDisposalEntry(dp) {
+        if (!dp || typeof dp !== 'object') {
+          return { id: makeId('jdp'), m3: '', lfm: '', m2: '', kg: '', name: '' };
+        }
+        return {
+          id: dp.id || makeId('jdp'),
+          m3: String(dp.m3 == null ? '' : dp.m3),
+          lfm: String(dp.lfm == null ? '' : dp.lfm),
+          m2: String(dp.m2 == null ? '' : dp.m2),
+          kg: String(dp.kg == null ? '' : dp.kg),
+          name: String(dp.name || '')
+        };
+      }
+
       function renderJsMaterialRows() {
         jsMatCountBadge.textContent = jsMaterialEntries.length + ' Pos.';
+        updateJsTabCounts();
         if (jsMaterialEntries.length === 0) {
           jsMaterialRows.innerHTML = '<p class="muted" style="font-size: 12.5px; margin-bottom: 8px;">Noch kein Material eingetragen.</p>';
           return;
         }
 
         jsMaterialRows.innerHTML = jsMaterialEntries.map((row, idx) => (
-          '<div class="js-row-card">' +
+          '<div class="js-row-card" data-dict-card="material-' + idx + '">' +
             '<div class="js-mat-nums">' +
               '<div><span class="js-mat-col-lbl">Stk</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.stk || '') + '" data-js-mfield="stk" data-idx="' + idx + '"></div>' +
               '<div><span class="js-mat-col-lbl">lfm</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.lfm || '') + '" data-js-mfield="lfm" data-idx="' + idx + '"></div>' +
@@ -11011,11 +11929,86 @@
               '<button class="task-del" type="button" aria-label="Entfernen" data-js-mdel="' + idx + '">&times;</button>' +
             '</div>' +
             '<div class="js-mat-card-bot">' +
-              '<input class="input" type="text" maxlength="100" placeholder="Material / Bezeichnung" value="' + escHtml(row.name || '') + '" data-js-mfield="name" data-idx="' + idx + '">' +
+              '<input class="input" type="text" maxlength="100" placeholder="Material / Bezeichnung (z. B. Gl → Glaswolle)" value="' + escHtml(row.name || '') + '" data-js-mfield="name" data-idx="' + idx + '">' +
               '<button class="mic-inline-btn is-compact" type="button" data-voice-row="js-mat" data-idx="' + idx + '" aria-label="Material diktieren" title="Diktieren">🎤</button>' +
             '</div>' +
+            buildSuggestBarHtml('material', row.name || '', idx) +
           '</div>'
         )).join('');
+      }
+
+      function renderJsEquipRows() {
+        if (jsEquipCountBadge) jsEquipCountBadge.textContent = jsEquipEntries.length + ' Pos.';
+        updateJsTabCounts();
+        if (!jsEquipRows) return;
+        if (jsEquipEntries.length === 0) {
+          jsEquipRows.innerHTML = '<p class="muted" style="font-size: 12.5px; margin-bottom: 8px;">Noch keine Geräte, Gerüst, Kran oder LKW eingetragen.</p>';
+          return;
+        }
+        jsEquipRows.innerHTML = jsEquipEntries.map((row, idx) => (
+          '<div class="js-row-card" data-dict-card="equipment-' + idx + '">' +
+            '<div class="js-mat-nums">' +
+              '<div><span class="js-mat-col-lbl">Std.</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.std || '') + '" data-js-efield="std" data-idx="' + idx + '"></div>' +
+              '<div><span class="js-mat-col-lbl">Tage</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.tage || '') + '" data-js-efield="tage" data-idx="' + idx + '"></div>' +
+              '<div><span class="js-mat-col-lbl">Wo.</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.wo || '') + '" data-js-efield="wo" data-idx="' + idx + '"></div>' +
+              '<div><span class="js-mat-col-lbl">lfm</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.lfm || '') + '" data-js-efield="lfm" data-idx="' + idx + '"></div>' +
+              '<button class="task-del" type="button" aria-label="Entfernen" data-js-edel="' + idx + '">&times;</button>' +
+            '</div>' +
+            '<div class="js-mat-card-bot">' +
+              '<input class="input" type="text" maxlength="100" placeholder="z. B. Kran, LKW, Gerüst, Gerüstböcke, Sandwich-Säge" value="' + escHtml(row.name || '') + '" data-js-efield="name" data-idx="' + idx + '">' +
+              '<button class="mic-inline-btn is-compact" type="button" data-voice-row="js-equip" data-idx="' + idx + '" aria-label="Gerät diktieren" title="Diktieren">🎤</button>' +
+            '</div>' +
+            buildSuggestBarHtml('equipment', row.name || '', idx) +
+          '</div>'
+        )).join('');
+      }
+
+      function renderJsDisposalRows() {
+        if (jsDisposalCountBadge) jsDisposalCountBadge.textContent = jsDisposalEntries.length + ' Pos.';
+        updateJsTabCounts();
+        if (!jsDisposalRows) return;
+        if (jsDisposalEntries.length === 0) {
+          jsDisposalRows.innerHTML = '<p class="muted" style="font-size: 12.5px; margin-bottom: 8px;">Noch keine Entsorgung eingetragen.</p>';
+          return;
+        }
+        jsDisposalRows.innerHTML = jsDisposalEntries.map((row, idx) => (
+          '<div class="js-row-card" data-dict-card="disposal-' + idx + '">' +
+            '<div class="js-mat-nums">' +
+              '<div><span class="js-mat-col-lbl">m³</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.m3 || '') + '" data-js-dfield="m3" data-idx="' + idx + '"></div>' +
+              '<div><span class="js-mat-col-lbl">lfm</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.lfm || '') + '" data-js-dfield="lfm" data-idx="' + idx + '"></div>' +
+              '<div><span class="js-mat-col-lbl">m²</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.m2 || '') + '" data-js-dfield="m2" data-idx="' + idx + '"></div>' +
+              '<div><span class="js-mat-col-lbl">kg</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.kg || '') + '" data-js-dfield="kg" data-idx="' + idx + '"></div>' +
+              '<button class="task-del" type="button" aria-label="Entfernen" data-js-ddel="' + idx + '">&times;</button>' +
+            '</div>' +
+            '<div class="js-mat-card-bot">' +
+              '<input class="input" type="text" maxlength="100" placeholder="z. B. Glaswolle, Bauschutt, Altholz, Bitumen" value="' + escHtml(row.name || '') + '" data-js-dfield="name" data-idx="' + idx + '">' +
+              '<button class="mic-inline-btn is-compact" type="button" data-voice-row="js-disp" data-idx="' + idx + '" aria-label="Entsorgung diktieren" title="Diktieren">🎤</button>' +
+            '</div>' +
+            buildSuggestBarHtml('disposal', row.name || '', idx) +
+          '</div>'
+        )).join('');
+      }
+
+      function computeJobSheetContentHash(rec) {
+        const core = {
+          p: rec.projectName || '',
+          pl: rec.place || '',
+          w: rec.workText || '',
+          ss: rec.siteStatus || '',
+          fr: rec.followUpReason || '',
+          tk: rec.travelKm || '',
+          tt: rec.travelTime || '',
+          wt: rec.weather || [],
+          wn: rec.weatherNote || '',
+          sn: rec.specialNotes || '',
+          th: (rec.teamHours || []).map((t) => [t.date, t.code, t.hours, t.note, !!t.isExtra]),
+          mt: (rec.materials || []).map((m) => [m.stk, m.lfm, m.m2, m.kg, m.name]),
+          eq: (rec.equipment || []).map((e) => [e.std, e.tage, e.wo, e.lfm, e.name]),
+          dp: (rec.disposal || []).map((d) => [d.m3, d.lfm, d.m2, d.kg, d.name]),
+          ml: (rec.measureLines || []).map((l) => [l.label, l.value]),
+          ms: (rec.measureSketches || []).map((s) => [s.id, s.caption, s.filter, s.rot])
+        };
+        return JSON.stringify(core);
       }
 
       function syncJsWorkflowUI() {
@@ -11055,12 +12048,11 @@
         const parts = [];
         if (lineCnt > 0) parts.push(lineCnt + (lineCnt === 1 ? ' Zeile' : ' Zeilen'));
         if (skCnt > 0) parts.push(skCnt + (skCnt === 1 ? ' Skizze' : ' Skizzen'));
-        jsAufmassBadge.textContent = parts.length > 0 ? parts.join(' · ') : 'Leer';
-        jsAufmassBadge.className = 'stage-tag ' + (parts.length > 0 ? 'is-info' : '');
-        jsAufmassBody.classList.toggle('hidden', !jsAufmassOpen);
-        btnToggleJsAufmass.classList.toggle('is-open', jsAufmassOpen);
-        btnToggleJsAufmass.setAttribute('aria-expanded', jsAufmassOpen ? 'true' : 'false');
-        jsAufmassArrow.textContent = jsAufmassOpen ? '▴' : '▾';
+        if (jsAufmassBadge) {
+          jsAufmassBadge.textContent = parts.length > 0 ? parts.join(' · ') : 'Leer';
+          jsAufmassBadge.className = 'stage-tag ' + (parts.length > 0 ? 'is-info' : '');
+        }
+        updateJsTabCounts();
       }
 
       function renderJsMeasureLines() {
@@ -11180,13 +12172,35 @@
             jsWorkText.value = rawWork;
           }
 
-          jsTeamEntries = (sheetOrNull.teamHours || []).map((t) => {
-            const norm = normalizeJobTeamEntry(t, fallbackDt);
-            const hNum = parseDecimalDE(norm.hours);
-            norm.hours = hNum > 0 ? formatInputDE(hNum) : '';
-            return norm;
+          jsSiteStatus = String(sheetOrNull.siteStatus || '');
+          if (jsFollowUpReason) jsFollowUpReason.value = String(sheetOrNull.followUpReason || '');
+          if (jsTravelKm) jsTravelKm.value = String(sheetOrNull.travelKm || '');
+          if (jsTravelTime) jsTravelTime.value = String(sheetOrNull.travelTime || '');
+          jsWeatherSelected = Array.isArray(sheetOrNull.weather) ? sheetOrNull.weather.slice() : [];
+          if (jsWeatherNote) jsWeatherNote.value = String(sheetOrNull.weatherNote || '');
+          if (jsSpecialNotes) jsSpecialNotes.value = String(sheetOrNull.specialNotes || '');
+
+          jsClientSignature = sheetOrNull.clientSignature || null;
+          jsClientSignerName = String(sheetOrNull.clientSignerName || '');
+          jsClientSignedAt = sheetOrNull.clientSignedAt || null;
+          jsClientCopyRequested = Boolean(sheetOrNull.clientCopyRequested);
+          jsClientCopySentAt = sheetOrNull.clientCopySentAt || null;
+          jsSignedContentHash = jsClientSignature ? computeJobSheetContentHash(sheetOrNull) : '';
+
+          jsTeamEntries = (sheetOrNull.teamHours || []).map((t, i) => ({
+            norm: normalizeJobTeamEntry(t, fallbackDt),
+            idx: i
+          })).sort((a, b) => {
+            const cmp = String(a.norm.date || '').localeCompare(String(b.norm.date || ''));
+            return cmp !== 0 ? cmp : (a.idx - b.idx);
+          }).map((x) => {
+            const hNum = parseDecimalDE(x.norm.hours);
+            x.norm.hours = hNum > 0 ? formatInputDE(hNum) : '';
+            return x.norm;
           });
           jsMaterialEntries = (sheetOrNull.materials || []).map((m) => normalizeJobMaterialEntry(m));
+          jsEquipEntries = (sheetOrNull.equipment || []).map((eq) => normalizeJobEquipEntry(eq));
+          jsDisposalEntries = (sheetOrNull.disposal || []).map((dp) => normalizeJobDisposalEntry(dp));
 
           jsMeasureLines = Array.isArray(sheetOrNull.measureLines)
             ? sheetOrNull.measureLines.map((ln) => ({ id: ln.id || makeId('ml'), label: String(ln.label || ''), value: String(ln.value || '') }))
@@ -11202,7 +12216,6 @@
             previewUrl: '',
             missing: false
           }));
-          jsAufmassOpen = (jsMeasureLines.length > 0 || jsMeasureSketches.length > 0);
 
           jsActiveDateInput.value = (jsTeamEntries.length > 0 && jsTeamEntries[jsTeamEntries.length - 1].date)
             ? jsTeamEntries[jsTeamEntries.length - 1].date
@@ -11222,22 +12235,43 @@
           jsProjectNameInput.value = presetProj ? presetProj.name : '';
           jsPlaceInput.value = presetProj ? (presetProj.place || '') : '';
           jsWorkText.value = '';
+          jsSiteStatus = '';
+          if (jsFollowUpReason) jsFollowUpReason.value = '';
+          if (jsTravelKm) jsTravelKm.value = '';
+          if (jsTravelTime) jsTravelTime.value = '';
+          jsWeatherSelected = [];
+          if (jsWeatherNote) jsWeatherNote.value = '';
+          if (jsSpecialNotes) jsSpecialNotes.value = '';
+          jsClientSignature = null;
+          jsClientSignerName = '';
+          jsClientSignedAt = null;
+          jsClientCopyRequested = false;
+          jsClientCopySentAt = null;
+          jsSignedContentHash = '';
 
           jsTeamEntries = [];
           jsMaterialEntries = [];
+          jsEquipEntries = [];
+          jsDisposalEntries = [];
           jsMeasureLines = [];
           jsMeasureSketches = [];
-          jsAufmassOpen = false;
           jsWorkflowState = 'in_progress';
           btnJsDelete.classList.add('hidden');
         }
 
+        setJsActiveTab('head');
         syncJobSheetProjectUI();
+        syncJsAmpelUI();
+        syncJsWeatherUI();
+        syncJsSignStatusCard();
         syncJsWorkflowUI();
         renderJsTeamRows();
         renderJsMaterialRows();
+        renderJsEquipRows();
+        renderJsDisposalRows();
         renderJsMeasureLines();
         renderJsMeasureSketches();
+        updateJsTabCounts();
         jobSheetModal.classList.remove('hidden');
         onModalOpened();
 
@@ -11287,15 +12321,21 @@
         const activeDt = (jsActiveDateInput && jsActiveDateInput.value) ? jsActiveDateInput.value : todayIso();
 
         const cleanedTeam = jsTeamEntries
-          .map((t) => ({
+          .map((t, i) => ({
             id: t.id || makeId('jt'),
             date: String(t.date || activeDt).slice(0, 10),
             code: String(t.code || '').trim().toUpperCase(),
             hours: round2(Math.max(0, parseDecimalDE(t.hours))),
             note: String(t.note || '').trim(),
-            isExtra: Boolean(t.isExtra)
+            isExtra: Boolean(t.isExtra),
+            _idx: i
           }))
-          .filter((t) => t.code || t.hours > 0 || t.note);
+          .filter((t) => t.code || t.hours > 0 || t.note)
+          .sort((a, b) => {
+            const cmp = String(a.date).localeCompare(String(b.date));
+            return cmp !== 0 ? cmp : (a._idx - b._idx);
+          })
+          .map((t) => ({ id: t.id, date: t.date, code: t.code, hours: t.hours, note: t.note, isExtra: t.isExtra }));
 
         const cleanedMats = jsMaterialEntries
           .map((m) => ({
@@ -11307,6 +12347,28 @@
             name: String(m.name || '').trim()
           }))
           .filter((m) => m.name || m.stk || m.lfm || m.m2 || m.kg);
+
+        const cleanedEquip = jsEquipEntries
+          .map((eq) => ({
+            id: eq.id || makeId('jeq'),
+            std: String(eq.std || '').trim(),
+            tage: String(eq.tage || '').trim(),
+            wo: String(eq.wo || '').trim(),
+            lfm: String(eq.lfm || '').trim(),
+            name: String(eq.name || '').trim()
+          }))
+          .filter((eq) => eq.name || eq.std || eq.tage || eq.wo || eq.lfm);
+
+        const cleanedDisposal = jsDisposalEntries
+          .map((dp) => ({
+            id: dp.id || makeId('jdp'),
+            m3: String(dp.m3 || '').trim(),
+            lfm: String(dp.lfm || '').trim(),
+            m2: String(dp.m2 || '').trim(),
+            kg: String(dp.kg || '').trim(),
+            name: String(dp.name || '').trim()
+          }))
+          .filter((dp) => dp.name || dp.m3 || dp.lfm || dp.m2 || dp.kg);
 
         const cleanedMeasureLines = jsMeasureLines
           .map((ln) => ({
@@ -11339,10 +12401,24 @@
           place: jsPlaceInput.value.trim(),
           subject: '',
           workText: jsWorkText.value.trim(),
+          siteStatus: jsSiteStatus || '',
+          followUpReason: (jsSiteStatus === 'followup' && jsFollowUpReason) ? jsFollowUpReason.value.trim() : '',
+          travelKm: jsTravelKm ? jsTravelKm.value.trim() : '',
+          travelTime: jsTravelTime ? jsTravelTime.value.trim() : '',
+          weather: jsWeatherSelected.slice(),
+          weatherNote: jsWeatherNote ? jsWeatherNote.value.trim() : '',
+          specialNotes: jsSpecialNotes ? jsSpecialNotes.value.trim() : '',
           teamHours: cleanedTeam,
           materials: cleanedMats,
+          equipment: cleanedEquip,
+          disposal: cleanedDisposal,
           measureLines: cleanedMeasureLines,
           measureSketches: cleanedMeasureSketches,
+          clientSignature: jsClientSignature || null,
+          clientSignerName: jsClientSignerName || '',
+          clientSignedAt: jsClientSignedAt || null,
+          clientCopyRequested: Boolean(jsClientCopyRequested),
+          clientCopySentAt: jsClientCopySentAt || null,
           workflowState: jsWorkflowState,
           submittedAt: submittedAt,
           createdAt: existing ? existing.createdAt : new Date().toISOString(),
@@ -11352,10 +12428,46 @@
 
       function saveJobSheetFromEditor(keepOpen, customToast) {
         const rec = collectJobSheetFromEditor();
-        if (!rec.projectName && !rec.workText && rec.teamHours.length === 0 && rec.materials.length === 0 && rec.measureLines.length === 0 && rec.measureSketches.length === 0) {
+        const hasAnyContent = Boolean(
+          rec.projectName || rec.workText || rec.teamHours.length || rec.materials.length ||
+          rec.equipment.length || rec.disposal.length || rec.measureLines.length ||
+          rec.measureSketches.length || rec.specialNotes || rec.travelKm || rec.travelTime ||
+          rec.weather.length || rec.siteStatus
+        );
+        if (!hasAnyContent) {
           showToast('Bitte mindestens Baustelle, Tätigkeit, Stunden, Material oder Aufmaß angeben');
           return null;
         }
+
+        // Änderungsschutz bei bestehender Kundenunterschrift!
+        if (jsClientSignature && jsSignedContentHash) {
+          const nextHash = computeJobSheetContentHash(rec);
+          if (nextHash !== jsSignedContentHash) {
+            const okClear = window.confirm(
+              'Achtung: Dieser Nachweis wurde bereits vom Kunden unterschrieben.\n\n' +
+              'Wenn du jetzt Änderungen speicherst, wird die Kundenunterschrift aus Sicherheitsgründen entfernt und muss neu eingeholt werden.\n\n' +
+              'Änderungen trotzdem speichern?'
+            );
+            if (!okClear) return null;
+            rec.clientSignature = null;
+            rec.clientSignerName = '';
+            rec.clientSignedAt = null;
+            rec.clientCopyRequested = false;
+            rec.clientCopySentAt = null;
+            jsClientSignature = null;
+            jsClientSignerName = '';
+            jsClientSignedAt = null;
+            jsClientCopyRequested = false;
+            jsClientCopySentAt = null;
+            jsSignedContentHash = '';
+            syncJsSignStatusCard();
+          }
+        }
+
+        // Selbstlernende Offline-Worterkennung füttern
+        rec.materials.forEach((m) => learnWordInDictionary('material', m.name));
+        rec.equipment.forEach((e) => learnWordInDictionary('equipment', e.name));
+        rec.disposal.forEach((d) => learnWordInDictionary('disposal', d.name));
 
         // Automatisches Mit-Anlegen der Baustelle, falls keine gewählt aber Name eingetragen wurde
         let autoCreatedProj = false;
@@ -11644,7 +12756,29 @@
             drawFittedText(ctx, range.label, mL + 18, y + 108, 800, 'left', '600 23px ' + sans, 0.75);
             drawFittedText(ctx, employeeName || '—', mL + 840, y + 108, cW - 860, 'left', '400 23px ' + sans, 0.75);
 
-            y += boxH + 30;
+            y += boxH + 18;
+
+            // Büro-Ampel direkt gut sichtbar im Kopfbereich (nur wenn gesetzt)
+            if (sheet.siteStatus === 'done' || sheet.siteStatus === 'followup') {
+              const isDoneAmpel = (sheet.siteStatus === 'done');
+              const ampelReason = (!isDoneAmpel && sheet.followUpReason) ? String(sheet.followUpReason).trim() : '';
+              const ampelH = ampelReason ? 64 : 46;
+              ctx.fillStyle = isDoneAmpel ? '#E6F6EC' : '#FDECEC';
+              ctx.fillRect(mL, y, cW, ampelH);
+              ctx.strokeStyle = isDoneAmpel ? '#1E7E4B' : '#C42B2B';
+              ctx.lineWidth = 2.4;
+              ctx.strokeRect(mL, y, cW, ampelH);
+              ctx.fillStyle = isDoneAmpel ? '#145A35' : '#9B1C1C';
+              ctx.textAlign = 'left';
+              ctx.font = '700 24px ' + sans;
+              ctx.fillText(isDoneAmpel ? '✓ BAUSTELLE FERTIG' : '✕ FOLGETERMIN NÖTIG', mL + 18, y + 31);
+              if (ampelReason) {
+                drawFittedText(ctx, 'Grund: ' + ampelReason, mL + 18, y + 55, cW - 36, 'left', '600 20px ' + sans, 0.72);
+              }
+              y += ampelH + 18;
+            } else {
+              y += 12;
+            }
           } else {
             ctx.fillStyle = '#111111';
             ctx.textAlign = 'left';
@@ -11894,6 +13028,150 @@
           });
         }
 
+        // 3b. Optionale Zusatz-Infos (Anfahrt/Abfahrt, Wetter, Besonderheiten) – nur wenn ausgefüllt
+        const infoRowsPdf = [];
+        const trvParts = [];
+        if (sheet.travelKm && String(sheet.travelKm).trim()) trvParts.push(String(sheet.travelKm).trim() + ' km');
+        if (sheet.travelTime && String(sheet.travelTime).trim()) trvParts.push(String(sheet.travelTime).trim());
+        if (trvParts.length > 0) infoRowsPdf.push({ lbl: 'Anfahrt / Abfahrt', val: trvParts.join(' · ') });
+        const wChips = Array.isArray(sheet.weather) ? sheet.weather.filter(Boolean) : [];
+        const wNoteStr = String(sheet.weatherNote || '').trim();
+        if (wChips.length > 0 || wNoteStr) {
+          infoRowsPdf.push({ lbl: 'Wetter', val: [wChips.join(', '), wNoteStr].filter(Boolean).join(' · ') });
+        }
+        if (sheet.specialNotes && String(sheet.specialNotes).trim()) {
+          infoRowsPdf.push({ lbl: 'Besonderheiten', val: String(sheet.specialNotes).trim() });
+        }
+        if (infoRowsPdf.length > 0) {
+          y += 24;
+          drawSectionHead('ANFAHRT, WETTER & BESONDERHEITEN');
+          const iLblW = 280;
+          const iValW = cW - iLblW;
+          const iFont = '400 22px ' + sans;
+          infoRowsPdf.forEach((ir) => {
+            const vLines = wrapCanvasTextLines(ctx, ir.val, iValW - 26, iFont);
+            const rH = Math.max(42, vLines.length * 30 + 14);
+            ensureSpace(rH + 8);
+            ctx.strokeStyle = '#C6CCD6';
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(mL, y, cW, rH);
+            ctx.beginPath();
+            ctx.moveTo(mL + iLblW, y); ctx.lineTo(mL + iLblW, y + rH);
+            ctx.stroke();
+            ctx.fillStyle = '#333333';
+            drawFittedText(ctx, ir.lbl, mL + 12, y + 29, iLblW - 22, 'left', '700 21px ' + sans, 0.72);
+            ctx.fillStyle = '#111111';
+            ctx.font = iFont;
+            ctx.textAlign = 'left';
+            vLines.forEach((vl, li) => { if (vl) ctx.fillText(vl, mL + iLblW + 14, y + 29 + li * 30); });
+            y += rH;
+          });
+        }
+
+        // 3c. Optional: Geräte, Gerüst, Kran, LKW & Sonderwerkzeuge – nur wenn ausgefüllt
+        const eqList = (sheet.equipment || []).map((e) => normalizeJobEquipEntry(e))
+          .filter((e) => e.name || e.std || e.tage || e.wo || e.lfm);
+        if (eqList.length > 0) {
+          y += 26;
+          drawSectionHead('GERÄTE, GERÜST, KRAN & SONDERWERKZEUG');
+          const drawEqHeader = () => {
+            ctx.fillStyle = '#ECEFF4';
+            ctx.fillRect(mL, y, cW, 38);
+            ctx.strokeStyle = '#333333';
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(mL, y, cW, 38);
+            ctx.fillStyle = '#111111';
+            ctx.font = '700 21px ' + sans;
+            ctx.textAlign = 'center';
+            ctx.fillText('Std.', mL + mColW * 0.5, y + 26);
+            ctx.fillText('Tage', mX1 + mColW * 0.5, y + 26);
+            ctx.fillText('Wo.', mX2 + mColW * 0.5, y + 26);
+            ctx.fillText('lfm', mX3 + mColW * 0.5, y + 26);
+            ctx.textAlign = 'left';
+            ctx.fillText('Gerät / Maschine / Bezeichnung', mX4 + 16, y + 26);
+            y += 38;
+          };
+          ensureSpace(90);
+          drawEqHeader();
+          const eqFont = '400 22px ' + sans;
+          eqList.forEach((eq) => {
+            const nLines = eq.name ? wrapCanvasTextLines(ctx, eq.name, mNameW - 28, eqFont) : [''];
+            const rH = Math.max(42, nLines.length * 30 + 14);
+            if (ensureSpace(rH + 8)) drawEqHeader();
+            ctx.strokeStyle = '#C6CCD6';
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(mL, y, cW, rH);
+            ctx.beginPath();
+            ctx.moveTo(mX1, y); ctx.lineTo(mX1, y + rH);
+            ctx.moveTo(mX2, y); ctx.lineTo(mX2, y + rH);
+            ctx.moveTo(mX3, y); ctx.lineTo(mX3, y + rH);
+            ctx.moveTo(mX4, y); ctx.lineTo(mX4, y + rH);
+            ctx.stroke();
+            ctx.fillStyle = '#111111';
+            if (eq.std) drawFittedText(ctx, eq.std, mL + mColW * 0.5, y + 29, mColW - 14, 'center', '700 22px ' + sans, 0.72);
+            if (eq.tage) drawFittedText(ctx, eq.tage, mX1 + mColW * 0.5, y + 29, mColW - 14, 'center', '700 22px ' + sans, 0.72);
+            if (eq.wo) drawFittedText(ctx, eq.wo, mX2 + mColW * 0.5, y + 29, mColW - 14, 'center', '700 22px ' + sans, 0.72);
+            if (eq.lfm) drawFittedText(ctx, eq.lfm, mX3 + mColW * 0.5, y + 29, mColW - 14, 'center', '700 22px ' + sans, 0.72);
+            ctx.font = eqFont;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#111111';
+            nLines.forEach((nl, li) => { if (nl) ctx.fillText(nl, mX4 + 16, y + 29 + li * 30); });
+            y += rH;
+          });
+        }
+
+        // 3d. Optional: Entsorgung – nur wenn ausgefüllt
+        const dpList = (sheet.disposal || []).map((d) => normalizeJobDisposalEntry(d))
+          .filter((d) => d.name || d.m3 || d.lfm || d.m2 || d.kg);
+        if (dpList.length > 0) {
+          y += 26;
+          drawSectionHead('ENTSORGUNG');
+          const drawDpHeader = () => {
+            ctx.fillStyle = '#ECEFF4';
+            ctx.fillRect(mL, y, cW, 38);
+            ctx.strokeStyle = '#333333';
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(mL, y, cW, 38);
+            ctx.fillStyle = '#111111';
+            ctx.font = '700 21px ' + sans;
+            ctx.textAlign = 'center';
+            ctx.fillText('m³', mL + mColW * 0.5, y + 26);
+            ctx.fillText('lfm', mX1 + mColW * 0.5, y + 26);
+            ctx.fillText('m²', mX2 + mColW * 0.5, y + 26);
+            ctx.fillText('kg', mX3 + mColW * 0.5, y + 26);
+            ctx.textAlign = 'left';
+            ctx.fillText('Material / Entsorgungsart', mX4 + 16, y + 26);
+            y += 38;
+          };
+          ensureSpace(90);
+          drawDpHeader();
+          const dpFont = '400 22px ' + sans;
+          dpList.forEach((dp) => {
+            const nLines = dp.name ? wrapCanvasTextLines(ctx, dp.name, mNameW - 28, dpFont) : [''];
+            const rH = Math.max(42, nLines.length * 30 + 14);
+            if (ensureSpace(rH + 8)) drawDpHeader();
+            ctx.strokeStyle = '#C6CCD6';
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(mL, y, cW, rH);
+            ctx.beginPath();
+            ctx.moveTo(mX1, y); ctx.lineTo(mX1, y + rH);
+            ctx.moveTo(mX2, y); ctx.lineTo(mX2, y + rH);
+            ctx.moveTo(mX3, y); ctx.lineTo(mX3, y + rH);
+            ctx.moveTo(mX4, y); ctx.lineTo(mX4, y + rH);
+            ctx.stroke();
+            ctx.fillStyle = '#111111';
+            if (dp.m3) drawFittedText(ctx, dp.m3, mL + mColW * 0.5, y + 29, mColW - 14, 'center', '700 22px ' + sans, 0.72);
+            if (dp.lfm) drawFittedText(ctx, dp.lfm, mX1 + mColW * 0.5, y + 29, mColW - 14, 'center', '700 22px ' + sans, 0.72);
+            if (dp.m2) drawFittedText(ctx, dp.m2, mX2 + mColW * 0.5, y + 29, mColW - 14, 'center', '700 22px ' + sans, 0.72);
+            if (dp.kg) drawFittedText(ctx, dp.kg, mX3 + mColW * 0.5, y + 29, mColW - 14, 'center', '700 22px ' + sans, 0.72);
+            ctx.font = dpFont;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#111111';
+            nLines.forEach((nl, li) => { if (nl) ctx.fillText(nl, mX4 + 16, y + 29 + li * 30); });
+            y += rH;
+          });
+        }
+
         // 4. Optionales Aufmaß & Handskizzen – erscheint im PDF/Bild NUR, wenn ausgefüllt!
         const optLines = Array.isArray(sheet.measureLines)
           ? sheet.measureLines.filter((ln) => (ln && ((ln.label && ln.label.trim()) || (ln.value && ln.value.trim()))))
@@ -12002,26 +13280,59 @@
           });
         }
 
-        // Unterschriftenzeile ganz unten auf der letzten Seite
-        const sigBlockH = 132;
+        // Unterschriftenzeile ganz unten auf der letzten Seite (inkl. optionaler digitaler Kundenunterschrift)
+        const sigBlockH = sheet.clientSignature ? 196 : 132;
         ensureSpace(sigBlockH + 20);
-        const sigY = Math.max(y + 44, H - mB - 130);
+        const sigY = Math.max(y + 36, H - mB - sigBlockH);
         const halfW = Math.floor((cW - 90) / 2);
+        const lineY = sigY + (sheet.clientSignature ? 112 : 66);
+
+        if (sheet.clientSignature) {
+          try {
+            const sigImg = await new Promise((resolve, reject) => {
+              const im = new Image();
+              im.onload = () => resolve(im);
+              im.onerror = reject;
+              im.src = sheet.clientSignature;
+            });
+            const sBoxW = halfW - 20;
+            const sBoxH = 104;
+            const fitS = Math.min(sBoxW / Math.max(1, sigImg.width), sBoxH / Math.max(1, sigImg.height));
+            const dw = Math.round(sigImg.width * fitS);
+            const dh = Math.round(sigImg.height * fitS);
+            ctx.drawImage(sigImg, mL + halfW + 96, lineY - dh - 4, dw, dh);
+          } catch (err) { /* ignore broken signature dataUrl */ }
+        }
 
         ctx.strokeStyle = '#111111';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(mL, sigY + 66);
-        ctx.lineTo(mL + halfW, sigY + 66);
-        ctx.moveTo(mL + halfW + 90, sigY + 66);
-        ctx.lineTo(W - mR, sigY + 66);
+        ctx.moveTo(mL, lineY);
+        ctx.lineTo(mL + halfW, lineY);
+        ctx.moveTo(mL + halfW + 90, lineY);
+        ctx.lineTo(W - mR, lineY);
         ctx.stroke();
 
         ctx.fillStyle = '#444444';
         ctx.font = '400 20px ' + sans;
         ctx.textAlign = 'left';
-        ctx.fillText('Datum / Unterschrift Monteur', mL, sigY + 95);
-        ctx.fillText('Datum / Unterschrift Kunde / Bauleitung (optional)', mL + halfW + 90, sigY + 95);
+        ctx.fillText('Datum / Unterschrift Monteur', mL, lineY + 29);
+
+        if (sheet.clientSignature) {
+          const sigMeta = [
+            sheet.clientSignedAt ? formatTimestampDE(sheet.clientSignedAt, true) : formatDateDE(todayIso()),
+            sheet.clientSignerName ? sheet.clientSignerName : ''
+          ].filter(Boolean).join(' · ');
+          ctx.fillStyle = '#111111';
+          drawFittedText(ctx, 'Kunde: ' + sigMeta, mL + halfW + 90, lineY + 29, halfW, 'left', '700 20px ' + sans, 0.72);
+          ctx.fillStyle = '#1E7E4B';
+          const copyTxt = sheet.clientCopyRequested
+            ? ('☑ Digitale Durchschrift an Bauherrn' + (sheet.clientCopySentAt ? (' (' + formatTimestampDE(sheet.clientCopySentAt, false) + ')') : ''))
+            : '☐ Keine digitale Durchschrift angefordert';
+          drawFittedText(ctx, copyTxt, mL + halfW + 90, lineY + 56, halfW, 'left', '600 18px ' + sans, 0.72);
+        } else {
+          ctx.fillText('Datum / Unterschrift Kunde / Bauleitung (optional)', mL + halfW + 90, lineY + 29);
+        }
 
         // Seitenzahlen
         pages.forEach((cv, idx) => {
@@ -13311,6 +14622,7 @@
         diagDayCount.textContent = String(appData.timeEntries.length);
         if (diagJobSheetCount) diagJobSheetCount.textContent = String(appData.jobSheets.length);
         if (diagMeasureCount) diagMeasureCount.textContent = String(appData.measures.length);
+        renderSetupDictList();
       }
 
       // ============================
@@ -13335,13 +14647,16 @@
           (sheetZoomModal && !sheetZoomModal.classList.contains('hidden')) ||
           (photoViewerModal && !photoViewerModal.classList.contains('hidden')) ||
           (measurePhotoPickerModal && !measurePhotoPickerModal.classList.contains('hidden')) ||
+          (jsOverviewModal && !jsOverviewModal.classList.contains('hidden')) ||
+          (unifiedSendModal && !unifiedSendModal.classList.contains('hidden')) ||
+          (clientSignModal && !clientSignModal.classList.contains('hidden')) ||
           (yardDefectModal && !yardDefectModal.classList.contains('hidden')) ||
           (photoModal && !photoModal.classList.contains('hidden'))
         );
       }
 
       function isAnyModalOpen() {
-        return hasClosableModalOpen() || !pinOverlay.classList.contains('hidden');
+        return hasClosableModalOpen() || !pinOverlay.classList.contains('hidden') || (licenseOverlay && !licenseOverlay.classList.contains('hidden'));
       }
 
       function syncFabVisibility() {
@@ -13377,7 +14692,10 @@
       }
 
       function closeTopmostModalFromBack() {
+        if (clientSignModal && !clientSignModal.classList.contains('hidden')) { closeClientSignModal(); return true; }
         if (sheetZoomModal && !sheetZoomModal.classList.contains('hidden')) { closeSheetZoomModal(); return true; }
+        if (unifiedSendModal && !unifiedSendModal.classList.contains('hidden')) { closeUnifiedSendModal(); return true; }
+        if (jsOverviewModal && !jsOverviewModal.classList.contains('hidden')) { closeJsOverviewModal(); return true; }
         if (photoViewerModal && !photoViewerModal.classList.contains('hidden')) { saveViewerCaption(true); closePhotoViewer(); return true; }
         if (measurePhotoPickerModal && !measurePhotoPickerModal.classList.contains('hidden')) { closeAmPhotoPicker(); return true; }
         if (quickSendModal && !quickSendModal.classList.contains('hidden')) { closeQuickSendModal(); return true; }
@@ -14257,7 +15575,7 @@
         }
         navigator.serviceWorker.register('./sw.js', { scope: './' })
           .then((reg) => {
-            diagSwStatus.textContent = 'Aktiv (v1.6 · offline bereit)';
+            diagSwStatus.textContent = 'Aktiv (v1.7 · offline bereit)';
             if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
             reg.update().catch(() => {});
           })
@@ -15587,10 +16905,18 @@
         if (e.target === jobSheetModal) closeJobSheetModal(true);
       });
 
-      btnToggleJsAufmass.addEventListener('click', () => {
-        jsAufmassOpen = !jsAufmassOpen;
-        syncJsAufmassHeaderUI();
-      });
+      if (jsTabBar) {
+        jsTabBar.addEventListener('click', (e) => {
+          const tb = e.target.closest('[data-jstab]');
+          if (tb) setJsActiveTab(tb.getAttribute('data-jstab'));
+        });
+      }
+      if (btnJsSaveTop) btnJsSaveTop.addEventListener('click', () => saveJobSheetFromEditor(false));
+      if (btnDeSaveTop) btnDeSaveTop.addEventListener('click', () => saveDayFromEditor(false));
+      if (btnAmSaveTop) btnAmSaveTop.addEventListener('click', () => saveMeasureFromEditor(false));
+      if (btnProjSaveTop) btnProjSaveTop.addEventListener('click', () => saveProjectFromForm(false));
+      if (btnYdSaveTop) btnYdSaveTop.addEventListener('click', addYardReport);
+      if (btnYdAddReportFoot) btnYdAddReportFoot.addEventListener('click', addYardReport);
 
       btnJsAddMeasureLine.addEventListener('click', () => {
         jsMeasureLines.push({ id: makeId('ml'), label: '', value: '' });
@@ -15863,6 +17189,7 @@
         const idx = parseInt(e.target.getAttribute('data-idx'), 10);
         if (!field || isNaN(idx) || !jsMaterialEntries[idx]) return;
         jsMaterialEntries[idx][field] = e.target.value;
+        if (field === 'name') updateSuggestBarLive(jsMaterialRows, 'material', idx, e.target.value);
       });
 
       jsMaterialRows.addEventListener('click', (e) => {
@@ -15905,24 +17232,12 @@
         showToast('Nachweis gelöscht');
       });
 
-      btnJsExportPdf.addEventListener('click', () => {
-        const saved = saveJobSheetFromEditor(true);
-        if (saved) exportJobSheetPdf(saved, true);
-      });
-
-      btnJsExportPng.addEventListener('click', () => {
-        const saved = saveJobSheetFromEditor(true);
-        if (saved) exportJobSheetPng(saved);
-      });
-
-      btnJsPrint.addEventListener('click', async () => {
-        const saved = saveJobSheetFromEditor(true);
-        if (saved) {
-          showToast('Druckansicht wird vorbereitet…');
-          const canvases = await renderJobSheetCanvases(saved);
-          openPrintCanvases(canvases, 'a4-port');
-        }
-      });
+      if (btnJsOpenSendMenu) {
+        btnJsOpenSendMenu.addEventListener('click', () => {
+          const saved = saveJobSheetFromEditor(true);
+          if (saved) openUnifiedSendModal('job');
+        });
+      }
 
       // Aufmaß-Modal Events
       btnCloseMeasure.addEventListener('click', () => closeMeasureModal(true));
@@ -16140,24 +17455,12 @@
         showToast('Aufmaß gelöscht');
       });
 
-      btnAmExportPdf.addEventListener('click', () => {
-        const saved = saveMeasureFromEditor(true);
-        if (saved) exportMeasurePdf(saved, true);
-      });
-
-      btnAmExportPng.addEventListener('click', () => {
-        const saved = saveMeasureFromEditor(true);
-        if (saved) exportMeasurePng(saved);
-      });
-
-      btnAmPrint.addEventListener('click', async () => {
-        const saved = saveMeasureFromEditor(true);
-        if (saved) {
-          showToast('Druckansicht wird vorbereitet…');
-          const canvases = await renderMeasureCanvases(saved);
-          openPrintCanvases(canvases, 'a4-port');
-        }
-      });
+      if (btnAmOpenSendMenu) {
+        btnAmOpenSendMenu.addEventListener('click', () => {
+          const saved = saveMeasureFromEditor(true);
+          if (saved) openUnifiedSendModal('measure');
+        });
+      }
 
       // Team Codes Events
       function addTeamCode() {
@@ -16609,6 +17912,10 @@
           rowInp = jsTeamRows.querySelector('[data-js-tfield="note"][data-idx="' + idx + '"]');
         } else if (rowKind === 'js-mat') {
           rowInp = jsMaterialRows.querySelector('[data-js-mfield="name"][data-idx="' + idx + '"]');
+        } else if (rowKind === 'js-equip') {
+          rowInp = jsEquipRows.querySelector('[data-js-efield="name"][data-idx="' + idx + '"]');
+        } else if (rowKind === 'js-disp') {
+          rowInp = jsDisposalRows.querySelector('[data-js-dfield="name"][data-idx="' + idx + '"]');
         } else if (rowKind === 'am-line-label') {
           rowInp = amLinesList.querySelector('[data-am-lfield="label"][data-idx="' + idx + '"]');
         } else if (rowKind === 'am-sk-cap') {
@@ -17896,7 +19203,7 @@
             });
           }
         });
-        list.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        list.sort((a, b) => String(a.date).localeCompare(String(b.date)));
         return list;
       }
 
@@ -19308,7 +20615,7 @@
         const seq = ++ydRenderSeq;
         revokeYdListThumbUrls();
 
-        const all = (appData.yardReports || []).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        const all = (appData.yardReports || []).slice().sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
         const openItems = all.filter((r) => r && r.status !== 'reported');
         const repItems = all.filter((r) => r && r.status === 'reported');
 
@@ -19984,6 +21291,697 @@
       }
       initSheetZoomGestures();
 
+
+      // ============================================================
+      // v1.7 MODUL A: NACHWEIS-AMPEL, WETTER, GERÄTE, ENTSORGUNG, WORTERKENNUNG & GESAMTLISTE
+      // ============================================================
+      if (jsAmpelGrid) {
+        jsAmpelGrid.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-ampel]');
+          if (!b) return;
+          const val = b.getAttribute('data-ampel');
+          jsSiteStatus = (jsSiteStatus === val) ? '' : val;
+          syncJsAmpelUI();
+        });
+      }
+
+      if (jsWeatherChips) {
+        jsWeatherChips.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-weather]');
+          if (!b) return;
+          const w = b.getAttribute('data-weather');
+          const pos = jsWeatherSelected.indexOf(w);
+          if (pos >= 0) jsWeatherSelected.splice(pos, 1);
+          else jsWeatherSelected.push(w);
+          syncJsWeatherUI();
+        });
+      }
+
+      if (btnJsAddEquip) {
+        btnJsAddEquip.addEventListener('click', () => {
+          jsEquipEntries.push({ id: makeId('jeq'), std: '', tage: '', wo: '', lfm: '', name: '' });
+          renderJsEquipRows();
+          const newIdx = jsEquipEntries.length - 1;
+          const inp = jsEquipRows.querySelector('[data-js-efield="name"][data-idx="' + newIdx + '"]');
+          if (inp) inp.focus();
+        });
+      }
+
+      if (jsEquipRows) {
+        jsEquipRows.addEventListener('input', (e) => {
+          const field = e.target.getAttribute('data-js-efield');
+          const idx = parseInt(e.target.getAttribute('data-idx'), 10);
+          if (!field || isNaN(idx) || !jsEquipEntries[idx]) return;
+          jsEquipEntries[idx][field] = e.target.value;
+          if (field === 'name') updateSuggestBarLive(jsEquipRows, 'equipment', idx, e.target.value);
+        });
+        jsEquipRows.addEventListener('click', (e) => {
+          const del = e.target.closest('[data-js-edel]');
+          if (del) {
+            jsEquipEntries.splice(parseInt(del.getAttribute('data-js-edel'), 10), 1);
+            renderJsEquipRows();
+          }
+        });
+      }
+
+      if (btnJsAddDisposal) {
+        btnJsAddDisposal.addEventListener('click', () => {
+          jsDisposalEntries.push({ id: makeId('jdp'), m3: '', lfm: '', m2: '', kg: '', name: '' });
+          renderJsDisposalRows();
+          const newIdx = jsDisposalEntries.length - 1;
+          const inp = jsDisposalRows.querySelector('[data-js-dfield="name"][data-idx="' + newIdx + '"]');
+          if (inp) inp.focus();
+        });
+      }
+
+      if (jsDisposalRows) {
+        jsDisposalRows.addEventListener('input', (e) => {
+          const field = e.target.getAttribute('data-js-dfield');
+          const idx = parseInt(e.target.getAttribute('data-idx'), 10);
+          if (!field || isNaN(idx) || !jsDisposalEntries[idx]) return;
+          jsDisposalEntries[idx][field] = e.target.value;
+          if (field === 'name') updateSuggestBarLive(jsDisposalRows, 'disposal', idx, e.target.value);
+        });
+        jsDisposalRows.addEventListener('click', (e) => {
+          const del = e.target.closest('[data-js-ddel]');
+          if (del) {
+            jsDisposalEntries.splice(parseInt(del.getAttribute('data-js-ddel'), 10), 1);
+            renderJsDisposalRows();
+          }
+        });
+      }
+
+      jobSheetModal.addEventListener('click', (e) => {
+        const pick = e.target.closest('[data-pick-dict]');
+        if (!pick) return;
+        const cat = pick.getAttribute('data-pick-dict');
+        const idx = parseInt(pick.getAttribute('data-idx'), 10);
+        const val = pick.getAttribute('data-val') || '';
+        if (isNaN(idx) || !val) return;
+        if (cat === 'material' && jsMaterialEntries[idx]) {
+          jsMaterialEntries[idx].name = val;
+          renderJsMaterialRows();
+        } else if (cat === 'equipment' && jsEquipEntries[idx]) {
+          jsEquipEntries[idx].name = val;
+          renderJsEquipRows();
+        } else if (cat === 'disposal' && jsDisposalEntries[idx]) {
+          jsDisposalEntries[idx].name = val;
+          renderJsDisposalRows();
+        }
+      });
+
+      function renderSetupDictList() {
+        if (!setupDictList) return;
+        const dict = getWordDictionary(setupDictCat);
+        if (dictWordCountBadge) dictWordCountBadge.textContent = dict.length + ' Begriffe';
+        if (setupDictCatBar) {
+          Array.from(setupDictCatBar.querySelectorAll('[data-dictcat]')).forEach((b) => {
+            b.classList.toggle('is-active', b.getAttribute('data-dictcat') === setupDictCat);
+          });
+        }
+        if (dict.length === 0) {
+          setupDictList.innerHTML = '<span class="muted" style="font-size: 13px;">Keine Begriffe gespeichert – neue Eingaben werden automatisch gelernt.</span>';
+          return;
+        }
+        setupDictList.innerHTML = dict.map((w, idx) => (
+          '<span class="team-chip">' +
+            '<span>' + escHtml(w) + '</span>' +
+            '<button class="team-chip-del" type="button" aria-label="Entfernen" data-dict-del="' + idx + '">&times;</button>' +
+          '</span>'
+        )).join('');
+      }
+
+      if (setupDictCatBar) {
+        setupDictCatBar.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-dictcat]');
+          if (!b) return;
+          setupDictCat = b.getAttribute('data-dictcat') || 'material';
+          renderSetupDictList();
+        });
+      }
+
+      function addSetupDictWord() {
+        if (!inputDictWord) return;
+        const txt = inputDictWord.value.trim();
+        if (!txt) {
+          showToast('Bitte Begriff eingeben');
+          return;
+        }
+        learnWordInDictionary(setupDictCat, txt);
+        inputDictWord.value = '';
+        saveAppData();
+        renderSetupDictList();
+        showToast('Begriff „' + txt + '“ gemerkt ✓');
+      }
+
+      if (btnAddDictWord) btnAddDictWord.addEventListener('click', addSetupDictWord);
+      if (inputDictWord) {
+        inputDictWord.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); addSetupDictWord(); }
+        });
+      }
+      if (setupDictList) {
+        setupDictList.addEventListener('click', (e) => {
+          const del = e.target.closest('[data-dict-del]');
+          if (!del) return;
+          const idx = parseInt(del.getAttribute('data-dict-del'), 10);
+          const dict = getWordDictionary(setupDictCat);
+          if (!isNaN(idx) && idx >= 0 && idx < dict.length) {
+            dict.splice(idx, 1);
+            saveAppData();
+            renderSetupDictList();
+            showToast('Begriff entfernt');
+          }
+        });
+      }
+
+      function openJsOverviewModal() {
+        const rec = collectJobSheetFromEditor();
+        let html = '';
+
+        html += '<div class="search-group-head"><span>Kopf &amp; Info</span></div>';
+        const ampelTxt = rec.siteStatus === 'done' ? '✓ Baustelle fertig' : (rec.siteStatus === 'followup' ? '✕ Folgetermin nötig' : 'Offen');
+        html += '<button class="ov-row" type="button" data-ov-tab="head"><span class="ov-row-left">Baustelle: ' + escHtml(rec.projectName || '—') + (rec.place ? (' (' + escHtml(rec.place) + ')') : '') + '</span><span class="ov-row-right">' + escHtml(ampelTxt) + '</span></button>';
+        if (rec.workText) {
+          html += '<button class="ov-row" type="button" data-ov-tab="head"><span class="ov-row-left">' + escHtml(rec.workText.replace(/\s+/g, ' ')) + '</span><span class="ov-row-right">Arbeiten</span></button>';
+        }
+        if (rec.travelKm || rec.travelTime) {
+          html += '<button class="ov-row" type="button" data-ov-tab="head"><span class="ov-row-left">Anfahrt: ' + escHtml([rec.travelKm ? rec.travelKm + ' km' : '', rec.travelTime].filter(Boolean).join(' · ')) + '</span><span class="ov-row-right">Anfahrt</span></button>';
+        }
+        if (rec.weather.length > 0 || rec.weatherNote) {
+          html += '<button class="ov-row" type="button" data-ov-tab="head"><span class="ov-row-left">Wetter: ' + escHtml([rec.weather.join(', '), rec.weatherNote].filter(Boolean).join(' · ')) + '</span><span class="ov-row-right">Wetter</span></button>';
+        }
+        if (rec.specialNotes) {
+          html += '<button class="ov-row" type="button" data-ov-tab="head"><span class="ov-row-left">Besonderh.: ' + escHtml(rec.specialNotes) + '</span><span class="ov-row-right">Notiz</span></button>';
+        }
+
+        html += '<div class="search-group-head"><span>Stunden</span><span>' + rec.teamHours.length + '</span></div>';
+        if (rec.teamHours.length === 0) {
+          html += '<button class="ov-row" type="button" data-ov-tab="hours"><span class="ov-row-left" style="color:var(--text-muted);">Noch keine Stunden eingetragen</span><span class="ov-row-right">+ Neu</span></button>';
+        } else {
+          rec.teamHours.forEach((t) => {
+            html += '<button class="ov-row" type="button" data-ov-tab="hours"><span class="ov-row-left">' + escHtml(formatDateDE(t.date).slice(0, 6) + ' · ' + (t.code || '—') + (t.note ? (': ' + t.note) : '')) + '</span><span class="ov-row-right">' + escHtml(formatNumDE(t.hours, 1) + ' h' + (t.isExtra ? ' (Zus.)' : '')) + '</span></button>';
+          });
+        }
+
+        html += '<div class="search-group-head"><span>Material</span><span>' + rec.materials.length + '</span></div>';
+        if (rec.materials.length === 0) {
+          html += '<button class="ov-row" type="button" data-ov-tab="mat"><span class="ov-row-left" style="color:var(--text-muted);">Kein Material eingetragen</span><span class="ov-row-right">+ Neu</span></button>';
+        } else {
+          rec.materials.forEach((m) => {
+            const qty = [m.stk ? m.stk + ' Stk' : '', m.lfm ? m.lfm + ' lfm' : '', m.m2 ? m.m2 + ' m²' : '', m.kg ? m.kg + ' kg' : ''].filter(Boolean).join(', ');
+            html += '<button class="ov-row" type="button" data-ov-tab="mat"><span class="ov-row-left">' + escHtml(m.name || 'Material') + '</span><span class="ov-row-right">' + escHtml(qty || '—') + '</span></button>';
+          });
+        }
+
+        const eqCnt = rec.equipment.length + rec.disposal.length;
+        html += '<div class="search-group-head"><span>Geräte &amp; Entsorgung</span><span>' + eqCnt + '</span></div>';
+        if (eqCnt === 0) {
+          html += '<button class="ov-row" type="button" data-ov-tab="equip"><span class="ov-row-left" style="color:var(--text-muted);">Keine Geräte oder Entsorgung</span><span class="ov-row-right">+ Neu</span></button>';
+        } else {
+          rec.equipment.forEach((eq) => {
+            const qty = [eq.std ? eq.std + ' Std' : '', eq.tage ? eq.tage + ' T' : '', eq.wo ? eq.wo + ' Wo' : '', eq.lfm ? eq.lfm + ' lfm' : ''].filter(Boolean).join(', ');
+            html += '<button class="ov-row" type="button" data-ov-tab="equip"><span class="ov-row-left">🛠 ' + escHtml(eq.name || 'Gerät') + '</span><span class="ov-row-right">' + escHtml(qty || '—') + '</span></button>';
+          });
+          rec.disposal.forEach((dp) => {
+            const qty = [dp.m3 ? dp.m3 + ' m³' : '', dp.lfm ? dp.lfm + ' lfm' : '', dp.m2 ? dp.m2 + ' m²' : '', dp.kg ? dp.kg + ' kg' : ''].filter(Boolean).join(', ');
+            html += '<button class="ov-row" type="button" data-ov-tab="equip"><span class="ov-row-left">♻️ ' + escHtml(dp.name || 'Entsorgung') + '</span><span class="ov-row-right">' + escHtml(qty || '—') + '</span></button>';
+          });
+        }
+
+        const msCnt = rec.measureLines.length + rec.measureSketches.length;
+        html += '<div class="search-group-head"><span>Aufmaß &amp; Skizzen</span><span>' + msCnt + '</span></div>';
+        if (msCnt === 0) {
+          html += '<button class="ov-row" type="button" data-ov-tab="measure"><span class="ov-row-left" style="color:var(--text-muted);">Kein Aufmaß eingetragen</span><span class="ov-row-right">+ Neu</span></button>';
+        } else {
+          rec.measureLines.forEach((ln) => {
+            html += '<button class="ov-row" type="button" data-ov-tab="measure"><span class="ov-row-left">📐 ' + escHtml(ln.label || 'Maßzeile') + '</span><span class="ov-row-right">' + escHtml(ln.value || '—') + '</span></button>';
+          });
+          if (rec.measureSketches.length > 0) {
+            html += '<button class="ov-row" type="button" data-ov-tab="measure"><span class="ov-row-left">📷 Handskizzen / Zeichnungen</span><span class="ov-row-right">' + rec.measureSketches.length + ' Bild(er)</span></button>';
+          }
+        }
+
+        jsOverviewBody.innerHTML = html;
+        jsOverviewModal.classList.remove('hidden');
+        onModalOpened();
+      }
+
+      function closeJsOverviewModal() {
+        jsOverviewModal.classList.add('hidden');
+        onModalClosed();
+      }
+
+      if (btnJsOpenOverview) btnJsOpenOverview.addEventListener('click', openJsOverviewModal);
+      if (btnCloseJsOverview) btnCloseJsOverview.addEventListener('click', closeJsOverviewModal);
+      if (jsOverviewModal) {
+        jsOverviewModal.addEventListener('click', (e) => {
+          if (e.target === jsOverviewModal) { closeJsOverviewModal(); return; }
+          const row = e.target.closest('[data-ov-tab]');
+          if (row) {
+            const tab = row.getAttribute('data-ov-tab');
+            closeJsOverviewModal();
+            setJsActiveTab(tab);
+          }
+        });
+      }
+
+      // ============================================================
+      // v1.7 MODUL B: EINHEITLICHES VERSAND-MENÜ & DIGITALE KUNDENUNTERSCHRIFT
+      // ============================================================
+      function openUnifiedSendModal(kind) {
+        unifiedSendKind = kind;
+        const isJob = (kind === 'job');
+        usModalTitle.textContent = isJob ? '📤 Nachweis versenden' : '📤 Aufmaß versenden';
+        usModalSub.textContent = 'DIN A4 · 100 % offline erstellt';
+        usNachweisExtras.classList.toggle('hidden', !isJob);
+        if (isJob) {
+          if (jsClientSignature) {
+            btnUsClientSign.textContent = '✍️ Kundenunterschrift ansehen / erneuern';
+            usClientSignInfo.textContent = 'Unterschrieben' + (jsClientSignedAt ? (' am ' + formatTimestampDE(jsClientSignedAt, true)) : '') + (jsClientCopySentAt ? (' · Durchschrift gesendet am ' + formatTimestampDE(jsClientCopySentAt, false)) : '');
+            usClientSignInfo.classList.remove('hidden');
+          } else {
+            btnUsClientSign.textContent = '✍️ Kundenunterschrift einholen';
+            usClientSignInfo.classList.add('hidden');
+          }
+          btnUsMarkSubmitted.textContent = (jsWorkflowState === 'submitted')
+            ? '✓ Bereits als abgegeben markiert'
+            : '✓ Als abgegeben abhaken';
+        }
+        unifiedSendModal.classList.remove('hidden');
+        onModalOpened();
+      }
+
+      function closeUnifiedSendModal() {
+        unifiedSendModal.classList.add('hidden');
+        unifiedSendKind = null;
+        onModalClosed();
+      }
+
+      if (btnCloseUnifiedSend) btnCloseUnifiedSend.addEventListener('click', closeUnifiedSendModal);
+      if (unifiedSendModal) {
+        unifiedSendModal.addEventListener('click', (e) => {
+          if (e.target === unifiedSendModal) closeUnifiedSendModal();
+        });
+      }
+
+      if (btnUsWhatsApp) {
+        btnUsWhatsApp.addEventListener('click', () => {
+          const kind = unifiedSendKind;
+          closeUnifiedSendModal();
+          if (kind === 'job') {
+            const saved = saveJobSheetFromEditor(true);
+            if (saved) exportJobSheetPng(saved);
+          } else if (kind === 'measure') {
+            const saved = saveMeasureFromEditor(true);
+            if (saved) exportMeasurePng(saved);
+          }
+        });
+      }
+
+      if (btnUsPdf) {
+        btnUsPdf.addEventListener('click', () => {
+          const kind = unifiedSendKind;
+          closeUnifiedSendModal();
+          if (kind === 'job') {
+            const saved = saveJobSheetFromEditor(true);
+            if (saved) exportJobSheetPdf(saved, true);
+          } else if (kind === 'measure') {
+            const saved = saveMeasureFromEditor(true);
+            if (saved) exportMeasurePdf(saved, true);
+          }
+        });
+      }
+
+      if (btnUsPrint) {
+        btnUsPrint.addEventListener('click', async () => {
+          const kind = unifiedSendKind;
+          closeUnifiedSendModal();
+          if (kind === 'job') {
+            const saved = saveJobSheetFromEditor(true);
+            if (saved) {
+              showToast('Druckansicht wird vorbereitet…');
+              const canvases = await renderJobSheetCanvases(saved);
+              openPrintCanvases(canvases, 'a4-port');
+            }
+          } else if (kind === 'measure') {
+            const saved = saveMeasureFromEditor(true);
+            if (saved) {
+              showToast('Druckansicht wird vorbereitet…');
+              const canvases = await renderMeasureCanvases(saved);
+              openPrintCanvases(canvases, 'a4-port');
+            }
+          }
+        });
+      }
+
+      if (btnUsMarkSubmitted) {
+        btnUsMarkSubmitted.addEventListener('click', () => {
+          closeUnifiedSendModal();
+          jsWorkflowState = 'submitted';
+          syncJsWorkflowUI();
+          saveJobSheetFromEditor(false, 'Nachweis als abgegeben markiert ✓');
+        });
+      }
+
+      let csHasInk = false;
+      let csActiveSheet = null;
+      let csDrawing = false;
+
+      function setClientSignStep(step) {
+        csStepPreview.classList.toggle('hidden', step !== 'preview');
+        csStepSign.classList.toggle('hidden', step !== 'sign');
+        csStepConfirm.classList.toggle('hidden', step !== 'confirm');
+        csFootPreview.classList.toggle('hidden', step !== 'preview');
+        csFootSign.classList.toggle('hidden', step !== 'sign');
+        csFootConfirm.classList.toggle('hidden', step !== 'confirm');
+        if (step === 'preview') {
+          csTitle.textContent = 'Kundenansicht · Nachweis';
+          csSub.textContent = 'Bitte kurz prüfen – nur dieses Blatt ist sichtbar';
+        } else if (step === 'sign') {
+          csTitle.textContent = '✍️ Kundenunterschrift';
+          csSub.textContent = 'Mit Finger oder Touch-Stift unterschreiben';
+        } else {
+          csTitle.textContent = 'Kontrolle & Durchschrift';
+          csSub.textContent = 'Dokument inkl. Unterschrift & Datum';
+        }
+      }
+
+      function clearCsCanvas() {
+        if (!csCanvas) return;
+        const ctx = csCanvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, csCanvas.width, csCanvas.height);
+        csHasInk = false;
+      }
+
+      function initClientSignPad() {
+        if (!csCanvas) return;
+        const ctx = csCanvas.getContext('2d');
+        function getPos(ev) {
+          const rect = csCanvas.getBoundingClientRect();
+          const t = (ev.touches && ev.touches[0]) ? ev.touches[0] : ev;
+          return {
+            x: ((t.clientX - rect.left) / Math.max(1, rect.width)) * csCanvas.width,
+            y: ((t.clientY - rect.top) / Math.max(1, rect.height)) * csCanvas.height
+          };
+        }
+        function startDraw(ev) {
+          ev.preventDefault();
+          csDrawing = true;
+          const p = getPos(ev);
+          ctx.strokeStyle = '#0F172A';
+          ctx.lineWidth = 4.2;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+        }
+        function moveDraw(ev) {
+          if (!csDrawing) return;
+          ev.preventDefault();
+          const p = getPos(ev);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          csHasInk = true;
+        }
+        function endDraw() {
+          csDrawing = false;
+        }
+        csCanvas.addEventListener('touchstart', startDraw, { passive: false });
+        csCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+        csCanvas.addEventListener('touchend', endDraw, { passive: true });
+        csCanvas.addEventListener('mousedown', startDraw);
+        csCanvas.addEventListener('mousemove', moveDraw);
+        window.addEventListener('mouseup', endDraw);
+      }
+
+      async function openClientSignModal() {
+        const saved = saveJobSheetFromEditor(true);
+        if (!saved) return;
+        csActiveSheet = saved;
+        showToast('Kundenansicht wird vorbereitet…');
+        const canvases = await renderJobSheetCanvases(saved);
+        csPreviewPages.innerHTML = '';
+        canvases.forEach((cv) => {
+          const img = document.createElement('img');
+          img.src = cv.toDataURL('image/png');
+          img.alt = 'Nachweis Vorschau';
+          csPreviewPages.appendChild(img);
+        });
+        clearCsCanvas();
+        csSignerName.value = jsClientSignerName || '';
+        chkCsClientCopy.checked = jsClientSignature ? Boolean(jsClientCopyRequested) : true;
+        setClientSignStep('preview');
+        clientSignModal.classList.remove('hidden');
+        onModalOpened();
+      }
+
+      function closeClientSignModal() {
+        clientSignModal.classList.add('hidden');
+        csPreviewPages.innerHTML = '';
+        csConfirmPages.innerHTML = '';
+        csActiveSheet = null;
+        onModalClosed();
+      }
+
+      if (btnUsClientSign) {
+        btnUsClientSign.addEventListener('click', () => {
+          closeUnifiedSendModal();
+          openClientSignModal();
+        });
+      }
+      if (btnCloseClientSign) btnCloseClientSign.addEventListener('click', closeClientSignModal);
+      if (btnCsClear) btnCsClear.addEventListener('click', clearCsCanvas);
+      if (btnCsToSign) btnCsToSign.addEventListener('click', () => setClientSignStep('sign'));
+      if (btnCsBackPreview) btnCsBackPreview.addEventListener('click', () => setClientSignStep('preview'));
+
+      if (btnCsApplySign) {
+        btnCsApplySign.addEventListener('click', async () => {
+          if (!csHasInk) {
+            showToast('Bitte zuerst im weißen Feld unterschreiben');
+            return;
+          }
+          jsClientSignature = csCanvas.toDataURL('image/png');
+          jsClientSignerName = csSignerName.value.trim();
+          jsClientSignedAt = new Date().toISOString();
+          jsClientCopyRequested = Boolean(chkCsClientCopy.checked);
+          jsClientCopySentAt = null;
+          const saved = saveJobSheetFromEditor(true);
+          if (!saved) return;
+          jsSignedContentHash = computeJobSheetContentHash(saved);
+          csActiveSheet = saved;
+          syncJsSignStatusCard();
+
+          showToast('Unterschrift wird ins Blatt eingefügt…');
+          const canvases = await renderJobSheetCanvases(saved);
+          csConfirmPages.innerHTML = '';
+          canvases.forEach((cv) => {
+            const img = document.createElement('img');
+            img.src = cv.toDataURL('image/png');
+            img.alt = 'Unterschriebener Nachweis';
+            csConfirmPages.appendChild(img);
+          });
+          csConfirmInfo.innerHTML = '<strong>✓ Unterschrift &amp; Datum eingefügt</strong><div class="task-meta" style="margin-top:2px;">' +
+            escHtml(formatTimestampDE(jsClientSignedAt, true) + (jsClientSignerName ? (' · ' + jsClientSignerName) : '')) + '</div>';
+          btnCsSendCopy.classList.toggle('hidden', !jsClientCopyRequested);
+          setClientSignStep('confirm');
+        });
+      }
+
+      if (btnCsSendCopy) {
+        btnCsSendCopy.addEventListener('click', async () => {
+          if (!csActiveSheet) return;
+          jsClientCopySentAt = new Date().toISOString();
+          csActiveSheet.clientCopySentAt = jsClientCopySentAt;
+          const saved = saveJobSheetFromEditor(true);
+          if (saved) {
+            jsSignedContentHash = computeJobSheetContentHash(saved);
+            syncJsSignStatusCard();
+            await exportJobSheetPdf(saved, true);
+          }
+        });
+      }
+
+      if (btnCsFinish) {
+        btnCsFinish.addEventListener('click', () => {
+          closeClientSignModal();
+          showToast('Kundenunterschrift gespeichert ✓');
+        });
+      }
+
+      initClientSignPad();
+
+      // ============================================================
+      // v1.7 MODUL C: FREISCHALTCODE-SPERRE (30 TAGE OFFLINE-FRIST, SCHLAFEND BIS URL GESETZT)
+      // ============================================================
+      let lastLicenseCheckTs = 0;
+
+      function getOrCreateLicenseState() {
+        let st = null;
+        try {
+          const raw = localStorage.getItem(LICENSE_STORAGE_KEY);
+          if (raw) st = JSON.parse(raw);
+        } catch (err) { st = null; }
+        if (!st || typeof st !== 'object') st = {};
+        if (!st.deviceId || String(st.deviceId).length < 8) {
+          const rnd = (window.crypto && window.crypto.getRandomValues)
+            ? Array.from(window.crypto.getRandomValues(new Uint8Array(8))).map((b) => b.toString(16).padStart(2, '0')).join('')
+            : (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 16);
+          st.deviceId = 'DL-' + Date.now().toString(36) + '-' + rnd;
+          try { localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(st)); } catch (err) { /* ignore */ }
+        }
+        return st;
+      }
+
+      function saveLicenseState(st) {
+        try { localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(st)); } catch (err) { /* ignore */ }
+      }
+
+      function hasAnyLocalBackupData() {
+        return Boolean(
+          (appData.projects && appData.projects.length > 0) ||
+          (appData.timeEntries && appData.timeEntries.length > 0) ||
+          (appData.jobSheets && appData.jobSheets.length > 0) ||
+          (appData.measures && appData.measures.length > 0) ||
+          (appData.yardReports && appData.yardReports.length > 0)
+        );
+      }
+
+      function showLicenseOverlay(message, isError) {
+        if (!licenseOverlay) return;
+        if (licTitle) licTitle.textContent = 'DachLog Freischaltung';
+        if (licMsg) {
+          licMsg.textContent = message || 'Bitte deinen persönlichen Freischaltcode eingeben.';
+          licMsg.className = 'license-msg' + (isError ? ' is-err' : '');
+        }
+        if (btnLicBackup) {
+          btnLicBackup.classList.toggle('hidden', !hasAnyLocalBackupData());
+        }
+        licenseOverlay.classList.remove('hidden');
+        syncFabVisibility();
+      }
+
+      function hideLicenseOverlay() {
+        if (!licenseOverlay) return;
+        licenseOverlay.classList.add('hidden');
+        syncFabVisibility();
+      }
+
+      async function callLicenseApi(action, code, deviceId) {
+        const sep = LICENSE_ENDPOINT_URL.indexOf('?') >= 0 ? '&' : '?';
+        const url = LICENSE_ENDPOINT_URL + sep +
+          'action=' + encodeURIComponent(action) +
+          '&code=' + encodeURIComponent(code || '') +
+          '&deviceId=' + encodeURIComponent(deviceId || '') +
+          '&t=' + Date.now();
+        const resp = await fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' });
+        if (!resp || !resp.ok) throw new Error('HTTP ' + (resp ? resp.status : 'error'));
+        return await resp.json();
+      }
+
+      async function activateLicenseFromInput() {
+        if (!LICENSE_ENDPOINT_URL) return;
+        const rawCode = String(licCodeInput ? licCodeInput.value : '').trim();
+        if (rawCode.length < 4) {
+          showLicenseOverlay('Bitte zuerst deinen Freischaltcode eingeben.', true);
+          return;
+        }
+        if (!navigator.onLine) {
+          showLicenseOverlay('Für die erstmalige Freischaltung wird kurz Internet benötigt.', true);
+          return;
+        }
+        const st = getOrCreateLicenseState();
+        if (btnLicActivate) btnLicActivate.disabled = true;
+        if (licMsg) {
+          licMsg.textContent = 'Code wird geprüft…';
+          licMsg.className = 'license-msg';
+        }
+        try {
+          const res = await callLicenseApi('activate', rawCode, st.deviceId);
+          if (res && res.ok) {
+            st.code = rawCode.toUpperCase();
+            st.status = 'active';
+            st.lastVerifiedAt = new Date().toISOString();
+            st.blockedReason = '';
+            st.blockedMessage = '';
+            saveLicenseState(st);
+            hideLicenseOverlay();
+            if (diagLicenseStatus) diagLicenseStatus.textContent = 'Aktiv ✓';
+            showToast('DachLog erfolgreich freigeschaltet ✓');
+          } else {
+            const msg = (res && res.message) ? res.message : 'Code ungültig oder gesperrt.';
+            showLicenseOverlay(msg, true);
+          }
+        } catch (err) {
+          showLicenseOverlay('Prüfdienst momentan nicht erreichbar – bitte später erneut versuchen.', true);
+        } finally {
+          if (btnLicActivate) btnLicActivate.disabled = false;
+        }
+      }
+
+      async function verifyLicenseInBackground(force) {
+        if (!LICENSE_ENDPOINT_URL) {
+          if (diagLicenseStatus) diagLicenseStatus.textContent = 'Vorbereitet (aus)';
+          return;
+        }
+        const st = getOrCreateLicenseState();
+        if (!st.code || st.status !== 'active') {
+          showLicenseOverlay(st.blockedMessage || 'Bitte deinen persönlichen Freischaltcode eingeben.', Boolean(st.blockedMessage));
+          if (diagLicenseStatus) diagLicenseStatus.textContent = 'Gesperrt / offen';
+          return;
+        }
+
+        const lastMs = st.lastVerifiedAt ? new Date(st.lastVerifiedAt).getTime() : 0;
+        const diffDays = lastMs > 0 ? ((Date.now() - lastMs) / 86400000) : 999;
+        if (!navigator.onLine) {
+          if (diffDays > LICENSE_OFFLINE_GRACE_DAYS) {
+            showLicenseOverlay('Offline-Frist (' + LICENSE_OFFLINE_GRACE_DAYS + ' Tage) abgelaufen. Bitte kurz online gehen zur Prüfung.', true);
+            if (diagLicenseStatus) diagLicenseStatus.textContent = 'Offline-Frist abgelaufen';
+          } else if (diagLicenseStatus) {
+            diagLicenseStatus.textContent = 'Aktiv (Offline, noch ' + Math.max(0, Math.ceil(LICENSE_OFFLINE_GRACE_DAYS - diffDays)) + ' T)';
+          }
+          return;
+        }
+
+        if (!force && (Date.now() - lastLicenseCheckTs) < 600000) return;
+        lastLicenseCheckTs = Date.now();
+
+        try {
+          const res = await callLicenseApi('verify', st.code, st.deviceId);
+          if (res && res.ok) {
+            st.lastVerifiedAt = new Date().toISOString();
+            st.blockedReason = '';
+            st.blockedMessage = '';
+            saveLicenseState(st);
+            hideLicenseOverlay();
+            if (diagLicenseStatus) diagLicenseStatus.textContent = 'Aktiv ✓';
+          } else if (res && (res.reason === 'blocked' || res.reason === 'replaced' || res.reason === 'reset' || res.reason === 'invalid')) {
+            st.status = 'blocked';
+            st.blockedReason = res.reason;
+            st.blockedMessage = res.message || 'Zugang gesperrt.';
+            saveLicenseState(st);
+            if (licCodeInput) licCodeInput.value = '';
+            showLicenseOverlay(st.blockedMessage, true);
+            if (diagLicenseStatus) diagLicenseStatus.textContent = 'Gesperrt';
+          }
+        } catch (err) {
+          if (diffDays > LICENSE_OFFLINE_GRACE_DAYS) {
+            showLicenseOverlay('Prüfung nach ' + LICENSE_OFFLINE_GRACE_DAYS + ' Tagen erforderlich – bitte Netzverbindung prüfen.', true);
+          }
+        }
+      }
+
+      if (btnLicActivate) btnLicActivate.addEventListener('click', activateLicenseFromInput);
+      if (licCodeInput) {
+        licCodeInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); activateLicenseFromInput(); }
+        });
+      }
+      if (btnLicBackup) {
+        btnLicBackup.addEventListener('click', exportLocalBackup);
+      }
+
       // ============================
       // INITIALIZE APP
       // ============================
@@ -20020,9 +22018,11 @@
       renderEmergencySnapshotBox();
       updateDiagnostics();
       registerServiceWorker();
+      verifyLicenseInBackground(true);
       setTimeout(() => checkForAppUpdate(false), 1500);
       window.addEventListener('online', () => {
         updateDiagnostics();
+        verifyLicenseInBackground(true);
         setTimeout(() => checkForAppUpdate(false), 1200);
       });
 
@@ -20030,6 +22030,7 @@
         if (!document.hidden) {
           renderTodayHeader();
           renderBackupBanner();
+          verifyLicenseInBackground(false);
           checkForAppUpdate(false);
         }
       });

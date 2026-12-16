@@ -1,20 +1,21 @@
-/* DachLog Service Worker – v1.6 (Variante A: Netz zuerst mit 3s-Timeout, offline sofort aus Speicher)
+/* DachLog Service Worker – v1.7 (Netz zuerst mit 3s-Timeout, offline sofort aus Speicher)
  * 100 % lokal & offlinefähig für GitHub Pages.
  * Strategie:
  * - sw.js selbst: niemals abfangen
+ * - Externe Domains (z. B. Google Apps Script Freischaltcode-Prüfung): niemals abfangen / niemals cachen
  * - Update-Prüfung (?dachlog_check=1): direkt vom Netz (no-store), Cache bleibt unberührt
  * - Update anwenden (?dachlog_apply=1 oder Message APPLY_UPDATE): frisch vom Netz (no-store) laden & Cache erneuern
  * - HTML / Navigation:
- *   * Offline (navigator.onLine === false): sofort aus dem Speicher (Cache) starten
- *   * Online: Netz zuerst (no-cache) mit kurzem 3-Sekunden-Timeout -> neue Version kommt nach
- *     GitHub-Upload automatisch an; bei Funkloch/Timeout sofort Fallback auf gespeicherten Stand
+ *     * Offline (navigator.onLine === false): sofort aus dem Speicher (Cache) starten
+ *     * Online: Netz zuerst (no-cache) mit kurzem 3-Sekunden-Timeout -> neue Version kommt nach
+ *       GitHub-Upload automatisch an; bei Funkloch/Timeout sofort Fallback auf gespeicherten Stand
  * - Statische Assets (Manifest, Icon): Cache-First mit stillem Hintergrund-Abgleich
  * - Löscht beim Aktivieren ausschließlich alte dachlog-cache-* Caches (schützt andere Apps)
  */
 'use strict';
 
-const SW_VERSION = '1.6';
-const CACHE_NAME = 'dachlog-cache-v1.6';
+const SW_VERSION = '1.7';
+const CACHE_NAME = 'dachlog-cache-v1.7';
 const CACHE_PREFIX = 'dachlog-cache-';
 const NET_TIMEOUT_MS = 3000;
 const CORE_ASSETS = [
@@ -127,6 +128,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  // Fremde Domains (inkl. Google Apps Script Code-Prüfung) immer direkt am Cache vorbei
   if (url.origin !== self.location.origin) return;
 
   // Service Worker selbst niemals aus dem Cache bedienen
@@ -151,7 +153,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. HTML / App-Start (Navigation): Variante A – Netz zuerst mit 3s-Timeout, offline sofort aus Cache
+  // 3. HTML / App-Start (Navigation): Netz zuerst mit 3s-Timeout, offline sofort aus Cache
   if (isHtmlRequest(req, url)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
