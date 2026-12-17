@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="DachLog">
   <meta name="description" content="DachLog – Persönliche Offline-Arbeits-App für Baustellen, Stunden, Nachweise und Aufmaße.">
-  <meta name="dachlog-version" content="1.8">
+  <meta name="dachlog-version" content="1.8.1">
   <meta name="dachlog-update-ui" content="1">
   <meta name="dachlog-changelog" content="Baustellenstunden- &amp; Materialnachweis als durchgehendes Formular mit 1-Tipp-Sprungleiste, einklappbaren Bereichen &amp; festem Abschluss-Block|Baustellen-Taschenrechner (🧮) direkt im Material-Bereich inkl. Formel-Übernahme in Klammern|App-weites Long-Press-Kachelmenü (2×2 &amp; ⋮) für Baustellen, Nachweise, Materialliste/Bus &amp; Mängel/Hof|Scharfe Kundenunterschrift (DPR-angepasst) &amp; Durchschrift-Zeitstempel erst nach echtem Teilen|Vollständige globale Suche &amp; A4-Zusammenfassung inkl. Geräten, Entsorgung, Büro-Ampel &amp; Nachweis-Aufmaßen|Aufgeräumtes Baustellen-Formular, entschlacktes Setup &amp; vereinheitlichtes Versand-Menü">
   <title>DachLog</title>
@@ -4894,7 +4894,7 @@
         <div class="brand-text">
           <div class="brand-title">
             <span>DachLog</span>
-            <span class="brand-badge">v1.8</span>
+            <span class="brand-badge">v1.8.1</span>
           </div>
           <div class="brand-sub" id="headerSubtitle">Cockpit</div>
         </div>
@@ -4944,7 +4944,7 @@
           <div class="update-card hidden" id="updateBannerCard" role="region" aria-label="App-Update verfügbar">
             <div class="card-head" style="margin-bottom: 4px;">
               <h2 class="card-title">Neues Update verfügbar</h2>
-              <span class="stage-tag is-copper" id="updateBannerVer">v1.8</span>
+              <span class="stage-tag is-copper" id="updateBannerVer">v1.8.1</span>
             </div>
             <p class="muted" id="updateBannerIntro">Eine neue Version von DachLog liegt bereit. Vor dem Wechsel wird automatisch ein Notfall-Stand gesichert.</p>
             <ul class="update-list" id="updateChangelogList"></ul>
@@ -5640,7 +5640,7 @@
                 </div>
                 <div class="diag-grid">
                   <span class="muted">App-Version</span>
-                  <span class="diag-val" id="diagAppVersion">Release v1.8</span>
+                  <span class="diag-val" id="diagAppVersion">Release v1.8.1</span>
                   <span class="muted">Start-Modus</span>
                   <span class="diag-val" id="diagDisplayMode">Browser</span>
                   <span class="muted">Offline-Cache (SW)</span>
@@ -7027,7 +7027,7 @@
       const LICENSE_STORAGE_KEY = 'dachlog_license_v1';
       const LICENSE_ENDPOINT_URL = ''; // Hier später die Google Apps Script /exec-URL eintragen (leer = Sperre aus)
       const LICENSE_OFFLINE_GRACE_DAYS = 30;
-      const APP_VERSION = '1.8';
+      const APP_VERSION = '1.8.1';
       const APP_CHANGELOG = [
         'Baustellenstunden- & Materialnachweis als durchgehendes Formular mit 1-Tipp-Sprungleiste, einklappbaren Bereichen & festem Abschluss-Block',
         'Baustellen-Taschenrechner (🧮) direkt im Material-Bereich mit deutschem Komma & optionaler Formel-Übernahme in Klammern',
@@ -15896,7 +15896,7 @@
         }
         navigator.serviceWorker.register('./sw.js', { scope: './' })
           .then((reg) => {
-            diagSwStatus.textContent = 'Aktiv (v1.8 · offline bereit)';
+            diagSwStatus.textContent = 'Aktiv (v1.8.1 · offline bereit)';
             if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
             reg.update().catch(() => {});
           })
@@ -15992,6 +15992,22 @@
       fabQuickMaterial.addEventListener('click', () => {
         openQuickListModal('pack', true);
       });
+
+      function jumpToCurrentWeekSheet() {
+        const t = new Date();
+        const info = getIsoWeekInfo(t);
+        calYear = Math.max(MIN_CAL_YEAR, t.getFullYear());
+        calMonth = t.getMonth();
+        wkYear = Math.max(MIN_CAL_YEAR, info.year);
+        wkNum = (info.year < MIN_CAL_YEAR) ? 1 : info.week;
+        wkSplitPart = getDefaultSplitPartForWeek(wkYear, wkNum);
+        selectedDayIso = todayIso();
+        calViewMode = 'week';
+        renderCalendarSection();
+        setActiveTab(1, false);
+      }
+
+      btnCockpitOpenSheet.addEventListener('click', jumpToCurrentWeekSheet);
 
       // Quick-List Pop-up (Materialliste / Liegenbleiber & Bus)
       function populateQlProjectSelect(kind) {
