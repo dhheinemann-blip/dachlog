@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="DachLog">
   <meta name="description" content="DachLog – Persönliche Offline-Arbeits-App für Baustellen, Stunden, Nachweise und Aufmaße.">
-  <meta name="dachlog-version" content="1.7">
+  <meta name="dachlog-version" content="1.8">
   <meta name="dachlog-update-ui" content="1">
-  <meta name="dachlog-changelog" content="Erweiterter Baustellenstunden- &amp; Materialnachweis mit 5 Reitern, Gesamtliste, Büro-Ampel, Anfahrt, Geräten, Entsorgung, Wetter &amp; Besonderheiten|Selbstlernende Offline-Worterkennung getrennt für Material, Geräte &amp; Entsorgung (im Setup bereinigbar)|Optionale digitale Kundenunterschrift &amp; Durchschrift (100 % offline, Vollbild-Kundenvorschau &amp; Änderungsschutz)|Einheitliche Touch-Buttons (Speichern oben &amp; unten, Versenden-Menü, dezenter Papierkorb) in allen Eingabe-Fenstern|Chronologische Reihenfolge (oben nach unten) auf Zettel 2, in Nachweisen &amp; Listen|Freischaltcode-Sperre (30 Tage Offline-Frist, Backup auf Sperrbildschirm) vorbereitet &amp; sw.js v1.7">
+  <meta name="dachlog-changelog" content="Baustellenstunden- &amp; Materialnachweis als durchgehendes Formular mit 1-Tipp-Sprungleiste, einklappbaren Bereichen &amp; festem Abschluss-Block|Baustellen-Taschenrechner (🧮) direkt im Material-Bereich inkl. Formel-Übernahme in Klammern|App-weites Long-Press-Kachelmenü (2×2 &amp; ⋮) für Baustellen, Nachweise, Materialliste/Bus &amp; Mängel/Hof|Scharfe Kundenunterschrift (DPR-angepasst) &amp; Durchschrift-Zeitstempel erst nach echtem Teilen|Vollständige globale Suche &amp; A4-Zusammenfassung inkl. Geräten, Entsorgung, Büro-Ampel &amp; Nachweis-Aufmaßen|Aufgeräumtes Baustellen-Formular, entschlacktes Setup &amp; vereinheitlichtes Versand-Menü">
   <title>DachLog</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icon-512.png">
@@ -247,49 +247,12 @@
       overscroll-behavior-y: contain;
     }
 
-    /* Cards & Hero */
-    .hero-card {
-      background: linear-gradient(135deg, var(--bg-elev) 0%, var(--bg-soft) 100%);
-      border: 1px solid var(--copper-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--copper), var(--copper-hi), var(--copper));
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
     .hero-date {
       font-size: 12.5px;
       font-weight: 700;
       color: var(--copper-hi);
       text-transform: uppercase;
       letter-spacing: 0.4px;
-    }
-
-    .hero-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 2px 0 0 0;
-      line-height: 1.2;
     }
 
     .status-pill {
@@ -405,44 +368,7 @@
       margin-top: 2px;
     }
 
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
 
-    .kpi-box {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      text-align: left;
-      color: var(--text);
-      cursor: default;
-    }
-
-    .kpi-box.is-clickable {
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-
-    .kpi-box.is-clickable:active {
-      transform: scale(0.97);
-      border-color: var(--copper);
-    }
-
-    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; color: var(--text); }
-    .kpi-val.is-copper { color: var(--copper-hi); }
-    .kpi-val.is-warn { color: var(--warn); }
-    .kpi-val.is-ok { color: var(--ok); }
-    .kpi-val.is-err { color: var(--err); }
-    .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
 
     /* Buttons */
     .btn {
@@ -985,30 +911,7 @@
     /* ======================== */
     /* ETAPPE 2A-2 STYLES       */
     /* ======================== */
-    .accounts-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
 
-    .acct-box {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      box-shadow: var(--shadow);
-    }
-
-    .acct-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
-    .acct-val { font-size: 19px; font-weight: 900; letter-spacing: -0.3px; color: var(--text); }
-    .acct-val.is-ok { color: var(--ok); }
-    .acct-val.is-err { color: var(--err); }
-    .acct-val.is-copper { color: var(--copper-hi); }
-    .acct-sub { font-size: 11px; color: var(--text-muted); }
 
     .week-kpi-grid {
       display: grid;
@@ -1467,29 +1370,7 @@
       color: var(--copper-hi);
     }
 
-    /* Doc Submission Buttons */
-    .doc-check-btn {
-      width: 100%;
-      min-height: 48px;
-      padding: 10px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--warn);
-      background: var(--warn-dim);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
 
-    .doc-check-btn:last-child { margin-bottom: 0; }
-    .doc-check-btn.is-done { border-color: var(--ok); background: var(--ok-dim); }
-    .doc-check-status { font-size: 12px; font-weight: 800; color: var(--warn); white-space: nowrap; }
-    .doc-check-btn.is-done .doc-check-status { color: var(--ok); }
 
     /* Settings List */
     .setting-row {
@@ -3881,24 +3762,7 @@
       margin-bottom: 8px;
     }
 
-    /* Nachweis 3-Zustands-Banner */
-    .js-workflow-box {
-      border-radius: 12px;
-      padding: 11px 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-soft);
-      margin-bottom: 10px;
-    }
 
-    .js-workflow-box.st-ready {
-      border-color: var(--ok);
-      background: var(--ok-dim);
-    }
-
-    .js-workflow-box.st-submitted {
-      border-color: var(--ok);
-      background: var(--ok-dim);
-    }
 
     .archive-toggle-wrap {
       margin-top: 14px;
@@ -3924,7 +3788,6 @@
     .nachweis-row-card:last-child { margin-bottom: 0; }
 
     #nachweisQuickModal { z-index: 82; }
-    #quickSendModal { z-index: 84; }
     #yardDefectModal { z-index: 78; }
 
     /* ======================== */
@@ -4529,32 +4392,330 @@
       color: #FFFFFF;
     }
 
-    /* Gesamtliste-Modal & Versand-Menü & Kundenunterschrift */
-    #jsOverviewModal { z-index: 88; }
+    /* Einheitliches Versand-Menü, Taschenrechner, Long-Press & Kundenunterschrift */
     #unifiedSendModal { z-index: 89; }
+    #matCalcModal { z-index: 92; }
+    #longPressMenuModal { z-index: 96; }
     #clientSignModal { z-index: 99; }
 
-    .ov-row {
-      width: 100%;
-      text-align: left;
+    /* v1.8: Durchgehendes Nachweis-Formular & einklappbare Sektionen */
+    .js-form-sec {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      scroll-margin-top: 8px;
+    }
+
+    .js-form-sec.is-finish {
+      border: 1.5px solid var(--copper-border);
+      background: linear-gradient(180deg, var(--copper-dim) 0%, var(--bg-elev) 36%);
+      margin-bottom: 4px;
+    }
+
+    .js-sec-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+
+    .js-sec-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .js-sec-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 2px 0;
+      color: var(--text);
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .js-sec-toggle-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .js-sec-arrow {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text-muted);
+      transition: transform 0.15s ease;
+    }
+
+    .js-sec-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Material Mengen-Header mit direktem Taschenrechner-Button */
+    .js-mat-col-btn {
+      width: 100%;
+      min-height: 24px;
+      padding: 2px 3px;
+      margin-bottom: 3px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .js-mat-col-btn:active,
+    .js-mat-col-btn:hover {
+      background: var(--copper-dim);
+      border-color: var(--copper-border);
+      color: var(--copper-hi);
+    }
+
+    .js-mat-col-calc {
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .btn-calc-head {
+      min-height: 36px;
+      padding: 5px 11px;
       border-radius: 10px;
+      border: 1px solid var(--copper-border);
+      background: var(--copper-dim);
+      color: var(--copper-hi);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-calc-head:active {
+      transform: scale(0.95);
+      background: var(--copper);
+      color: #FFFFFF;
+    }
+
+    /* Fester Abschluss-Block */
+    .js-finish-sign-btn {
+      min-height: 50px;
+      font-size: 15px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .js-finish-office-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .js-finish-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-soft);
       border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    /* Baustellen-Taschenrechner Overlay */
+    .mc-display-box {
+      background: var(--bg-input);
+      border: 1.5px solid var(--copper-border);
+      border-radius: 13px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+
+    .mc-expr {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-height: 20px;
+      word-break: break-all;
+    }
+
+    .mc-val {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.15;
+      margin-top: 2px;
+      letter-spacing: -0.3px;
+      word-break: break-all;
+    }
+
+    .mc-unit-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mc-unit-btn {
+      min-height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mc-unit-btn.is-active {
+      background: var(--copper-dim);
+      border-color: var(--copper);
+      color: var(--copper-hi);
+    }
+
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .mc-key {
+      min-height: 52px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 21px;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .mc-key:active {
+      transform: scale(0.94);
+      background: var(--copper-dim);
+      border-color: var(--copper);
+    }
+
+    .mc-key.is-op {
+      background: var(--copper-dim);
+      border-color: var(--copper-border);
+      color: var(--copper-hi);
+      font-size: 22px;
+    }
+
+    .mc-key.is-fn {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 17px;
+    }
+
+    .mc-key.is-eq {
+      background: linear-gradient(135deg, var(--copper) 0%, #B85B27 100%);
+      border-color: var(--copper-hi);
+      color: #FFFFFF;
+    }
+
+    /* App-weites Long-Press 2x2 Kachelmenü & ⋮ Button */
+    [data-lp-kind] {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .lp-more-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .lp-more-btn:active {
+      background: var(--copper-dim);
+      border-color: var(--copper-border);
+      color: var(--copper-hi);
+      transform: scale(0.92);
+    }
+
+    .lp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .lp-tile {
+      min-height: 82px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
       background: var(--bg-elev);
       color: var(--text);
       font-family: inherit;
       font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      line-height: 1.2;
       cursor: pointer;
-      margin-bottom: 6px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
     }
 
-    .ov-row:active { border-color: var(--copper); transform: scale(0.99); }
-    .ov-row-left { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
-    .ov-row-right { flex-shrink: 0; font-weight: 800; color: var(--copper-hi); font-size: 12.5px; }
+    .lp-tile:active { transform: scale(0.96); }
+    .lp-tile-ico { font-size: 22px; line-height: 1; }
+    .lp-tile.is-primary { background: var(--copper-dim); border-color: var(--copper-border); color: var(--copper-hi); }
+    .lp-tile.is-ok { background: var(--ok-dim); border-color: var(--ok); color: var(--ok); }
+    .lp-tile.is-warn { background: var(--warn-dim); border-color: var(--warn); color: var(--warn); }
+    .lp-tile.is-danger { background: var(--err-dim); border-color: var(--err); color: var(--err); }
 
     /* Abgesperrte Kundenunterschrift (Vollbild) */
     .sign-overlay {
@@ -4710,6 +4871,10 @@
       .modal-head-btn { font-size: 11.5px; padding: 4px 8px; min-height: 34px; }
       .js-tab-btn { font-size: 11.5px; padding: 5px 8px; }
       .ampel-btn { font-size: 12px; padding: 7px 6px; }
+      .js-mat-col-btn { font-size: 10px; gap: 2px; }
+      .js-finish-office-grid { grid-template-columns: 1fr; }
+      .mc-key { min-height: 48px; font-size: 19px; }
+      .lp-tile { min-height: 74px; font-size: 12.5px; padding: 10px 8px; }
     }
   </style>
   <style id="dynamicPrintPageRule">@media print { @page { size: 210mm 148mm; margin: 0; } }</style>
@@ -4729,7 +4894,7 @@
         <div class="brand-text">
           <div class="brand-title">
             <span>DachLog</span>
-            <span class="brand-badge">v1.7</span>
+            <span class="brand-badge">v1.8</span>
           </div>
           <div class="brand-sub" id="headerSubtitle">Cockpit</div>
         </div>
@@ -4779,7 +4944,7 @@
           <div class="update-card hidden" id="updateBannerCard" role="region" aria-label="App-Update verfügbar">
             <div class="card-head" style="margin-bottom: 4px;">
               <h2 class="card-title">Neues Update verfügbar</h2>
-              <span class="stage-tag is-copper" id="updateBannerVer">v1.7</span>
+              <span class="stage-tag is-copper" id="updateBannerVer">v1.8</span>
             </div>
             <p class="muted" id="updateBannerIntro">Eine neue Version von DachLog liegt bereit. Vor dem Wechsel wird automatisch ein Notfall-Stand gesichert.</p>
             <ul class="update-list" id="updateChangelogList"></ul>
@@ -5210,8 +5375,10 @@
                 <span class="diag-val" id="diagLastBackup">Noch keins</span>
                 <span class="muted">Baustellen / Tage / Nachweise</span>
                 <span class="diag-val"><span id="diagProjectCount">0</span> · <span id="diagDayCount">0</span> · <span id="diagJobSheetCount">0</span></span>
-                <span class="muted">Alte Aufmaße / Fotos</span>
-                <span class="diag-val"><span id="diagMeasureCount">0</span> · <span id="diagPhotoCount">0 Fotos</span></span>
+                <span class="muted hidden" id="diagMeasureLabel">Alte Aufmaße</span>
+                <span class="diag-val hidden" id="diagMeasureCount">0</span>
+                <span class="muted">Fotos (lokal)</span>
+                <span class="diag-val" id="diagPhotoCount">0 Fotos</span>
               </div>
               <div class="btn-row" style="margin-top: 12px;">
                 <button class="btn btn-primary" id="btnExportBackup" type="button">Backup sichern</button>
@@ -5350,11 +5517,6 @@
                   </div>
                 </div>
 
-                <div class="field">
-                  <label class="field-label" for="setFormHeader">PDF-Kopfzeile (nur lokal)</label>
-                  <input class="input" id="setFormHeader" type="text" maxlength="80" placeholder="Optionaler Name / Hinweis fürs PDF">
-                </div>
-
                 <div style="margin-top: 12px;">
                   <button class="btn btn-primary" id="btnSaveYearSettings" type="button">Arbeitszeit &amp; Vorgaben speichern</button>
                 </div>
@@ -5478,7 +5640,7 @@
                 </div>
                 <div class="diag-grid">
                   <span class="muted">App-Version</span>
-                  <span class="diag-val" id="diagAppVersion">Release v1.7</span>
+                  <span class="diag-val" id="diagAppVersion">Release v1.8</span>
                   <span class="muted">Start-Modus</span>
                   <span class="diag-val" id="diagDisplayMode">Browser</span>
                   <span class="muted">Offline-Cache (SW)</span>
@@ -5487,8 +5649,8 @@
                   <span class="diag-val" id="diagStorageStatus">Prüfe…</span>
                   <span class="muted">Verbindung</span>
                   <span class="diag-val" id="diagOnlineStatus">Prüfe…</span>
-                  <span class="muted">Zugangscode</span>
-                  <span class="diag-val" id="diagLicenseStatus">Vorbereitet (aus)</span>
+                  <span class="muted hidden" id="diagLicenseLabel">Zugangscode</span>
+                  <span class="diag-val hidden" id="diagLicenseStatus">Vorbereitet (aus)</span>
                 </div>
                 <div class="emergency-snap-box hidden" id="emergencySnapBox">
                   <div style="min-width: 0;">
@@ -5498,7 +5660,7 @@
                   <button class="btn btn-xs btn-danger" id="btnRestoreEmergencySnap" type="button">Wiederherstellen</button>
                 </div>
                 <div class="changelog-box">
-                  <div style="font-size: 12.5px; font-weight: 800; color: var(--copper-hi); margin-bottom: 5px;">Was ist neu in v1.7?</div>
+                  <div style="font-size: 12.5px; font-weight: 800; color: var(--copper-hi); margin-bottom: 5px;">Was ist neu in v1.8?</div>
                   <ul class="update-list" id="setupChangelogList" style="margin: 0; font-size: 12.5px;"></ul>
                 </div>
                 <div style="margin-top: 12px;">
@@ -5718,7 +5880,7 @@
       </div>
     </div>
 
-    <!-- MODAL: BAUSTELLENSTUNDEN- UND MATERIALNACHWEIS (v1.7 – 5 REITER, AMPEL, GERÄTE, ENTSORGUNG, UNTERSCHRIFT) -->
+    <!-- MODAL: BAUSTELLENSTUNDEN- UND MATERIALNACHWEIS (v1.8 – DURCHGEHENDES FORMULAR & SPRUNGLEISTE) -->
     <div class="modal-backdrop hidden" id="jobSheetModal" data-no-tab-swipe="true">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -5727,24 +5889,29 @@
             <div class="brand-sub" id="jsModalSub">Baustellenstunden- und Materialnachweis · DIN A4</div>
           </div>
           <div class="modal-head-actions">
-            <button class="modal-head-btn" id="btnJsOpenOverview" type="button" title="Gesamtliste öffnen">📋 Liste</button>
             <button class="modal-head-btn is-save" id="btnJsSaveTop" type="button">✓ Speichern</button>
             <button class="modal-close" id="btnCloseJobSheet" type="button" aria-label="Schließen">&times;</button>
           </div>
         </div>
 
-        <!-- Schmale 5er-Reiter-Leiste mit Zählern -->
-        <div class="js-tab-bar" id="jsTabBar" role="tablist">
-          <button class="js-tab-btn is-active" type="button" data-jstab="head" role="tab">Kopf &amp; Info</button>
-          <button class="js-tab-btn" type="button" data-jstab="hours" role="tab">Stunden <span class="js-tab-cnt" id="jsTabCntHours">0</span></button>
-          <button class="js-tab-btn" type="button" data-jstab="mat" role="tab">Material <span class="js-tab-cnt" id="jsTabCntMat">0</span></button>
-          <button class="js-tab-btn" type="button" data-jstab="equip" role="tab">Geräte &amp; Entsorg. <span class="js-tab-cnt" id="jsTabCntEquip">0</span></button>
-          <button class="js-tab-btn" type="button" data-jstab="measure" role="tab">Aufmaß <span class="js-tab-cnt" id="jsTabCntMeasure">0</span></button>
+        <!-- 1-Tipp-Sprungleiste mit Live-Zählern (scrollt direkt zum Abschnitt) -->
+        <div class="js-tab-bar" id="jsTabBar" role="navigation" aria-label="Abschnitte im Nachweis">
+          <button class="js-tab-btn is-active" type="button" data-jstab="head">Kopf</button>
+          <button class="js-tab-btn" type="button" data-jstab="hours">Stunden <span class="js-tab-cnt" id="jsTabCntHours">0</span></button>
+          <button class="js-tab-btn" type="button" data-jstab="mat">Material <span class="js-tab-cnt" id="jsTabCntMat">0</span></button>
+          <button class="js-tab-btn" type="button" data-jstab="equip">Geräte/Ents. <span class="js-tab-cnt" id="jsTabCntEquip">0</span></button>
+          <button class="js-tab-btn" type="button" data-jstab="measure">Aufmaß <span class="js-tab-cnt" id="jsTabCntMeasure">0</span></button>
+          <button class="js-tab-btn" type="button" data-jstab="finish">Abschluss</button>
         </div>
 
         <div class="modal-body has-foot" id="jsModalBody">
-          <!-- REITER 1: KOPF & INFO -->
-          <div id="jsPaneHead">
+          <!-- a) KOPF & BAUSTELLE -->
+          <div class="js-form-sec" id="jsSecHead">
+            <div class="js-sec-title-row">
+              <h3 class="js-sec-title">1. Kopf &amp; Baustelle</h3>
+              <span class="stage-tag is-copper" id="jsHeadStatusTag">In Arbeit</span>
+            </div>
+
             <div class="field">
               <label class="field-label" for="jsProjectSelect">Baustelle / Bauvorhaben</label>
               <div class="inline-add">
@@ -5775,169 +5942,147 @@
               </div>
             </div>
 
-            <!-- Büro-Ampel -->
-            <div class="field">
-              <label class="field-label">Büro-Ampel (optional – gut sichtbar im PDF-Kopf)</label>
-              <div class="ampel-grid" id="jsAmpelGrid">
-                <button class="ampel-btn" type="button" data-ampel="done" id="btnJsAmpelDone">✓ Baustelle fertig</button>
-                <button class="ampel-btn" type="button" data-ampel="followup" id="btnJsAmpelFollow">✕ Folgetermin nötig</button>
-              </div>
-              <div class="hidden" id="jsFollowUpReasonWrap" style="margin-top: 6px;">
-                <div class="input-mic-wrap">
-                  <input class="input" id="jsFollowUpReason" type="text" maxlength="120" placeholder="Grund für Folgetermin (optional)…" autocomplete="off">
-                  <button class="mic-inline-btn" type="button" data-voice-target="jsFollowUpReason" data-voice-mode="append" aria-label="Grund diktieren" title="Diktieren">🎤</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Was wurde gemacht? -->
-            <div class="field">
+            <div class="field" style="margin-bottom: 0;">
               <div class="mic-row">
                 <label class="field-label" for="jsWorkText" style="margin: 0;">Was wurde gemacht?</label>
                 <button class="btn-mic" id="btnJsDictate" type="button">🎤 Diktieren</button>
               </div>
-              <textarea class="textarea" id="jsWorkText" style="min-height: 82px;" placeholder="Kurz beschreiben oder per Mikrofon einsprechen…"></textarea>
+              <textarea class="textarea" id="jsWorkText" style="min-height: 78px;" placeholder="Kurz beschreiben oder per Mikrofon einsprechen…"></textarea>
               <div class="setting-desc" id="jsMicStatus" style="margin-top: 4px;">Tipp: Mikrofon-Button oder Tastatur-Mikrofon (offline) nutzen.</div>
             </div>
+          </div>
 
-            <!-- Anfahrt / Abfahrt (optional) -->
-            <div class="field">
-              <label class="field-label">Anfahrt / Abfahrt (optional)</label>
-              <div class="form-grid-2">
-                <div>
-                  <input class="input" id="jsTravelKm" type="text" inputmode="decimal" maxlength="20" placeholder="Entfernung (km), z. B. 42">
-                </div>
-                <div>
-                  <input class="input" id="jsTravelTime" type="text" maxlength="30" placeholder="Zeit, z. B. 45 Min">
-                </div>
-              </div>
+          <!-- b) STUNDEN -->
+          <div class="js-form-sec" id="jsSecHours">
+            <div class="js-sec-title-row">
+              <h3 class="js-sec-title">2. Stunden</h3>
+              <button class="btn btn-xs" id="btnJsPullCalHours" type="button">Aus Kalender</button>
             </div>
 
-            <!-- Wetter (optional, mehrfach wählbar) -->
-            <div class="field">
-              <label class="field-label">Wetter (optional – mehrfach wählbar)</label>
-              <div class="weather-chip-bar" id="jsWeatherChips">
-                <button class="weather-chip" type="button" data-weather="Trocken">Trocken</button>
-                <button class="weather-chip" type="button" data-weather="Regen">Regen</button>
-                <button class="weather-chip" type="button" data-weather="Wind">Wind</button>
-                <button class="weather-chip" type="button" data-weather="Sturm">Sturm</button>
-                <button class="weather-chip" type="button" data-weather="Frost">Frost</button>
-                <button class="weather-chip" type="button" data-weather="Schnee">Schnee</button>
-                <button class="weather-chip" type="button" data-weather="Gewitter">Gewitter</button>
-              </div>
-              <div class="input-mic-wrap">
-                <input class="input" id="jsWeatherNote" type="text" maxlength="80" placeholder="Zusatz zum Wetter (z. B. 3,5 Std. Regenunterbrechung)…" autocomplete="off">
-                <button class="mic-inline-btn" type="button" data-voice-target="jsWeatherNote" data-voice-mode="append" aria-label="Wetter-Zusatz diktieren" title="Diktieren">🎤</button>
-              </div>
+            <div class="js-active-date-bar">
+              <button class="cal-arrow" id="btnJsActiveDatePrev" type="button" aria-label="Einen Tag zurück">&#8249;</button>
+              <input class="input" id="jsActiveDateInput" type="date" aria-label="Aktives Tagesdatum für Stundenzeilen">
+              <button class="cal-arrow" id="btnJsActiveDateNext" type="button" aria-label="Einen Tag vor">&#8250;</button>
+              <button class="btn btn-xs" id="btnJsActiveDateToday" type="button">Heute</button>
             </div>
 
-            <!-- Besonderheiten (optional) -->
-            <div class="field">
-              <div class="mic-row">
-                <label class="field-label" for="jsSpecialNotes" style="margin: 0;">Besonderheiten (optional)</label>
-                <button class="btn-mic" type="button" data-voice-target="jsSpecialNotes" data-voice-mode="append">🎤 Diktieren</button>
+            <div class="quick-code-bar" id="jsQuickCodes"></div>
+            <div id="jsTeamRows"></div>
+
+            <div class="js-sum-strip">
+              <div class="js-sum-line">
+                <span>Gesamtstunden</span>
+                <span id="jsTeamSumLabel" style="color: var(--copper-hi);">0,0 h</span>
               </div>
-              <textarea class="textarea" id="jsSpecialNotes" style="min-height: 58px;" placeholder="z. B. Bedenken angemeldet, bauseitige Vorleistung fehlte…"></textarea>
+              <div class="js-sum-line is-sub hidden" id="jsExtraSumRow">
+                <span>davon Zusatz / Std.-Lohn</span>
+                <span id="jsExtraSumLabel">0,0 h</span>
+              </div>
             </div>
+            <button class="btn btn-sm" id="btnJsAddManualCode" type="button" style="width: 100%;">+ Stundenzeile manuell hinzufügen</button>
+          </div>
 
-            <!-- Kundenunterschrift-Hinweis (wenn unterschrieben) -->
-            <div class="sign-status-card hidden" id="jsSignStatusCard"></div>
+          <!-- c) MATERIAL + BAUSTELLEN-TASCHENRECHNER -->
+          <div class="js-form-sec" id="jsSecMat">
+            <div class="js-sec-title-row">
+              <h3 class="js-sec-title">3. Material <span class="stage-tag" id="jsMatCountBadge">0 Pos.</span></h3>
+              <button class="btn-calc-head" id="btnJsOpenMatCalc" type="button" title="Baustellen-Taschenrechner öffnen">🧮 Rechner</button>
+            </div>
+            <div id="jsMaterialRows"></div>
+            <button class="btn" id="btnJsAddMaterial" type="button">+ Material-Zeile hinzufügen</button>
+          </div>
 
-            <!-- 3 klare Zustände: In Arbeit -> Bereit fürs Büro -> Abgegeben (speichert sofort mit!) -->
-            <div class="divider"></div>
-            <div class="field">
-              <div class="js-workflow-box" id="jsWorkflowBox">
+          <!-- d) GERÄTE, KRAN & ENTSORGUNG (einklappbar wenn leer, offen wenn befüllt) -->
+          <div class="js-form-sec" id="jsSecEquip">
+            <button class="js-sec-toggle" id="btnJsToggleEquip" type="button" aria-expanded="false">
+              <span class="js-sec-title">4. Geräte, Kran &amp; Entsorgung</span>
+              <span class="js-sec-toggle-right">
+                <span class="stage-tag" id="jsEquipSecBadge">Leer</span>
+                <span class="js-sec-arrow" id="jsEquipSecArrow">▾</span>
+              </span>
+            </button>
+            <div class="js-sec-body hidden" id="jsEquipSecBody">
+              <div class="field">
                 <div class="card-head" style="margin-bottom: 6px;">
-                  <span style="font-size: 13.5px; font-weight: 800;">Status des Nachweises</span>
-                  <span class="stage-tag is-copper" id="jsWorkflowBadge">In Arbeit</span>
+                  <label class="field-label" style="margin: 0;">Geräte, Gerüst, Kran, LKW &amp; Sonderwerkzeug</label>
+                  <span class="stage-tag" id="jsEquipCountBadge">0 Pos.</span>
                 </div>
-                <div class="muted" id="jsWorkflowDesc" style="font-size: 12.5px; margin-bottom: 10px;">Kann täglich weitergeführt werden – erscheint erst nach Abschluss auf dem Cockpit.</div>
-                <button class="btn btn-ok" id="btnJsMarkReady" type="button">✓ Arbeit abgeschlossen → Bereit fürs Büro</button>
-                <div class="btn-row hidden" id="jsReadyActionsRow" style="margin-top: 8px;">
-                  <button class="btn btn-ok btn-sm" id="btnJsMarkSubmitted" type="button" style="width:100%;">✓ Als abgegeben abhaken</button>
-                  <button class="btn btn-sm" id="btnJsBackToWork" type="button" style="width:100%;">↺ Wieder in Arbeit</button>
+                <p class="muted" style="font-size: 12px; margin-bottom: 8px;">Std. · Tage · Wo. · lfm + Bezeichnung (erscheint im PDF nur, wenn ausgefüllt).</p>
+                <div id="jsEquipRows"></div>
+                <button class="btn" id="btnJsAddEquip" type="button">+ Gerät / Maschine / Gerüst hinzufügen</button>
+              </div>
+
+              <div class="divider"></div>
+              <div class="field" style="margin-bottom: 0;">
+                <div class="card-head" style="margin-bottom: 6px;">
+                  <label class="field-label" style="margin: 0;">Entsorgung (m³ · lfm · m² · kg)</label>
+                  <span class="stage-tag" id="jsDisposalCountBadge">0 Pos.</span>
                 </div>
-                <div class="hidden" id="jsSubmittedActionsRow" style="margin-top: 8px;">
-                  <button class="btn btn-sm" id="btnJsReopenFromSubmitted" type="button" style="width:100%;">↺ Wieder öffnen (In Arbeit)</button>
-                </div>
+                <div id="jsDisposalRows"></div>
+                <button class="btn" id="btnJsAddDisposal" type="button">+ Entsorgungs-Zeile hinzufügen</button>
               </div>
             </div>
           </div>
 
-          <!-- REITER 2: STUNDEN -->
-          <div id="jsPaneHours" class="hidden">
-            <div class="field">
-              <div class="card-head" style="margin-bottom: 6px;">
-                <label class="field-label" style="margin: 0;">Stunden (chronologisch · Tage &amp; Leute)</label>
-                <button class="btn btn-xs" id="btnJsPullCalHours" type="button">Aus Kalender</button>
-              </div>
-
-              <div class="js-active-date-bar">
-                <button class="cal-arrow" id="btnJsActiveDatePrev" type="button" aria-label="Einen Tag zurück">&#8249;</button>
-                <input class="input" id="jsActiveDateInput" type="date" aria-label="Aktives Tagesdatum für Stundenzeilen">
-                <button class="cal-arrow" id="btnJsActiveDateNext" type="button" aria-label="Einen Tag vor">&#8250;</button>
-                <button class="btn btn-xs" id="btnJsActiveDateToday" type="button">Heute</button>
-              </div>
-
-              <div class="quick-code-bar" id="jsQuickCodes"></div>
-              <div id="jsTeamRows"></div>
-
-              <div class="js-sum-strip">
-                <div class="js-sum-line">
-                  <span>Gesamtstunden</span>
-                  <span id="jsTeamSumLabel" style="color: var(--copper-hi);">0,0 h</span>
-                </div>
-                <div class="js-sum-line is-sub hidden" id="jsExtraSumRow">
-                  <span>davon Zusatz / Std.-Lohn</span>
-                  <span id="jsExtraSumLabel">0,0 h</span>
+          <!-- e) ANFAHRT, WETTER & BESONDERHEITEN (einklappbar wenn leer, offen wenn befüllt) -->
+          <div class="js-form-sec" id="jsSecExtra">
+            <button class="js-sec-toggle" id="btnJsToggleExtra" type="button" aria-expanded="false">
+              <span class="js-sec-title">5. Anfahrt, Wetter &amp; Besonderheiten</span>
+              <span class="js-sec-toggle-right">
+                <span class="stage-tag" id="jsExtraSecBadge">Leer</span>
+                <span class="js-sec-arrow" id="jsExtraSecArrow">▾</span>
+              </span>
+            </button>
+            <div class="js-sec-body hidden" id="jsExtraSecBody">
+              <div class="field">
+                <label class="field-label">Anfahrt / Abfahrt (optional)</label>
+                <div class="form-grid-2">
+                  <div>
+                    <input class="input" id="jsTravelKm" type="text" inputmode="decimal" maxlength="20" placeholder="Entfernung (km), z. B. 42">
+                  </div>
+                  <div>
+                    <input class="input" id="jsTravelTime" type="text" maxlength="30" placeholder="Zeit, z. B. 45 Min">
+                  </div>
                 </div>
               </div>
-              <button class="btn btn-sm" id="btnJsAddManualCode" type="button" style="width: 100%;">+ Stundenzeile manuell hinzufügen</button>
+
+              <div class="field">
+                <label class="field-label">Wetter (optional – mehrfach wählbar)</label>
+                <div class="weather-chip-bar" id="jsWeatherChips">
+                  <button class="weather-chip" type="button" data-weather="Trocken">Trocken</button>
+                  <button class="weather-chip" type="button" data-weather="Regen">Regen</button>
+                  <button class="weather-chip" type="button" data-weather="Wind">Wind</button>
+                  <button class="weather-chip" type="button" data-weather="Sturm">Sturm</button>
+                  <button class="weather-chip" type="button" data-weather="Frost">Frost</button>
+                  <button class="weather-chip" type="button" data-weather="Schnee">Schnee</button>
+                  <button class="weather-chip" type="button" data-weather="Gewitter">Gewitter</button>
+                </div>
+                <div class="input-mic-wrap">
+                  <input class="input" id="jsWeatherNote" type="text" maxlength="80" placeholder="Zusatz zum Wetter (z. B. 3,5 Std. Regenunterbrechung)…" autocomplete="off">
+                  <button class="mic-inline-btn" type="button" data-voice-target="jsWeatherNote" data-voice-mode="append" aria-label="Wetter-Zusatz diktieren" title="Diktieren">🎤</button>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom: 0;">
+                <div class="mic-row">
+                  <label class="field-label" for="jsSpecialNotes" style="margin: 0;">Besonderheiten (optional)</label>
+                  <button class="btn-mic" type="button" data-voice-target="jsSpecialNotes" data-voice-mode="append">🎤 Diktieren</button>
+                </div>
+                <textarea class="textarea" id="jsSpecialNotes" style="min-height: 58px;" placeholder="z. B. Bedenken angemeldet, bauseitige Vorleistung fehlte…"></textarea>
+              </div>
             </div>
           </div>
 
-          <!-- REITER 3: MATERIAL -->
-          <div id="jsPaneMat" class="hidden">
-            <div class="field">
-              <div class="card-head" style="margin-bottom: 6px;">
-                <label class="field-label" style="margin: 0;">Material (Stk · lfm · m² · kg)</label>
-                <span class="stage-tag" id="jsMatCountBadge">0 Pos.</span>
-              </div>
-              <div id="jsMaterialRows"></div>
-              <button class="btn" id="btnJsAddMaterial" type="button">+ Material-Zeile hinzufügen</button>
-            </div>
-          </div>
-
-          <!-- REITER 4: GERÄTE & ENTSORGUNG -->
-          <div id="jsPaneEquip" class="hidden">
-            <div class="field">
-              <div class="card-head" style="margin-bottom: 6px;">
-                <label class="field-label" style="margin: 0;">Geräte, Gerüst, Kran, LKW &amp; Sonderwerkzeug</label>
-                <span class="stage-tag" id="jsEquipCountBadge">0 Pos.</span>
-              </div>
-              <p class="muted" style="font-size: 12px; margin-bottom: 8px;">Std. · Tage · Wo. · lfm + Bezeichnung (erscheint im PDF nur, wenn ausgefüllt).</p>
-              <div id="jsEquipRows"></div>
-              <button class="btn" id="btnJsAddEquip" type="button">+ Gerät / Maschine / Gerüst hinzufügen</button>
-            </div>
-
-            <div class="divider"></div>
-            <div class="field">
-              <div class="card-head" style="margin-bottom: 6px;">
-                <label class="field-label" style="margin: 0;">Entsorgung (m³ · lfm · m² · kg)</label>
-                <span class="stage-tag" id="jsDisposalCountBadge">0 Pos.</span>
-              </div>
-              <div id="jsDisposalRows"></div>
-              <button class="btn" id="btnJsAddDisposal" type="button">+ Entsorgungs-Zeile hinzufügen</button>
-            </div>
-          </div>
-
-          <!-- REITER 5: AUFMASS & HANDSKIZZE -->
-          <div id="jsPaneMeasure" class="hidden">
-            <div class="field">
-              <div class="card-head" style="margin-bottom: 6px;">
-                <label class="field-label" style="margin: 0;">📐 Aufmaß &amp; Handskizze (optional)</label>
+          <!-- f) AUFMASS & HANDSKIZZE (einklappbar wenn leer, offen wenn befüllt) -->
+          <div class="js-form-sec" id="jsSecMeasure">
+            <button class="js-sec-toggle" id="btnJsToggleMeasure" type="button" aria-expanded="false">
+              <span class="js-sec-title">6. 📐 Aufmaß &amp; Handskizze</span>
+              <span class="js-sec-toggle-right">
                 <span class="stage-tag" id="jsAufmassBadge">Leer</span>
-              </div>
+                <span class="js-sec-arrow" id="jsMeasureSecArrow">▾</span>
+              </span>
+            </button>
+            <div class="js-sec-body hidden" id="jsMeasureSecBody">
               <p class="muted" style="font-size: 12px; margin-bottom: 8px;">Erscheint auf dem DIN-A4-Nachweis nur, wenn mindestens eine Maßzeile oder Skizze eingetragen ist.</p>
 
               <div id="jsMeasureLinesList"></div>
@@ -5970,6 +6115,48 @@
               </div>
 
               <div id="jsSketchList"></div>
+            </div>
+          </div>
+
+          <!-- g) FESTER ABSCHLUSS-BLOCK (immer direkt sichtbar am Formularende) -->
+          <div class="js-form-sec is-finish" id="jsSecFinish">
+            <div class="js-sec-title-row">
+              <h3 class="js-sec-title">7. Abschluss &amp; Büro</h3>
+              <span class="stage-tag is-copper" id="jsWorkflowBadge">In Arbeit</span>
+            </div>
+
+            <!-- Büro-Ampel -->
+            <div class="field">
+              <label class="field-label">Büro-Ampel (gut sichtbar im PDF-Kopf)</label>
+              <div class="ampel-grid" id="jsAmpelGrid">
+                <button class="ampel-btn" type="button" data-ampel="done" id="btnJsAmpelDone">✓ Baustelle fertig</button>
+                <button class="ampel-btn" type="button" data-ampel="followup" id="btnJsAmpelFollow">✕ Folgetermin nötig</button>
+              </div>
+              <div class="hidden" id="jsFollowUpReasonWrap" style="margin-top: 6px;">
+                <div class="input-mic-wrap">
+                  <input class="input" id="jsFollowUpReason" type="text" maxlength="120" placeholder="Grund für Folgetermin (optional)…" autocomplete="off">
+                  <button class="mic-inline-btn" type="button" data-voice-target="jsFollowUpReason" data-voice-mode="append" aria-label="Grund diktieren" title="Diktieren">🎤</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kundenunterschrift-Hinweis (wenn unterschrieben) -->
+            <div class="sign-status-card hidden" id="jsSignStatusCard"></div>
+
+            <!-- Großer direkter Button: Kundenansicht & Unterschrift -->
+            <button class="btn btn-primary js-finish-sign-btn" id="btnJsDirectSign" type="button">✍️ Kundenansicht &amp; Unterschrift</button>
+
+            <!-- Büro-Status & direkte Versand-/Abgabe-Buttons -->
+            <div class="js-finish-status-bar" id="jsWorkflowBox">
+              <span class="muted" id="jsWorkflowDesc" style="font-size: 12px;">In Arbeit – kann täglich weitergeführt werden.</span>
+              <button class="btn btn-xs hidden" id="btnJsReopenFromSubmitted" type="button">↺ Wieder öffnen</button>
+            </div>
+
+            <button class="btn btn-ok" id="btnJsMarkReady" type="button">✓ Bereit fürs Büro</button>
+
+            <div class="js-finish-office-grid">
+              <button class="btn btn-primary" id="btnJsFinishSend" type="button">📤 Ans Büro senden</button>
+              <button class="btn btn-ok" id="btnJsMarkSubmitted" type="button">✓ Als abgegeben abhaken</button>
             </div>
           </div>
         </div>
@@ -6156,10 +6343,10 @@
             </div>
           </div>
 
-          <!-- Einklappbar: Projektnummer, Status, Büro-Optionen & Notiz -->
+          <!-- Einklappbar: Projektnummer, Status & Notiz -->
           <div class="field">
             <button class="soft-collapse-btn" id="btnToggleProjMore" type="button" aria-expanded="false">
-              <span>Weitere Optionen (Nr., Notiz, Büro)</span>
+              <span>Weitere Optionen (Nr., Status, Notiz)</span>
               <span id="projMoreArrow">▾</span>
             </button>
             <div id="projMoreBox" class="hidden" style="margin-top: 8px;">
@@ -6169,19 +6356,9 @@
               </div>
               <div class="field">
                 <label class="field-label">Status</label>
-                <div class="choice-grid-3" id="projStatusChoices">
-                  <button class="choice-btn is-active" type="button" data-val="active">Aktiv</button>
-                  <button class="choice-btn" type="button" data-val="office_open">Büro offen</button>
-                  <button class="choice-btn" type="button" data-val="done">Erledigt</button>
-                </div>
-              </div>
-              <div class="field">
-                <label class="field-label">Büro-Optionen</label>
-                <div class="choice-grid" id="projDocsChoices">
-                  <button class="choice-btn is-active" type="button" data-val="sheet">Nur Nachweis</button>
-                  <button class="choice-btn" type="button" data-val="both">Nachweis + Aufmaß</button>
-                  <button class="choice-btn" type="button" data-val="measure">Nur Aufmaß</button>
-                  <button class="choice-btn" type="button" data-val="none">Nichts (Lager)</button>
+                <div class="choice-grid" id="projStatusChoices">
+                  <button class="choice-btn is-active" type="button" data-val="active">Laufend</button>
+                  <button class="choice-btn" type="button" data-val="done">Archiv</button>
                 </div>
               </div>
               <div class="field" style="margin-bottom: 0;">
@@ -6288,32 +6465,6 @@
           <div class="field-label">Aktuell „In Arbeit“</div>
           <div id="nachweisQuickList" style="margin-bottom: 14px;"></div>
           <button class="btn btn-primary" id="btnNachweisQuickNew" type="button">+ Neuen Nachweis anlegen</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MODAL: SCHNELL-VERSAND AUS COCKPIT „BEREIT FÜRS BÜRO“ (v1.5) -->
-    <div class="modal-backdrop hidden is-top" id="quickSendModal" data-no-tab-swipe="true">
-      <div class="modal-sheet">
-        <div class="modal-head">
-          <div style="min-width: 0;">
-            <h2 class="modal-title" id="qsModalTitle">Nachweis senden</h2>
-            <div class="brand-sub" id="qsModalSub">Bereit fürs Büro</div>
-          </div>
-          <button class="modal-close" id="btnCloseQuickSend" type="button" aria-label="Schließen">&times;</button>
-        </div>
-        <div class="modal-body">
-          <p class="muted" id="qsModalInfo" style="margin-bottom: 12px;"></p>
-          <div class="export-two-grid" style="margin-bottom: 6px;">
-            <button class="btn btn-ok" id="btnQsSendPng" type="button">Per WhatsApp (Bild)</button>
-            <button class="btn btn-primary" id="btnQsSendPdf" type="button">PDF fürs Büro</button>
-          </div>
-          <div class="export-link-row" style="margin-bottom: 12px;">
-            <button class="btn-text-link" id="btnQsPrint" type="button">Druckansicht</button>
-            <button class="btn-text-link" id="btnQsEdit" type="button">Nachweis öffnen / bearbeiten</button>
-          </div>
-          <div class="divider"></div>
-          <button class="btn btn-ok" id="btnQsMarkDone" type="button">✓ Als abgegeben abhaken</button>
         </div>
       </div>
     </div>
@@ -6633,21 +6784,7 @@
       </div>
     </div>
 
-    <!-- MODAL: NACHWEIS GESAMTLISTE (v1.7) -->
-    <div class="modal-backdrop hidden is-top" id="jsOverviewModal" data-no-tab-swipe="true">
-      <div class="modal-sheet">
-        <div class="modal-head">
-          <div style="min-width: 0;">
-            <h2 class="modal-title">📋 Gesamtliste</h2>
-            <div class="brand-sub">Tippen springt direkt zum Bearbeiten</div>
-          </div>
-          <button class="modal-close" id="btnCloseJsOverview" type="button" aria-label="Schließen">&times;</button>
-        </div>
-        <div class="modal-body" id="jsOverviewBody"></div>
-      </div>
-    </div>
-
-    <!-- MODAL: EINHEITLICHES VERSAND-MENÜ (v1.7) -->
+    <!-- MODAL: EINHEITLICHES VERSAND-MENÜ (v1.8 – FÜR COCKPIT, NACHWEIS & AUFMASS) -->
     <div class="modal-backdrop hidden is-top" id="unifiedSendModal" data-no-tab-swipe="true">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -6658,6 +6795,7 @@
           <button class="modal-close" id="btnCloseUnifiedSend" type="button" aria-label="Schließen">&times;</button>
         </div>
         <div class="modal-body">
+          <p class="muted hidden" id="usModalInfo" style="margin-bottom: 12px;"></p>
           <div class="export-two-grid" style="margin-bottom: 10px;">
             <button class="btn btn-ok" id="btnUsWhatsApp" type="button">💬 WhatsApp (Bild)</button>
             <button class="btn btn-primary" id="btnUsPdf" type="button">📄 PDF fürs Büro</button>
@@ -6666,10 +6804,94 @@
 
           <div id="usNachweisExtras" class="hidden">
             <div class="divider"></div>
-            <button class="btn btn-primary" id="btnUsClientSign" type="button" style="margin-bottom: 8px;">✍️ Kundenunterschrift einholen</button>
+            <button class="btn btn-primary" id="btnUsClientSign" type="button" style="margin-bottom: 8px;">✍️ Kundenansicht &amp; Unterschrift</button>
             <div class="muted hidden" id="usClientSignInfo" style="font-size: 12px; margin-bottom: 10px;"></div>
             <button class="btn btn-ok" id="btnUsMarkSubmitted" type="button">✓ Als abgegeben abhaken</button>
+            <div class="export-link-row hidden" id="usEditLinkWrap" style="margin-top: 8px;">
+              <button class="btn-text-link" id="btnUsEditJob" type="button">Nachweis öffnen / bearbeiten</button>
+            </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: BAUSTELLEN-TASCHENRECHNER (v1.8 – MATERIAL-MENGEN) -->
+    <div class="modal-backdrop hidden is-top" id="matCalcModal" data-no-tab-swipe="true">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div style="min-width: 0;">
+            <h2 class="modal-title">🧮 Baustellen-Rechner</h2>
+            <div class="brand-sub" id="mcTargetSub">Material-Menge berechnen</div>
+          </div>
+          <button class="modal-close" id="btnCloseMatCalc" type="button" aria-label="Schließen">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="mc-unit-bar" id="mcUnitBar">
+            <button class="mc-unit-btn" type="button" data-mc-unit="stk">Stk</button>
+            <button class="mc-unit-btn" type="button" data-mc-unit="lfm">lfm</button>
+            <button class="mc-unit-btn is-active" type="button" data-mc-unit="m2">m²</button>
+            <button class="mc-unit-btn" type="button" data-mc-unit="kg">kg</button>
+          </div>
+
+          <div class="mc-display-box">
+            <div class="mc-expr" id="mcExprLine">&nbsp;</div>
+            <div class="mc-val" id="mcResultDisplay">0</div>
+          </div>
+
+          <div class="mc-grid" id="mcKeypad">
+            <button class="mc-key is-fn" type="button" data-mc="C">C</button>
+            <button class="mc-key is-fn" type="button" data-mc="back">⌫</button>
+            <button class="mc-key is-op" type="button" data-mc="/">÷</button>
+            <button class="mc-key is-op" type="button" data-mc="*">×</button>
+
+            <button class="mc-key" type="button" data-mc="7">7</button>
+            <button class="mc-key" type="button" data-mc="8">8</button>
+            <button class="mc-key" type="button" data-mc="9">9</button>
+            <button class="mc-key is-op" type="button" data-mc="-">−</button>
+
+            <button class="mc-key" type="button" data-mc="4">4</button>
+            <button class="mc-key" type="button" data-mc="5">5</button>
+            <button class="mc-key" type="button" data-mc="6">6</button>
+            <button class="mc-key is-op" type="button" data-mc="+">+</button>
+
+            <button class="mc-key" type="button" data-mc="1">1</button>
+            <button class="mc-key" type="button" data-mc="2">2</button>
+            <button class="mc-key" type="button" data-mc="3">3</button>
+            <button class="mc-key is-eq" type="button" data-mc="=">=</button>
+
+            <button class="mc-key" type="button" data-mc="0" style="grid-column: span 2;">0</button>
+            <button class="mc-key" type="button" data-mc=",">,</button>
+            <button class="mc-key is-fn" type="button" data-mc="00">00</button>
+          </div>
+
+          <div class="wk-opt-row" style="margin-bottom: 10px;">
+            <div>
+              <div class="wk-opt-title">Rechnung in Bezeichnung übernehmen</div>
+              <div class="wk-opt-sub" id="mcFormulaHint">Hängt z. B. „(0,7 × 1,5)“ in Klammern an.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chkMcAppendFormula">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary" id="btnMcApply" type="button" style="min-height: 48px; font-size: 15px;">✓ Ergebnis übernehmen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: APP-WEITES LONG-PRESS 2×2 KACHELMENÜ (v1.8) -->
+    <div class="modal-backdrop hidden is-top" id="longPressMenuModal" data-no-tab-swipe="true">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div style="min-width: 0;">
+            <h2 class="modal-title" id="lpMenuTitle">Aktionen</h2>
+            <div class="brand-sub" id="lpMenuSub">Schnellauswahl</div>
+          </div>
+          <button class="modal-close" id="btnCloseLongPressMenu" type="button" aria-label="Schließen">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="lp-grid" id="lpMenuGrid"></div>
         </div>
       </div>
     </div>
@@ -6805,14 +7027,14 @@
       const LICENSE_STORAGE_KEY = 'dachlog_license_v1';
       const LICENSE_ENDPOINT_URL = ''; // Hier später die Google Apps Script /exec-URL eintragen (leer = Sperre aus)
       const LICENSE_OFFLINE_GRACE_DAYS = 30;
-      const APP_VERSION = '1.7';
+      const APP_VERSION = '1.8';
       const APP_CHANGELOG = [
-        'Erweiterter Baustellenstunden- & Materialnachweis mit 5 Reitern, Gesamtliste, Büro-Ampel, Anfahrt, Geräten, Entsorgung, Wetter & Besonderheiten',
-        'Selbstlernende Offline-Worterkennung getrennt für Material, Geräte & Entsorgung (im JSON-Backup gesichert & im Setup bereinigbar)',
-        'Optionale digitale Kundenunterschrift & Durchschrift (100 % offline, abgesperrte Vollbild-Vorschau & Änderungsschutz)',
-        'Einheitliche Touch-Buttons (Speichern oben & unten, Versenden-Menü, dezentes Papierkorb-Symbol) in allen Eingabe-Fenstern',
-        'Konsequent chronologische Reihenfolge (oben nach unten) auf Zettel 2, in Nachweisen & Listen',
-        'Freischaltcode-Sperre (30 Tage Offline-Frist, Backup auf Sperrbildschirm) vorbereitet & sw.js auf v1.7 aktualisiert'
+        'Baustellenstunden- & Materialnachweis als durchgehendes Formular mit 1-Tipp-Sprungleiste, einklappbaren Bereichen & festem Abschluss-Block',
+        'Baustellen-Taschenrechner (🧮) direkt im Material-Bereich mit deutschem Komma & optionaler Formel-Übernahme in Klammern',
+        'App-weites Long-Press-Kachelmenü (2×2 mit Vibration & ⋮-Button) für Baustellen, Nachweise/Aufmaße, Materialliste/Bus & Mängel/Hof',
+        'Kundenunterschrift mit dynamischer DPR-Schärfe & Durchschrift-Zeitstempel erst nach erfolgreichem Teilen',
+        'Vollständige globale Suche & Baustellen-Zusammenfassung (A4-PDF) inkl. Geräten, Entsorgung, Büro-Ampel & Nachweis-Aufmaßen',
+        'Entschlacktes Baustellen-Formular (Laufend / Archiv), aufgeräumtes Setup & einheitliches Versand-Menü'
       ];
       const DEFAULT_WORD_DICTS = {
         material: ['Dachlatten', 'Konterlatten', 'Unterspannbahn', 'Glaswolle', 'Holzfaser', 'Dachziegel', 'Firstziegel', 'Schrauben', 'Dichtband', 'Zinkblech', 'OSB-Platte', 'KVH'],
@@ -6919,11 +7141,9 @@
 
       let uiState = loadUiState();
       let appData = loadAppData();
-      let projectFilter = 'active';
       let projectSearch = '';
       let editingProjectId = null;
       let formSelectedStatus = 'active';
-      let formSelectedDocs = 'sheet';
       let openDetailProjectId = null;
       let deferredInstallPrompt = null;
       let toastTimer = null;
@@ -6956,20 +7176,14 @@
       let deVacFactor = 1;
       let deRows = [];
       let deAdjSign = 1;
-      let deAdjOpen = false;
       let deCreateProjForRowIdx = null; // Rücksprung wenn aus Tages-Editor "+ Neue Baustelle" gestartet
 
-      // v1.3 State: Baustellenzettel & Aufmaß
-      let aufmassViewMode = 'jobs';
-      let jobFilterMode = 'all';
-      let jobSearchQuery = '';
+      // v1.3 State: Nachweis & Aufmaß
       let editingJobSheetId = null;
       let jsTeamEntries = [];
       let jsMaterialEntries = [];
       let jsCreateProjReturn = false;
 
-      let measureFilterMode = 'all';
-      let measureSearchQuery = '';
       let editingMeasureId = null;
       let amLines = [];
       let amSketches = []; // [{ id, caption, filter: 'orig'|'pencil', rot: 0, blob, thumbBlob, previewUrl }]
@@ -7003,7 +7217,6 @@
       let wkOptionsOpen = false;
       let deMoreStatusOpen = false;
       let deMoreOpen = false;
-      let jsAufmassOpen = false;
       let jsActiveTab = 'head';
       let jsSiteStatus = '';
       let jsWeatherSelected = [];
@@ -7020,10 +7233,15 @@
       let jsPendingDeleteSketchIds = [];
       let jsCreatedUnsavedSketchIds = [];
       let jsWorkflowState = 'in_progress';
+      let jsEquipSecOpen = false;
+      let jsExtraSecOpen = false;
+      let jsMeasureSecOpen = false;
+      let jsLastMatFocus = { idx: -1, field: 'm2' };
       let setupDictCat = 'material';
       let unifiedSendKind = null;
+      let unifiedSendSheetId = null;
+      let unifiedSendMeasureId = null;
       let sketchPickerTarget = 'am';
-      let quickSendSheetId = null;
       let setupBasicOpen = false;
 
       // v1.1 & v1.5 DOM Refs
@@ -7109,16 +7327,6 @@
       const nachweisQuickList = document.getElementById('nachweisQuickList');
       const btnNachweisQuickNew = document.getElementById('btnNachweisQuickNew');
 
-      const quickSendModal = document.getElementById('quickSendModal');
-      const qsModalTitle = document.getElementById('qsModalTitle');
-      const qsModalSub = document.getElementById('qsModalSub');
-      const qsModalInfo = document.getElementById('qsModalInfo');
-      const btnCloseQuickSend = document.getElementById('btnCloseQuickSend');
-      const btnQsSendPng = document.getElementById('btnQsSendPng');
-      const btnQsSendPdf = document.getElementById('btnQsSendPdf');
-      const btnQsPrint = document.getElementById('btnQsPrint');
-      const btnQsEdit = document.getElementById('btnQsEdit');
-      const btnQsMarkDone = document.getElementById('btnQsMarkDone');
 
       const wkFridayBar = document.getElementById('wkFridayBar');
       const btnToggleWkOptions = document.getElementById('btnToggleWkOptions');
@@ -7145,12 +7353,28 @@
       const jsTabCntMat = document.getElementById('jsTabCntMat');
       const jsTabCntEquip = document.getElementById('jsTabCntEquip');
       const jsTabCntMeasure = document.getElementById('jsTabCntMeasure');
-      const jsPaneHead = document.getElementById('jsPaneHead');
-      const jsPaneHours = document.getElementById('jsPaneHours');
-      const jsPaneMat = document.getElementById('jsPaneMat');
-      const jsPaneEquip = document.getElementById('jsPaneEquip');
-      const jsPaneMeasure = document.getElementById('jsPaneMeasure');
-      const btnJsOpenOverview = document.getElementById('btnJsOpenOverview');
+      const jsSecHead = document.getElementById('jsSecHead');
+      const jsSecHours = document.getElementById('jsSecHours');
+      const jsSecMat = document.getElementById('jsSecMat');
+      const jsSecEquip = document.getElementById('jsSecEquip');
+      const jsSecExtra = document.getElementById('jsSecExtra');
+      const jsSecMeasure = document.getElementById('jsSecMeasure');
+      const jsSecFinish = document.getElementById('jsSecFinish');
+      const jsHeadStatusTag = document.getElementById('jsHeadStatusTag');
+      const btnJsToggleEquip = document.getElementById('btnJsToggleEquip');
+      const jsEquipSecBadge = document.getElementById('jsEquipSecBadge');
+      const jsEquipSecArrow = document.getElementById('jsEquipSecArrow');
+      const jsEquipSecBody = document.getElementById('jsEquipSecBody');
+      const btnJsToggleExtra = document.getElementById('btnJsToggleExtra');
+      const jsExtraSecBadge = document.getElementById('jsExtraSecBadge');
+      const jsExtraSecArrow = document.getElementById('jsExtraSecArrow');
+      const jsExtraSecBody = document.getElementById('jsExtraSecBody');
+      const btnJsToggleMeasure = document.getElementById('btnJsToggleMeasure');
+      const jsMeasureSecArrow = document.getElementById('jsMeasureSecArrow');
+      const jsMeasureSecBody = document.getElementById('jsMeasureSecBody');
+      const btnJsOpenMatCalc = document.getElementById('btnJsOpenMatCalc');
+      const btnJsDirectSign = document.getElementById('btnJsDirectSign');
+      const btnJsFinishSend = document.getElementById('btnJsFinishSend');
       const btnJsSaveTop = document.getElementById('btnJsSaveTop');
       const btnJsOpenSendMenu = document.getElementById('btnJsOpenSendMenu');
       const btnDeSaveTop = document.getElementById('btnDeSaveTop');
@@ -7176,12 +7400,10 @@
       const jsDisposalCountBadge = document.getElementById('jsDisposalCountBadge');
       const jsDisposalRows = document.getElementById('jsDisposalRows');
       const btnJsAddDisposal = document.getElementById('btnJsAddDisposal');
-      const jsOverviewModal = document.getElementById('jsOverviewModal');
-      const btnCloseJsOverview = document.getElementById('btnCloseJsOverview');
-      const jsOverviewBody = document.getElementById('jsOverviewBody');
       const unifiedSendModal = document.getElementById('unifiedSendModal');
       const usModalTitle = document.getElementById('usModalTitle');
       const usModalSub = document.getElementById('usModalSub');
+      const usModalInfo = document.getElementById('usModalInfo');
       const btnCloseUnifiedSend = document.getElementById('btnCloseUnifiedSend');
       const btnUsWhatsApp = document.getElementById('btnUsWhatsApp');
       const btnUsPdf = document.getElementById('btnUsPdf');
@@ -7190,6 +7412,23 @@
       const btnUsClientSign = document.getElementById('btnUsClientSign');
       const usClientSignInfo = document.getElementById('usClientSignInfo');
       const btnUsMarkSubmitted = document.getElementById('btnUsMarkSubmitted');
+      const usEditLinkWrap = document.getElementById('usEditLinkWrap');
+      const btnUsEditJob = document.getElementById('btnUsEditJob');
+      const matCalcModal = document.getElementById('matCalcModal');
+      const mcTargetSub = document.getElementById('mcTargetSub');
+      const btnCloseMatCalc = document.getElementById('btnCloseMatCalc');
+      const mcUnitBar = document.getElementById('mcUnitBar');
+      const mcExprLine = document.getElementById('mcExprLine');
+      const mcResultDisplay = document.getElementById('mcResultDisplay');
+      const mcKeypad = document.getElementById('mcKeypad');
+      const chkMcAppendFormula = document.getElementById('chkMcAppendFormula');
+      const mcFormulaHint = document.getElementById('mcFormulaHint');
+      const btnMcApply = document.getElementById('btnMcApply');
+      const longPressMenuModal = document.getElementById('longPressMenuModal');
+      const lpMenuTitle = document.getElementById('lpMenuTitle');
+      const lpMenuSub = document.getElementById('lpMenuSub');
+      const lpMenuGrid = document.getElementById('lpMenuGrid');
+      const btnCloseLongPressMenu = document.getElementById('btnCloseLongPressMenu');
       const clientSignModal = document.getElementById('clientSignModal');
       const csTitle = document.getElementById('csTitle');
       const csSub = document.getElementById('csSub');
@@ -7217,6 +7456,7 @@
       const inputDictWord = document.getElementById('inputDictWord');
       const btnAddDictWord = document.getElementById('btnAddDictWord');
       const setupDictList = document.getElementById('setupDictList');
+      const diagLicenseLabel = document.getElementById('diagLicenseLabel');
       const diagLicenseStatus = document.getElementById('diagLicenseStatus');
       const licenseOverlay = document.getElementById('licenseOverlay');
       const licTitle = document.getElementById('licTitle');
@@ -7238,10 +7478,7 @@
       const jsWorkflowBadge = document.getElementById('jsWorkflowBadge');
       const jsWorkflowDesc = document.getElementById('jsWorkflowDesc');
       const btnJsMarkReady = document.getElementById('btnJsMarkReady');
-      const jsReadyActionsRow = document.getElementById('jsReadyActionsRow');
       const btnJsMarkSubmitted = document.getElementById('btnJsMarkSubmitted');
-      const btnJsBackToWork = document.getElementById('btnJsBackToWork');
-      const jsSubmittedActionsRow = document.getElementById('jsSubmittedActionsRow');
       const btnJsReopenFromSubmitted = document.getElementById('btnJsReopenFromSubmitted');
       const btnToggleSetupBasic = document.getElementById('btnToggleSetupBasic');
       const setupBasicArrow = document.getElementById('setupBasicArrow');
@@ -7317,7 +7554,6 @@
       let photoFolderItems = []; // Aktuell geladene Fotos im offenen Ordner
       let photoViewerIndex = -1;
       let photoBusy = false;
-      let detailHistoryOpen = false;
 
       const diagPhotoCount = document.getElementById('diagPhotoCount');
 
@@ -7643,7 +7879,6 @@
       const setVacCarry = document.getElementById('setVacCarry');
       const otCarrySignGroup = document.getElementById('otCarrySignGroup');
       const setOvertimeCarry = document.getElementById('setOvertimeCarry');
-      const setFormHeader = document.getElementById('setFormHeader');
       const btnSaveYearSettings = document.getElementById('btnSaveYearSettings');
       const setupWochenzettelCard = document.getElementById('setupWochenzettelCard');
       const setEmployeeName = document.getElementById('setEmployeeName');
@@ -7660,6 +7895,7 @@
       const diagProjectCount = document.getElementById('diagProjectCount');
       const diagDayCount = document.getElementById('diagDayCount');
       const diagJobSheetCount = document.getElementById('diagJobSheetCount');
+      const diagMeasureLabel = document.getElementById('diagMeasureLabel');
       const diagMeasureCount = document.getElementById('diagMeasureCount');
 
       const btnExportBackup = document.getElementById('btnExportBackup');
@@ -7678,7 +7914,6 @@
       const projNameInput = document.getElementById('projNameInput');
       const projPlaceInput = document.getElementById('projPlaceInput');
       const projStatusChoices = document.getElementById('projStatusChoices');
-      const projDocsChoices = document.getElementById('projDocsChoices');
       const projNotesInput = document.getElementById('projNotesInput');
       const btnSaveProjectForm = document.getElementById('btnSaveProjectForm');
 
@@ -8321,7 +8556,7 @@
 
       function getMissingDocs(p) {
         const missing = [];
-        if (needsSheet(p) && !p.sheetSubmittedAt) missing.push('Baustellenzettel');
+        if (needsSheet(p) && !p.sheetSubmittedAt) missing.push('Nachweis');
         if (needsMeasure(p) && !p.measureSubmittedAt) missing.push('Aufmaß');
         return missing;
       }
@@ -8667,12 +8902,13 @@
               matCnt > 0 ? (matCnt + ' Mat.') : ''
             ].filter(Boolean).join(' · ');
             return (
-              '<div class="ready-row">' +
+              '<div class="ready-row" data-lp-kind="job" data-lp-id="' + escHtml(j.id) + '">' +
                 '<div style="min-width:0; flex:1 1 auto; cursor:pointer;" data-open-job-direct="' + escHtml(j.id) + '">' +
                   '<div class="task-text">' + escHtml(title) + '</div>' +
                   '<div class="task-meta">' + escHtml(metaParts) + '</div>' +
                 '</div>' +
                 '<button class="btn btn-primary btn-sm" type="button" data-quick-send-job="' + escHtml(j.id) + '">Jetzt senden</button>' +
+                '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="job" data-lp-id="' + escHtml(j.id) + '">⋮</button>' +
               '</div>'
             );
           }).join('');
@@ -8781,12 +9017,15 @@
             ].filter(Boolean).join(' · ');
 
             return (
-              '<div class="cockpit-proj-row ' + (isIdle ? 'is-idle' : '') + '" data-open-proj="' + escHtml(p.id) + '">' +
+              '<div class="cockpit-proj-row ' + (isIdle ? 'is-idle' : '') + '" data-open-proj="' + escHtml(p.id) + '" data-lp-kind="project" data-lp-id="' + escHtml(p.id) + '">' +
                 '<div style="min-width:0; flex:1 1 auto;">' +
                   '<div class="task-text">' + formatProjNumHtml(p) + escHtml(p.name) + '</div>' +
                   (miniInfo ? '<div class="task-meta">' + escHtml(miniInfo) + '</div>' : '') +
                 '</div>' +
-                rightTag +
+                '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
+                  rightTag +
+                  '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="project" data-lp-id="' + escHtml(p.id) + '">⋮</button>' +
+                '</div>' +
               '</div>'
             );
           }).join('');
@@ -11333,13 +11572,16 @@
         const rightTagTxt = readyCnt > 0 ? 'Bereit' : (p.status === 'done' ? 'Archiv' : 'Laufend');
 
         return (
-          '<article class="project-card ' + statusClass + '" data-open-proj="' + escHtml(p.id) + '">' +
+          '<article class="project-card ' + statusClass + '" data-open-proj="' + escHtml(p.id) + '" data-lp-kind="project" data-lp-id="' + escHtml(p.id) + '">' +
             '<div class="project-top">' +
               '<div style="min-width:0;">' +
                 '<h3 class="project-name">' + formatProjNumHtml(p) + escHtml(p.name) + '</h3>' +
                 '<div class="project-place">' + (p.place ? escHtml(p.place) : 'Ohne Ort') + '</div>' +
               '</div>' +
-              '<span class="stage-tag ' + rightTagCls + '">' + escHtml(rightTagTxt) + '</span>' +
+              '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
+                '<span class="stage-tag ' + rightTagCls + '">' + escHtml(rightTagTxt) + '</span>' +
+                '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="project" data-lp-id="' + escHtml(p.id) + '">⋮</button>' +
+              '</div>' +
             '</div>' +
             (badges.length > 0 ? '<div class="badge-row">' + badges.join('') + '</div>' : '') +
           '</article>'
@@ -11434,12 +11676,15 @@
             ].filter(Boolean).join(' · ');
             const rowCls = st === 'submitted' ? 'is-submitted' : (st === 'ready' ? 'is-ready' : '');
             return (
-              '<div class="nachweis-row-card ' + rowCls + '" data-detail-open-job="' + escHtml(j.id) + '">' +
+              '<div class="nachweis-row-card ' + rowCls + '" data-detail-open-job="' + escHtml(j.id) + '" data-lp-kind="job" data-lp-id="' + escHtml(j.id) + '">' +
                 '<div style="min-width:0; flex:1 1 auto;">' +
                   '<div class="task-text">' + escHtml(rng.label) + '</div>' +
                   '<div class="task-meta">' + escHtml(subParts || 'Tippen zum Weiterführen') + '</div>' +
                 '</div>' +
-                stBadge +
+                '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
+                  stBadge +
+                  '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="job" data-lp-id="' + escHtml(j.id) + '">⋮</button>' +
+                '</div>' +
               '</div>'
             );
           }).join('') + '</div>';
@@ -11455,12 +11700,15 @@
             '<div class="divider"></div>' +
             '<div class="field-label" style="margin-bottom:6px;">Bisherige Einzel-Aufmaße (' + legacyMeasures.length + ')</div>' +
             legacyMeasures.map((m) => (
-              '<div class="nachweis-row-card ' + (m.submittedAt ? 'is-submitted' : '') + '" data-detail-open-measure="' + escHtml(m.id) + '">' +
+              '<div class="nachweis-row-card ' + (m.submittedAt ? 'is-submitted' : '') + '" data-detail-open-measure="' + escHtml(m.id) + '" data-lp-kind="measure" data-lp-id="' + escHtml(m.id) + '">' +
                 '<div style="min-width:0; flex:1 1 auto;">' +
                   '<div class="task-text">' + escHtml(formatDateDE(m.date) + (m.title ? (' · ' + m.title) : ' · Aufmaß')) + '</div>' +
                   '<div class="task-meta">' + escHtml(getMeasureCardSummaryText(m)) + '</div>' +
                 '</div>' +
-                '<span class="stage-tag ' + (m.submittedAt ? 'is-live' : 'is-info') + '">' + (m.submittedAt ? '✓ Abgegeben' : 'Öffnen') + '</span>' +
+                '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
+                  '<span class="stage-tag ' + (m.submittedAt ? 'is-live' : 'is-info') + '">' + (m.submittedAt ? '✓ Abgegeben' : 'Öffnen') + '</span>' +
+                  '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="measure" data-lp-id="' + escHtml(m.id) + '">⋮</button>' +
+                '</div>' +
               '</div>'
             )).join('');
         }
@@ -11469,20 +11717,20 @@
         const packHtml = packItems.length === 0
           ? '<p class="muted">Keine Einträge auf der Materialliste.</p>'
           : '<div class="task-list">' + packItems.map((it) => (
-              '<div class="task-row ' + (it.done ? 'is-done' : '') + '">' +
+              '<div class="task-row ' + (it.done ? 'is-done' : '') + '" data-lp-kind="list" data-lp-id="' + escHtml(it.id) + '" data-lp-listkind="pack" data-lp-proj="' + escHtml(p.id) + '">' +
                 '<button class="task-check" type="button" data-detail-toggle="pack" data-item="' + escHtml(it.id) + '">' + (it.done ? '✓' : '') + '</button>' +
                 '<div class="task-body"><div class="task-text">' + escHtml(it.text) + '</div></div>' +
-                '<button class="task-del" type="button" aria-label="Löschen" data-detail-del="pack" data-item="' + escHtml(it.id) + '">&times;</button>' +
+                '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="list" data-lp-id="' + escHtml(it.id) + '" data-lp-listkind="pack" data-lp-proj="' + escHtml(p.id) + '">⋮</button>' +
               '</div>'
             )).join('') + '</div>';
 
         const leftoverHtml = leftovers.length === 0
           ? '<p class="muted">Kein Werkzeug oder Material vor Ort vermerkt.</p>'
           : '<div class="task-list">' + leftovers.map((it) => (
-              '<div class="task-row ' + (it.done ? 'is-done' : '') + '">' +
+              '<div class="task-row ' + (it.done ? 'is-done' : '') + '" data-lp-kind="list" data-lp-id="' + escHtml(it.id) + '" data-lp-listkind="leftover" data-lp-proj="' + escHtml(p.id) + '">' +
                 '<button class="task-check" type="button" data-detail-toggle="leftover" data-item="' + escHtml(it.id) + '">' + (it.done ? '✓' : '') + '</button>' +
                 '<div class="task-body"><div class="task-text">' + escHtml(it.text) + '</div></div>' +
-                '<button class="task-del" type="button" aria-label="Löschen" data-detail-del="leftover" data-item="' + escHtml(it.id) + '">&times;</button>' +
+                '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="list" data-lp-id="' + escHtml(it.id) + '" data-lp-listkind="leftover" data-lp-proj="' + escHtml(p.id) + '">⋮</button>' +
               '</div>'
             )).join('') + '</div>';
 
@@ -11584,13 +11832,6 @@
       // ============================
       // v1.3: BAUSTELLENZETTEL & AUFMASS (SCHLICHTES DIN A4 + SKIZZEN-FOTO IN INDEXEDDB)
       // ============================
-      const JOB_TYPE_LABELS = {
-        zettel: 'Baustellenzettel',
-        regie: 'Baustellenzettel',
-        auftrag: 'Baustellenzettel',
-        nachtrag: 'Baustellenzettel'
-      };
-
       function getJobSheetById(id) {
         return appData.jobSheets.find((j) => j.id === id) || null;
       }
@@ -11827,25 +12068,99 @@
         }
       }
 
-      function setJsActiveTab(tabKey) {
-        jsActiveTab = tabKey || 'head';
-        if (jsTabBar) {
-          Array.from(jsTabBar.querySelectorAll('[data-jstab]')).forEach((b) => {
-            b.classList.toggle('is-active', b.getAttribute('data-jstab') === jsActiveTab);
-          });
+      function hideSuggestBarsIn(containerEl, exceptCardKey) {
+        if (!containerEl) return;
+        Array.from(containerEl.querySelectorAll('.suggest-bar')).forEach((bar) => {
+          const card = bar.closest('[data-dict-card]');
+          if (exceptCardKey && card && card.getAttribute('data-dict-card') === exceptCardKey) return;
+          bar.remove();
+        });
+      }
+
+      function setJsSectionOpen(secKey, isOpen) {
+        const open = Boolean(isOpen);
+        if (secKey === 'equip') {
+          jsEquipSecOpen = open;
+          if (jsEquipSecBody) jsEquipSecBody.classList.toggle('hidden', !open);
+          if (jsEquipSecArrow) jsEquipSecArrow.textContent = open ? '▴' : '▾';
+          if (btnJsToggleEquip) btnJsToggleEquip.setAttribute('aria-expanded', open ? 'true' : 'false');
+        } else if (secKey === 'extra') {
+          jsExtraSecOpen = open;
+          if (jsExtraSecBody) jsExtraSecBody.classList.toggle('hidden', !open);
+          if (jsExtraSecArrow) jsExtraSecArrow.textContent = open ? '▴' : '▾';
+          if (btnJsToggleExtra) btnJsToggleExtra.setAttribute('aria-expanded', open ? 'true' : 'false');
+        } else if (secKey === 'measure') {
+          jsMeasureSecOpen = open;
+          if (jsMeasureSecBody) jsMeasureSecBody.classList.toggle('hidden', !open);
+          if (jsMeasureSecArrow) jsMeasureSecArrow.textContent = open ? '▴' : '▾';
+          if (btnJsToggleMeasure) btnJsToggleMeasure.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
-        if (jsPaneHead) jsPaneHead.classList.toggle('hidden', jsActiveTab !== 'head');
-        if (jsPaneHours) jsPaneHours.classList.toggle('hidden', jsActiveTab !== 'hours');
-        if (jsPaneMat) jsPaneMat.classList.toggle('hidden', jsActiveTab !== 'mat');
-        if (jsPaneEquip) jsPaneEquip.classList.toggle('hidden', jsActiveTab !== 'equip');
-        if (jsPaneMeasure) jsPaneMeasure.classList.toggle('hidden', jsActiveTab !== 'measure');
-        if (jsModalBody) jsModalBody.scrollTop = 0;
+      }
+
+      function hasJsExtraContent() {
+        return Boolean(
+          (jsTravelKm && jsTravelKm.value.trim()) ||
+          (jsTravelTime && jsTravelTime.value.trim()) ||
+          jsWeatherSelected.length > 0 ||
+          (jsWeatherNote && jsWeatherNote.value.trim()) ||
+          (jsSpecialNotes && jsSpecialNotes.value.trim())
+        );
+      }
+
+      function updateJsExtraSecBadge() {
+        if (!jsExtraSecBadge) return;
+        const parts = [];
+        if ((jsTravelKm && jsTravelKm.value.trim()) || (jsTravelTime && jsTravelTime.value.trim())) parts.push('Anfahrt');
+        if (jsWeatherSelected.length > 0 || (jsWeatherNote && jsWeatherNote.value.trim())) parts.push('Wetter');
+        if (jsSpecialNotes && jsSpecialNotes.value.trim()) parts.push('Notiz');
+        jsExtraSecBadge.textContent = parts.length > 0 ? parts.join(' · ') : 'Leer';
+        jsExtraSecBadge.className = 'stage-tag ' + (parts.length > 0 ? 'is-info' : '');
+      }
+
+      function highlightJsJumpTab(tabKey) {
+        jsActiveTab = tabKey || 'head';
+        if (!jsTabBar) return;
+        Array.from(jsTabBar.querySelectorAll('[data-jstab]')).forEach((b) => {
+          const on = b.getAttribute('data-jstab') === jsActiveTab;
+          b.classList.toggle('is-active', on);
+          if (on && b.scrollIntoView) {
+            try { b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' }); } catch (err) { /* ignore */ }
+          }
+        });
+      }
+
+      function scrollToJsSection(tabKey) {
+        highlightJsJumpTab(tabKey);
+        if (tabKey === 'equip' && !jsEquipSecOpen) setJsSectionOpen('equip', true);
+        if (tabKey === 'measure' && !jsMeasureSecOpen) setJsSectionOpen('measure', true);
+        const map = {
+          head: jsSecHead,
+          hours: jsSecHours,
+          mat: jsSecMat,
+          equip: jsSecEquip,
+          measure: jsSecMeasure,
+          finish: jsSecFinish
+        };
+        const targetEl = map[tabKey] || jsSecHead;
+        if (jsModalBody && targetEl) {
+          const top = Math.max(0, targetEl.offsetTop - 8);
+          try {
+            jsModalBody.scrollTo({ top: top, behavior: 'smooth' });
+          } catch (err) {
+            jsModalBody.scrollTop = top;
+          }
+        }
       }
 
       function updateJsTabCounts() {
         if (jsTabCntHours) jsTabCntHours.textContent = String(jsTeamEntries.length);
         if (jsTabCntMat) jsTabCntMat.textContent = String(jsMaterialEntries.length);
-        if (jsTabCntEquip) jsTabCntEquip.textContent = String(jsEquipEntries.length + jsDisposalEntries.length);
+        const eqTot = jsEquipEntries.length + jsDisposalEntries.length;
+        if (jsTabCntEquip) jsTabCntEquip.textContent = String(eqTot);
+        if (jsEquipSecBadge) {
+          jsEquipSecBadge.textContent = eqTot > 0 ? (eqTot + ' Pos.') : 'Leer';
+          jsEquipSecBadge.className = 'stage-tag ' + (eqTot > 0 ? 'is-copper' : '');
+        }
         const mLineCnt = jsMeasureLines.filter((l) => (l.label && l.label.trim()) || (l.value && l.value.trim())).length;
         if (jsTabCntMeasure) jsTabCntMeasure.textContent = String(mLineCnt + jsMeasureSketches.length);
       }
@@ -11922,17 +12237,16 @@
         jsMaterialRows.innerHTML = jsMaterialEntries.map((row, idx) => (
           '<div class="js-row-card" data-dict-card="material-' + idx + '">' +
             '<div class="js-mat-nums">' +
-              '<div><span class="js-mat-col-lbl">Stk</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.stk || '') + '" data-js-mfield="stk" data-idx="' + idx + '"></div>' +
-              '<div><span class="js-mat-col-lbl">lfm</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.lfm || '') + '" data-js-mfield="lfm" data-idx="' + idx + '"></div>' +
-              '<div><span class="js-mat-col-lbl">m²</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.m2 || '') + '" data-js-mfield="m2" data-idx="' + idx + '"></div>' +
-              '<div><span class="js-mat-col-lbl">kg</span><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.kg || '') + '" data-js-mfield="kg" data-idx="' + idx + '"></div>' +
+              '<div><button class="js-mat-col-btn" type="button" data-js-mcalc="stk" data-idx="' + idx + '" title="Stk berechnen"><span>Stk</span><span class="js-mat-col-calc">🧮</span></button><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.stk || '') + '" data-js-mfield="stk" data-idx="' + idx + '"></div>' +
+              '<div><button class="js-mat-col-btn" type="button" data-js-mcalc="lfm" data-idx="' + idx + '" title="lfm berechnen"><span>lfm</span><span class="js-mat-col-calc">🧮</span></button><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.lfm || '') + '" data-js-mfield="lfm" data-idx="' + idx + '"></div>' +
+              '<div><button class="js-mat-col-btn" type="button" data-js-mcalc="m2" data-idx="' + idx + '" title="m² berechnen"><span>m²</span><span class="js-mat-col-calc">🧮</span></button><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.m2 || '') + '" data-js-mfield="m2" data-idx="' + idx + '"></div>' +
+              '<div><button class="js-mat-col-btn" type="button" data-js-mcalc="kg" data-idx="' + idx + '" title="kg berechnen"><span>kg</span><span class="js-mat-col-calc">🧮</span></button><input class="input" type="text" inputmode="decimal" placeholder="—" value="' + escHtml(row.kg || '') + '" data-js-mfield="kg" data-idx="' + idx + '"></div>' +
               '<button class="task-del" type="button" aria-label="Entfernen" data-js-mdel="' + idx + '">&times;</button>' +
             '</div>' +
             '<div class="js-mat-card-bot">' +
               '<input class="input" type="text" maxlength="100" placeholder="Material / Bezeichnung (z. B. Gl → Glaswolle)" value="' + escHtml(row.name || '') + '" data-js-mfield="name" data-idx="' + idx + '">' +
               '<button class="mic-inline-btn is-compact" type="button" data-voice-row="js-mat" data-idx="' + idx + '" aria-label="Material diktieren" title="Diktieren">🎤</button>' +
             '</div>' +
-            buildSuggestBarHtml('material', row.name || '', idx) +
           '</div>'
         )).join('');
       }
@@ -11958,7 +12272,6 @@
               '<input class="input" type="text" maxlength="100" placeholder="z. B. Kran, LKW, Gerüst, Gerüstböcke, Sandwich-Säge" value="' + escHtml(row.name || '') + '" data-js-efield="name" data-idx="' + idx + '">' +
               '<button class="mic-inline-btn is-compact" type="button" data-voice-row="js-equip" data-idx="' + idx + '" aria-label="Gerät diktieren" title="Diktieren">🎤</button>' +
             '</div>' +
-            buildSuggestBarHtml('equipment', row.name || '', idx) +
           '</div>'
         )).join('');
       }
@@ -11984,7 +12297,6 @@
               '<input class="input" type="text" maxlength="100" placeholder="z. B. Glaswolle, Bauschutt, Altholz, Bitumen" value="' + escHtml(row.name || '') + '" data-js-dfield="name" data-idx="' + idx + '">' +
               '<button class="mic-inline-btn is-compact" type="button" data-voice-row="js-disp" data-idx="' + idx + '" aria-label="Entsorgung diktieren" title="Diktieren">🎤</button>' +
             '</div>' +
-            buildSuggestBarHtml('disposal', row.name || '', idx) +
           '</div>'
         )).join('');
       }
@@ -12012,33 +12324,38 @@
       }
 
       function syncJsWorkflowUI() {
-        jsWorkflowBox.classList.remove('st-ready', 'st-submitted');
         if (jsWorkflowState === 'submitted') {
-          jsWorkflowBox.classList.add('st-submitted');
           jsWorkflowBadge.textContent = 'Abgegeben';
           jsWorkflowBadge.className = 'stage-tag is-live';
+          if (jsHeadStatusTag) { jsHeadStatusTag.textContent = 'Abgegeben'; jsHeadStatusTag.className = 'stage-tag is-live'; }
           const existing = editingJobSheetId ? getJobSheetById(editingJobSheetId) : null;
           jsWorkflowDesc.textContent = (existing && existing.submittedAt)
             ? ('Abgegeben am ' + formatDateDE(existing.submittedAt) + '.')
             : 'Als abgegeben markiert.';
           btnJsMarkReady.classList.add('hidden');
-          jsReadyActionsRow.classList.add('hidden');
-          jsSubmittedActionsRow.classList.remove('hidden');
+          btnJsMarkSubmitted.textContent = '✓ Bereits abgegeben';
+          btnJsReopenFromSubmitted.classList.remove('hidden');
         } else if (jsWorkflowState === 'ready') {
-          jsWorkflowBox.classList.add('st-ready');
           jsWorkflowBadge.textContent = 'Bereit fürs Büro';
           jsWorkflowBadge.className = 'stage-tag is-warn';
-          jsWorkflowDesc.textContent = 'Erscheint oben auf dem Cockpit unter „Bereit fürs Büro“ zum schnellen Versenden.';
+          if (jsHeadStatusTag) { jsHeadStatusTag.textContent = 'Bereit fürs Büro'; jsHeadStatusTag.className = 'stage-tag is-warn'; }
+          jsWorkflowDesc.textContent = 'Steht oben auf dem Cockpit unter „Bereit fürs Büro“.';
           btnJsMarkReady.classList.add('hidden');
-          jsReadyActionsRow.classList.remove('hidden');
-          jsSubmittedActionsRow.classList.add('hidden');
+          btnJsMarkSubmitted.textContent = '✓ Als abgegeben abhaken';
+          btnJsReopenFromSubmitted.classList.remove('hidden');
         } else {
           jsWorkflowBadge.textContent = 'In Arbeit';
           jsWorkflowBadge.className = 'stage-tag is-copper';
-          jsWorkflowDesc.textContent = 'Kann täglich weitergeführt werden – erscheint erst nach Abschluss auf dem Cockpit.';
+          if (jsHeadStatusTag) { jsHeadStatusTag.textContent = 'In Arbeit'; jsHeadStatusTag.className = 'stage-tag is-copper'; }
+          jsWorkflowDesc.textContent = 'In Arbeit – kann täglich weitergeführt werden.';
           btnJsMarkReady.classList.remove('hidden');
-          jsReadyActionsRow.classList.add('hidden');
-          jsSubmittedActionsRow.classList.add('hidden');
+          btnJsMarkSubmitted.textContent = '✓ Als abgegeben abhaken';
+          btnJsReopenFromSubmitted.classList.add('hidden');
+        }
+        if (btnJsDirectSign) {
+          btnJsDirectSign.textContent = jsClientSignature
+            ? '✍️ Kundenansicht & Unterschrift (vorhanden ✓)'
+            : '✍️ Kundenansicht & Unterschrift';
         }
       }
 
@@ -12259,10 +12576,14 @@
           btnJsDelete.classList.add('hidden');
         }
 
-        setJsActiveTab('head');
+        jsLastMatFocus = { idx: -1, field: 'm2' };
+        setJsSectionOpen('equip', jsEquipEntries.length > 0 || jsDisposalEntries.length > 0);
+        setJsSectionOpen('extra', hasJsExtraContent());
+        setJsSectionOpen('measure', jsMeasureLines.length > 0 || jsMeasureSketches.length > 0);
         syncJobSheetProjectUI();
         syncJsAmpelUI();
         syncJsWeatherUI();
+        updateJsExtraSecBadge();
         syncJsSignStatusCard();
         syncJsWorkflowUI();
         renderJsTeamRows();
@@ -12272,6 +12593,8 @@
         renderJsMeasureLines();
         renderJsMeasureSketches();
         updateJsTabCounts();
+        highlightJsJumpTab('head');
+        if (jsModalBody) jsModalBody.scrollTop = 0;
         jobSheetModal.classList.remove('hidden');
         onModalOpened();
 
@@ -13365,15 +13688,16 @@
             const file = new File([pdfBlob], filename, { type: 'application/pdf' });
             if (!navigator.canShare || navigator.canShare({ files: [file] })) {
               await navigator.share({ title: filename, files: [file] });
-              showToast('Baustellenzettel-PDF geteilt ✓');
-              return;
+              showToast('Nachweis-PDF geteilt ✓');
+              return true;
             }
           } catch (err) {
-            if (err && err.name === 'AbortError') return;
+            if (err && err.name === 'AbortError') return false;
           }
         }
         triggerBlobDownload(pdfBlob, filename);
         showToast('DIN-A4-PDF gespeichert ✓');
+        return true;
       }
 
       async function exportJobSheetPng(sheet) {
@@ -14595,7 +14919,6 @@
         syncSignButtons(otCarrySignGroup, otCarrySign);
         setOvertimeCarry.value = formatInputDE(Math.abs(otNum));
 
-        setFormHeader.value = appData.settings.formHeader || '';
 
         const stamp = appData.settings.companyStamp || { line1: '', line2: '', line3: '', line4: '' };
         setEmployeeName.value = appData.settings.employeeName || '';
@@ -14621,7 +14944,15 @@
         diagProjectCount.textContent = String(appData.projects.length);
         diagDayCount.textContent = String(appData.timeEntries.length);
         if (diagJobSheetCount) diagJobSheetCount.textContent = String(appData.jobSheets.length);
-        if (diagMeasureCount) diagMeasureCount.textContent = String(appData.measures.length);
+        const hasOldMeasures = appData.measures.length > 0;
+        if (diagMeasureLabel) diagMeasureLabel.classList.toggle('hidden', !hasOldMeasures);
+        if (diagMeasureCount) {
+          diagMeasureCount.textContent = String(appData.measures.length);
+          diagMeasureCount.classList.toggle('hidden', !hasOldMeasures);
+        }
+        const showLicDiag = Boolean(LICENSE_ENDPOINT_URL);
+        if (diagLicenseLabel) diagLicenseLabel.classList.toggle('hidden', !showLicDiag);
+        if (diagLicenseStatus) diagLicenseStatus.classList.toggle('hidden', !showLicDiag);
         renderSetupDictList();
       }
 
@@ -14642,12 +14973,12 @@
           !globalSearchModal.classList.contains('hidden') ||
           !projectSummaryModal.classList.contains('hidden') ||
           (nachweisQuickModal && !nachweisQuickModal.classList.contains('hidden')) ||
-          (quickSendModal && !quickSendModal.classList.contains('hidden')) ||
           (quickListModal && !quickListModal.classList.contains('hidden')) ||
           (sheetZoomModal && !sheetZoomModal.classList.contains('hidden')) ||
           (photoViewerModal && !photoViewerModal.classList.contains('hidden')) ||
           (measurePhotoPickerModal && !measurePhotoPickerModal.classList.contains('hidden')) ||
-          (jsOverviewModal && !jsOverviewModal.classList.contains('hidden')) ||
+          (longPressMenuModal && !longPressMenuModal.classList.contains('hidden')) ||
+          (matCalcModal && !matCalcModal.classList.contains('hidden')) ||
           (unifiedSendModal && !unifiedSendModal.classList.contains('hidden')) ||
           (clientSignModal && !clientSignModal.classList.contains('hidden')) ||
           (yardDefectModal && !yardDefectModal.classList.contains('hidden')) ||
@@ -14694,11 +15025,11 @@
       function closeTopmostModalFromBack() {
         if (clientSignModal && !clientSignModal.classList.contains('hidden')) { closeClientSignModal(); return true; }
         if (sheetZoomModal && !sheetZoomModal.classList.contains('hidden')) { closeSheetZoomModal(); return true; }
+        if (longPressMenuModal && !longPressMenuModal.classList.contains('hidden')) { closeLongPressMenu(); return true; }
+        if (matCalcModal && !matCalcModal.classList.contains('hidden')) { closeMatCalcModal(); return true; }
         if (unifiedSendModal && !unifiedSendModal.classList.contains('hidden')) { closeUnifiedSendModal(); return true; }
-        if (jsOverviewModal && !jsOverviewModal.classList.contains('hidden')) { closeJsOverviewModal(); return true; }
         if (photoViewerModal && !photoViewerModal.classList.contains('hidden')) { saveViewerCaption(true); closePhotoViewer(); return true; }
         if (measurePhotoPickerModal && !measurePhotoPickerModal.classList.contains('hidden')) { closeAmPhotoPicker(); return true; }
-        if (quickSendModal && !quickSendModal.classList.contains('hidden')) { closeQuickSendModal(); return true; }
         if (nachweisQuickModal && !nachweisQuickModal.classList.contains('hidden')) { closeNachweisQuickModal(); return true; }
         if (!projectFormModal.classList.contains('hidden')) { closeProjectForm(); return true; }
         if (yardDefectModal && !yardDefectModal.classList.contains('hidden')) { closeYardDefectModal(); return true; }
@@ -14758,8 +15089,7 @@
           projNumberInput.value = normalizeProjectNumber(project.projectNumber);
           projNameInput.value = project.name || '';
           projPlaceInput.value = project.place || '';
-          formSelectedStatus = project.status || 'active';
-          formSelectedDocs = project.requiredDocs || 'sheet';
+          formSelectedStatus = (project.status === 'done') ? 'done' : 'active';
           projNotesInput.value = project.notes || '';
         } else {
           editingProjectId = null;
@@ -14768,12 +15098,10 @@
           projNameInput.value = '';
           projPlaceInput.value = '';
           formSelectedStatus = 'active';
-          formSelectedDocs = 'sheet';
           projNotesInput.value = '';
         }
         syncChoiceGroup(projStatusChoices, formSelectedStatus);
-        syncChoiceGroup(projDocsChoices, formSelectedDocs);
-        const openMoreInit = Boolean(project && (project.notes || project.status !== 'active' || project.requiredDocs !== 'sheet'));
+        const openMoreInit = Boolean(project && (project.notes || project.status === 'done'));
         projMoreBox.classList.toggle('hidden', !openMoreInit);
         btnToggleProjMore.classList.toggle('is-open', openMoreInit);
         btnToggleProjMore.setAttribute('aria-expanded', openMoreInit ? 'true' : 'false');
@@ -14798,7 +15126,6 @@
         const p = getProjectById(projId);
         if (!p) return;
         openDetailProjectId = projId;
-        detailHistoryOpen = false;
         detailArchiveOpen = false;
         renderProjectDetail();
         projectDetailModal.classList.remove('hidden');
@@ -14908,11 +15235,9 @@
             existing.projectNumber = projNumber;
             existing.name = name;
             existing.place = place;
-            existing.status = formSelectedStatus;
-            existing.requiredDocs = formSelectedDocs;
+            existing.status = (formSelectedStatus === 'done') ? 'done' : 'active';
             existing.notes = notes;
             existing.updatedAt = now;
-            syncProjectStatusAfterDocChange(existing);
           }
           saveAppData();
           closeProjectForm();
@@ -14926,8 +15251,8 @@
             projectNumber: projNumber,
             name: name,
             place: place,
-            status: formSelectedStatus,
-            requiredDocs: formSelectedDocs,
+            status: (formSelectedStatus === 'done') ? 'done' : 'active',
+            requiredDocs: 'sheet',
             sheetSubmittedAt: null,
             measureSubmittedAt: null,
             packList: [],
@@ -14936,9 +15261,6 @@
             createdAt: now,
             updatedAt: now
           };
-          if (newProj.status === 'office_open' && !hasMissingDocs(newProj)) {
-            newProj.status = 'done';
-          }
           appData.projects.unshift(newProj);
           saveAppData();
 
@@ -14971,7 +15293,6 @@
             renderAll();
             showToast('Baustelle „' + formatProjLabel(newProj, false) + '“ übernommen');
           } else {
-            projectFilter = newProj.status;
             renderAll();
             setActiveTab(2, false);
             showToast('Baustelle „' + formatProjLabel(newProj, false) + '“ angelegt');
@@ -15575,7 +15896,7 @@
         }
         navigator.serviceWorker.register('./sw.js', { scope: './' })
           .then((reg) => {
-            diagSwStatus.textContent = 'Aktiv (v1.7 · offline bereit)';
+            diagSwStatus.textContent = 'Aktiv (v1.8 · offline bereit)';
             if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
             reg.update().catch(() => {});
           })
@@ -15630,12 +15951,15 @@
           const rng = computeJobSheetDateRange(j.teamHours, j.date);
           const hrs = computeJobHoursBreakdown(j.teamHours);
           return (
-            '<div class="nachweis-row-card" data-nq-open="' + escHtml(j.id) + '">' +
+            '<div class="nachweis-row-card" data-nq-open="' + escHtml(j.id) + '" data-lp-kind="job" data-lp-id="' + escHtml(j.id) + '">' +
               '<div style="min-width:0; flex:1 1 auto;">' +
                 '<div class="task-text">' + escHtml(title) + '</div>' +
                 '<div class="task-meta">' + escHtml(rng.label) + (hrs.total > 0 ? (' · ' + formatNumDE(hrs.total, 1) + ' h') : '') + '</div>' +
               '</div>' +
-              '<span class="stage-tag is-copper">Weiterführen →</span>' +
+              '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
+                '<span class="stage-tag is-copper">Weiterführen →</span>' +
+                '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="job" data-lp-id="' + escHtml(j.id) + '">⋮</button>' +
+              '</div>' +
             '</div>'
           );
         }).join('');
@@ -15668,94 +15992,6 @@
       fabQuickMaterial.addEventListener('click', () => {
         openQuickListModal('pack', true);
       });
-
-      // Schnell-Versand-Modal aus Cockpit "Bereit fürs Büro"
-      function openQuickSendModal(sheetId) {
-        const sh = getJobSheetById(sheetId);
-        if (!sh) return;
-        quickSendSheetId = sh.id;
-        const p = sh.projectId ? getProjectById(sh.projectId) : null;
-        const title = p ? formatProjLabel(p, false) : (sh.projectName || 'Nachweis');
-        const rng = computeJobSheetDateRange(sh.teamHours, sh.date);
-        const hrs = computeJobHoursBreakdown(sh.teamHours);
-        const matCnt = (sh.materials || []).length;
-        qsModalTitle.textContent = title;
-        qsModalSub.textContent = rng.label + ' · Bereit fürs Büro';
-        qsModalInfo.textContent = [
-          hrs.total > 0 ? (formatNumDE(hrs.total, 1) + ' Std.') : '',
-          matCnt > 0 ? (matCnt + ' Material-Pos.') : '',
-          (Array.isArray(sh.measureLines) && sh.measureLines.length > 0) || (Array.isArray(sh.measureSketches) && sh.measureSketches.length > 0) ? 'inkl. Aufmaß' : ''
-        ].filter(Boolean).join(' · ') || 'Nachweis fertig zum Versand.';
-        quickSendModal.classList.remove('hidden');
-        onModalOpened();
-      }
-
-      function closeQuickSendModal() {
-        quickSendModal.classList.add('hidden');
-        quickSendSheetId = null;
-        onModalClosed();
-      }
-
-      btnCloseQuickSend.addEventListener('click', closeQuickSendModal);
-      quickSendModal.addEventListener('click', (e) => {
-        if (e.target === quickSendModal) closeQuickSendModal();
-      });
-      btnQsSendPng.addEventListener('click', () => {
-        const sh = quickSendSheetId ? getJobSheetById(quickSendSheetId) : null;
-        if (sh) exportJobSheetPng(sh);
-      });
-      btnQsSendPdf.addEventListener('click', () => {
-        const sh = quickSendSheetId ? getJobSheetById(quickSendSheetId) : null;
-        if (sh) exportJobSheetPdf(sh, true);
-      });
-      btnQsPrint.addEventListener('click', async () => {
-        const sh = quickSendSheetId ? getJobSheetById(quickSendSheetId) : null;
-        if (sh) {
-          showToast('Druckansicht wird vorbereitet…');
-          const canvases = await renderJobSheetCanvases(sh);
-          openPrintCanvases(canvases, 'a4-port');
-        }
-      });
-      btnQsEdit.addEventListener('click', () => {
-        const sh = quickSendSheetId ? getJobSheetById(quickSendSheetId) : null;
-        closeQuickSendModal();
-        if (sh) openJobSheetModal(sh, null);
-      });
-      btnQsMarkDone.addEventListener('click', () => {
-        const sh = quickSendSheetId ? getJobSheetById(quickSendSheetId) : null;
-        if (!sh) return;
-        sh.workflowState = 'submitted';
-        sh.submittedAt = todayIso();
-        sh.updatedAt = new Date().toISOString();
-        if (sh.projectId) {
-          const p = getProjectById(sh.projectId);
-          if (p && needsSheet(p) && !p.sheetSubmittedAt) {
-            p.sheetSubmittedAt = sh.submittedAt;
-            p.updatedAt = sh.updatedAt;
-            syncProjectStatusAfterDocChange(p);
-          }
-        }
-        saveAppData();
-        closeQuickSendModal();
-        renderAll();
-        showToast('Nachweis als abgegeben markiert ✓');
-      });
-
-      function jumpToCurrentWeekSheet() {
-        const t = new Date();
-        const info = getIsoWeekInfo(t);
-        calYear = Math.max(MIN_CAL_YEAR, t.getFullYear());
-        calMonth = t.getMonth();
-        wkYear = Math.max(MIN_CAL_YEAR, info.year);
-        wkNum = (info.year < MIN_CAL_YEAR) ? 1 : info.week;
-        wkSplitPart = getDefaultSplitPartForWeek(wkYear, wkNum);
-        selectedDayIso = todayIso();
-        calViewMode = 'week';
-        renderCalendarSection();
-        setActiveTab(1, false);
-      }
-
-      btnCockpitOpenSheet.addEventListener('click', jumpToCurrentWeekSheet);
 
       // Quick-List Pop-up (Materialliste / Liegenbleiber & Bus)
       function populateQlProjectSelect(kind) {
@@ -15848,13 +16084,13 @@
               ? ('<span class="general-pill">🔧 ' + (isPack ? 'Allgemein / Bus' : 'Allgemein / Bus &amp; Werkzeug') + '</span>')
               : escHtml(formatProjLabel(entry.project, true));
             return (
-              '<div class="task-row">' +
+              '<div class="task-row" data-lp-kind="list" data-lp-id="' + escHtml(entry.item.id) + '" data-lp-listkind="' + escHtml(qlCurrentKind) + '" data-lp-proj="' + escHtml(projId) + '">' +
                 '<button class="task-check" type="button" aria-label="Abhaken" data-ql-toggle="1" data-proj="' + escHtml(projId) + '" data-item="' + escHtml(entry.item.id) + '"></button>' +
                 '<div class="task-body"' + (!entry.general ? (' data-ql-openproj="' + escHtml(entry.project.id) + '" style="cursor:pointer;"') : '') + '>' +
                   '<div class="task-text">' + escHtml(entry.item.text) + '</div>' +
                   '<div class="task-meta">' + metaHtml + '</div>' +
                 '</div>' +
-                '<button class="task-del" type="button" aria-label="Löschen" data-ql-del="1" data-proj="' + escHtml(projId) + '" data-item="' + escHtml(entry.item.id) + '">&times;</button>' +
+                '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="list" data-lp-id="' + escHtml(entry.item.id) + '" data-lp-listkind="' + escHtml(qlCurrentKind) + '" data-lp-proj="' + escHtml(projId) + '">⋮</button>' +
               '</div>'
             );
           }).join('') + '</div>';
@@ -15874,13 +16110,13 @@
               const projId = entry.general ? '__general__' : entry.project.id;
               const metaTxt = entry.general ? 'Allgemein / Bus' : formatProjLabel(entry.project, false);
               return (
-                '<div class="task-row is-done">' +
+                '<div class="task-row is-done" data-lp-kind="list" data-lp-id="' + escHtml(entry.item.id) + '" data-lp-listkind="' + escHtml(qlCurrentKind) + '" data-lp-proj="' + escHtml(projId) + '">' +
                   '<button class="task-check" type="button" aria-label="Wiederherstellen" title="Wiederherstellen" data-ql-restore="1" data-proj="' + escHtml(projId) + '" data-item="' + escHtml(entry.item.id) + '">✓</button>' +
                   '<div class="task-body">' +
                     '<div class="task-text">' + escHtml(entry.item.text) + '</div>' +
                     '<div class="task-meta">' + escHtml(metaTxt) + '</div>' +
                   '</div>' +
-                  '<button class="task-del" type="button" aria-label="Löschen" data-ql-del="1" data-proj="' + escHtml(projId) + '" data-item="' + escHtml(entry.item.id) + '">&times;</button>' +
+                  '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="list" data-lp-id="' + escHtml(entry.item.id) + '" data-lp-listkind="' + escHtml(qlCurrentKind) + '" data-lp-proj="' + escHtml(projId) + '">⋮</button>' +
                 '</div>'
               );
             }).join('') + '</div>';
@@ -16138,7 +16374,7 @@
         const qsBtn = e.target.closest('[data-quick-send-job]');
         if (qsBtn) {
           e.stopPropagation();
-          openQuickSendModal(qsBtn.getAttribute('data-quick-send-job'));
+          openUnifiedSendModal('job', qsBtn.getAttribute('data-quick-send-job'));
           return;
         }
         const openJob = e.target.closest('[data-open-job-direct]');
@@ -16681,13 +16917,6 @@
         syncChoiceGroup(projStatusChoices, formSelectedStatus);
       });
 
-      projDocsChoices.addEventListener('click', (e) => {
-        const b = e.target.closest('.choice-btn');
-        if (!b) return;
-        formSelectedDocs = b.getAttribute('data-val');
-        syncChoiceGroup(projDocsChoices, formSelectedDocs);
-      });
-
       btnSaveProjectForm.addEventListener('click', () => saveProjectFromForm(false));
       projNumberInput.addEventListener('input', clearProjDupWarning);
       projNameInput.addEventListener('input', clearProjDupWarning);
@@ -16908,7 +17137,60 @@
       if (jsTabBar) {
         jsTabBar.addEventListener('click', (e) => {
           const tb = e.target.closest('[data-jstab]');
-          if (tb) setJsActiveTab(tb.getAttribute('data-jstab'));
+          if (tb) scrollToJsSection(tb.getAttribute('data-jstab'));
+        });
+      }
+      if (jsModalBody) {
+        let jsScrollRaf = null;
+        jsModalBody.addEventListener('scroll', () => {
+          if (jsScrollRaf) return;
+          jsScrollRaf = requestAnimationFrame(() => {
+            jsScrollRaf = null;
+            const st = jsModalBody.scrollTop + 42;
+            const secs = [
+              ['finish', jsSecFinish],
+              ['measure', jsSecMeasure],
+              ['equip', jsSecEquip],
+              ['mat', jsSecMat],
+              ['hours', jsSecHours],
+              ['head', jsSecHead]
+            ];
+            let activeKey = 'head';
+            if (jsModalBody.scrollTop + jsModalBody.clientHeight >= jsModalBody.scrollHeight - 28) {
+              activeKey = 'finish';
+            } else {
+              for (let i = 0; i < secs.length; i++) {
+                const el = secs[i][1];
+                if (el && el.offsetTop <= st) {
+                  activeKey = secs[i][0];
+                  break;
+                }
+              }
+            }
+            if (activeKey !== jsActiveTab) {
+              jsActiveTab = activeKey;
+              if (jsTabBar) {
+                Array.from(jsTabBar.querySelectorAll('[data-jstab]')).forEach((b) => {
+                  b.classList.toggle('is-active', b.getAttribute('data-jstab') === jsActiveTab);
+                });
+              }
+            }
+          });
+        }, { passive: true });
+      }
+      if (btnJsToggleEquip) btnJsToggleEquip.addEventListener('click', () => setJsSectionOpen('equip', !jsEquipSecOpen));
+      if (btnJsToggleExtra) btnJsToggleExtra.addEventListener('click', () => setJsSectionOpen('extra', !jsExtraSecOpen));
+      if (btnJsToggleMeasure) btnJsToggleMeasure.addEventListener('click', () => setJsSectionOpen('measure', !jsMeasureSecOpen));
+      [jsTravelKm, jsTravelTime, jsWeatherNote, jsSpecialNotes].forEach((el) => {
+        if (el) el.addEventListener('input', updateJsExtraSecBadge);
+      });
+      if (btnJsDirectSign) {
+        btnJsDirectSign.addEventListener('click', () => openClientSignModal());
+      }
+      if (btnJsFinishSend) {
+        btnJsFinishSend.addEventListener('click', () => {
+          const saved = saveJobSheetFromEditor(true);
+          if (saved) openUnifiedSendModal('job');
         });
       }
       if (btnJsSaveTop) btnJsSaveTop.addEventListener('click', () => saveJobSheetFromEditor(false));
@@ -17066,12 +17348,6 @@
         saveJobSheetFromEditor(false, 'Nachweis als abgegeben markiert ✓');
       });
 
-      btnJsBackToWork.addEventListener('click', () => {
-        jsWorkflowState = 'in_progress';
-        syncJsWorkflowUI();
-        saveJobSheetFromEditor(true, 'Wieder „In Arbeit“');
-      });
-
       btnJsReopenFromSubmitted.addEventListener('click', () => {
         jsWorkflowState = 'in_progress';
         syncJsWorkflowUI();
@@ -17184,6 +17460,35 @@
         if (inp) inp.focus();
       });
 
+      jsMaterialRows.addEventListener('focusin', (e) => {
+        const field = e.target.getAttribute('data-js-mfield');
+        const idx = parseInt(e.target.getAttribute('data-idx'), 10);
+        if (!field || isNaN(idx) || !jsMaterialEntries[idx]) return;
+        if (field === 'stk' || field === 'lfm' || field === 'm2' || field === 'kg') {
+          jsLastMatFocus = { idx: idx, field: field };
+          hideSuggestBarsIn(jsMaterialRows, null);
+        } else if (field === 'name') {
+          jsLastMatFocus.idx = idx;
+          hideSuggestBarsIn(jsMaterialRows, 'material-' + idx);
+          updateSuggestBarLive(jsMaterialRows, 'material', idx, e.target.value);
+        }
+      });
+
+      jsMaterialRows.addEventListener('focusout', () => {
+        setTimeout(() => {
+          const active = document.activeElement;
+          const activeCard = active && active.closest ? active.closest('[data-dict-card]') : null;
+          const keepKey = (activeCard && jsMaterialRows.contains(activeCard)) ? activeCard.getAttribute('data-dict-card') : null;
+          if (!active || !active.getAttribute || active.getAttribute('data-js-mfield') !== 'name') {
+            if (!active || !active.hasAttribute || !active.hasAttribute('data-pick-dict')) {
+              hideSuggestBarsIn(jsMaterialRows, null);
+            }
+          } else {
+            hideSuggestBarsIn(jsMaterialRows, keepKey);
+          }
+        }, 180);
+      });
+
       jsMaterialRows.addEventListener('input', (e) => {
         const field = e.target.getAttribute('data-js-mfield');
         const idx = parseInt(e.target.getAttribute('data-idx'), 10);
@@ -17193,6 +17498,15 @@
       });
 
       jsMaterialRows.addEventListener('click', (e) => {
+        const calcBtn = e.target.closest('[data-js-mcalc]');
+        if (calcBtn) {
+          const unit = calcBtn.getAttribute('data-js-mcalc') || 'm2';
+          const idx = parseInt(calcBtn.getAttribute('data-idx'), 10);
+          if (!isNaN(idx) && jsMaterialEntries[idx]) {
+            openMatCalcModal(idx, unit);
+          }
+          return;
+        }
         const del = e.target.closest('[data-js-mdel]');
         if (!del) return;
         const idx = parseInt(del.getAttribute('data-js-mdel'), 10);
@@ -17626,7 +17940,6 @@
 
         // Bestandsschutz: gespeicherter hourlyRate-Wert bleibt für spätere Lohn-App unberührt
         appData.settings.federalState = 'NI';
-        appData.settings.formHeader = setFormHeader.value.trim();
         appData.settings.employeeName = setEmployeeName.value.trim();
         appData.settings.companyStamp = {
           line1: setStampLine1.value.trim(),
@@ -17754,7 +18067,6 @@
         showToast('DachLog erfolgreich installiert');
       });
 
-      window.addEventListener('online', updateDiagnostics);
       window.addEventListener('offline', updateDiagnostics);
 
       // ============================================================
@@ -18073,11 +18385,25 @@
         });
         outRes.days.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
-        // 4. Regieblätter & Material
+        // 4. Nachweise (Stunden, Material Stk/lfm/m²/kg, Geräte, Entsorgung, Wetter, Besonderheiten, Folgetermin, Aufmaß)
         (appData.jobSheets || []).forEach((j) => {
           const lp = j.projectId ? getProjectById(j.projectId) : null;
-          const mats = (j.materials || []).map((m) => (m.qty || '') + ' ' + (m.unit || '') + ' ' + (m.name || '')).join(' ');
+          const mats = (j.materials || []).map((m) => {
+            const nm = normalizeJobMaterialEntry(m);
+            return [nm.stk ? nm.stk + ' stk' : '', nm.lfm ? nm.lfm + ' lfm' : '', nm.m2 ? nm.m2 + ' m2 m²' : '', nm.kg ? nm.kg + ' kg' : '', nm.name || ''].filter(Boolean).join(' ');
+          }).join(' ');
+          const equipTxt = (j.equipment || []).map((eq) => {
+            const ne = normalizeJobEquipEntry(eq);
+            return [ne.std ? ne.std + ' std' : '', ne.tage ? ne.tage + ' tage' : '', ne.wo ? ne.wo + ' wo' : '', ne.lfm ? ne.lfm + ' lfm' : '', ne.name || ''].filter(Boolean).join(' ');
+          }).join(' ');
+          const dispTxt = (j.disposal || []).map((dp) => {
+            const nd = normalizeJobDisposalEntry(dp);
+            return [nd.m3 ? nd.m3 + ' m3 m³' : '', nd.lfm ? nd.lfm + ' lfm' : '', nd.m2 ? nd.m2 + ' m2 m²' : '', nd.kg ? nd.kg + ' kg' : '', nd.name || ''].filter(Boolean).join(' ');
+          }).join(' ');
+          const amLinesTxt = (j.measureLines || []).map((ln) => (ln.label || '') + ' ' + (ln.value || '')).join(' ');
+          const amSkTxt = (j.measureSketches || []).map((sk) => sk.caption || '').join(' ');
           const team = (j.teamHours || []).map((t) => (t.code || '') + ' ' + (t.note || '')).join(' ');
+          const ampelTxt = j.siteStatus === 'done' ? 'baustelle fertig' : (j.siteStatus === 'followup' ? 'folgetermin nötig' : '');
           const hay = [
             lp ? (lp.projectNumber || '') : '',
             lp ? normalizeProjNumDigits(lp.projectNumber) : '',
@@ -18086,7 +18412,18 @@
             j.number || '',
             j.subject || '',
             j.workText || '',
+            ampelTxt,
+            j.followUpReason || '',
+            j.travelKm || '',
+            j.travelTime || '',
+            Array.isArray(j.weather) ? j.weather.join(' ') : '',
+            j.weatherNote || '',
+            j.specialNotes || '',
             mats,
+            equipTxt,
+            dispTxt,
+            amLinesTxt,
+            amSkTxt,
             team
           ].join(' ');
           if (textMatchesTokens(hay, tokens)) {
@@ -18264,7 +18601,7 @@
         }
 
         if (res.jobSheets.length > 0) {
-          html += '<div class="search-group-head"><span>Baustellenzettel</span><span>' + res.jobSheets.length + '</span></div>';
+          html += '<div class="search-group-head"><span>Nachweise</span><span>' + res.jobSheets.length + '</span></div>';
           html += res.jobSheets.slice(0, 20).map((j) => {
             const lp = j.projectId ? getProjectById(j.projectId) : null;
             const title = (lp ? formatProjLabel(lp, false) : (j.projectName || 'Ohne Baustelle'));
@@ -18498,11 +18835,40 @@
         dayItems.sort((a, b) => String(a.date).localeCompare(String(b.date)));
         dayDates.sort();
 
-        // 2. Regieblätter & gebündeltes Material
+        // 2. Nachweise, gebündeltes Material, Geräte, Entsorgung & integrierte Aufmaße
         const jobSheets = [];
         let totalJobTeamH = 0;
         const matAggMap = {};
         const matAggOrder = [];
+        const equipAggMap = {};
+        const equipAggOrder = [];
+        const dispAggMap = {};
+        const dispAggOrder = [];
+        const integratedMeasures = [];
+
+        function addAggQty(aggMap, aggOrder, name, unit, rawVal) {
+          const key = name.toLowerCase() + '|' + unit.toLowerCase();
+          if (!aggMap[key]) {
+            aggMap[key] = { name: name, unit: unit, qtyNum: 0, hasNum: false, rawList: [] };
+            aggOrder.push(key);
+          }
+          const parsedQ = parseOptionalDecimalDE(rawVal);
+          if (parsedQ !== null) {
+            aggMap[key].qtyNum = round2(aggMap[key].qtyNum + parsedQ);
+            aggMap[key].hasNum = true;
+          } else if (rawVal) {
+            aggMap[key].rawList.push(String(rawVal));
+          }
+        }
+
+        function finalizeAggList(aggMap, aggOrder) {
+          return aggOrder.map((k) => {
+            const x = aggMap[k];
+            let qtyStr = x.hasNum ? formatNumDE(x.qtyNum, x.qtyNum % 1 === 0 ? 0 : 2) : '';
+            if (x.rawList.length > 0) qtyStr = [qtyStr].concat(x.rawList).filter(Boolean).join(' + ');
+            return { name: x.name, unit: x.unit, qty: qtyStr || '—' };
+          });
+        }
 
         (appData.jobSheets || []).forEach((j) => {
           const lp = j.projectId ? getProjectById(j.projectId) : null;
@@ -18524,29 +18890,51 @@
               { u: 'kg',  v: nm.kg }
             ].filter((x) => String(x.v || '').trim() !== '');
             if (pairs.length === 0) pairs.push({ u: '', v: '' });
-            pairs.forEach((pr) => {
-              const key = name.toLowerCase() + '|' + pr.u.toLowerCase();
-              if (!matAggMap[key]) {
-                matAggMap[key] = { name: name, unit: pr.u, qtyNum: 0, hasNum: false, rawList: [] };
-                matAggOrder.push(key);
-              }
-              const parsedQ = parseOptionalDecimalDE(pr.v);
-              if (parsedQ !== null) {
-                matAggMap[key].qtyNum = round2(matAggMap[key].qtyNum + parsedQ);
-                matAggMap[key].hasNum = true;
-              } else if (pr.v) {
-                matAggMap[key].rawList.push(String(pr.v));
-              }
-            });
+            pairs.forEach((pr) => addAggQty(matAggMap, matAggOrder, name, pr.u, pr.v));
           });
+          (j.equipment || []).forEach((rawEq) => {
+            const ne = normalizeJobEquipEntry(rawEq);
+            const name = String(ne.name || '').trim();
+            if (!name) return;
+            const pairs = [
+              { u: 'Std.', v: ne.std },
+              { u: 'Tage', v: ne.tage },
+              { u: 'Wo.',  v: ne.wo },
+              { u: 'lfm',  v: ne.lfm }
+            ].filter((x) => String(x.v || '').trim() !== '');
+            if (pairs.length === 0) pairs.push({ u: '', v: '' });
+            pairs.forEach((pr) => addAggQty(equipAggMap, equipAggOrder, name, pr.u, pr.v));
+          });
+          (j.disposal || []).forEach((rawDp) => {
+            const nd = normalizeJobDisposalEntry(rawDp);
+            const name = String(nd.name || '').trim();
+            if (!name) return;
+            const pairs = [
+              { u: 'm³',  v: nd.m3 },
+              { u: 'lfm', v: nd.lfm },
+              { u: 'm²',  v: nd.m2 },
+              { u: 'kg',  v: nd.kg }
+            ].filter((x) => String(x.v || '').trim() !== '');
+            if (pairs.length === 0) pairs.push({ u: '', v: '' });
+            pairs.forEach((pr) => addAggQty(dispAggMap, dispAggOrder, name, pr.u, pr.v));
+          });
+          const jLines = Array.isArray(j.measureLines)
+            ? j.measureLines.filter((ln) => (ln.label && ln.label.trim()) || (ln.value && ln.value.trim()))
+            : [];
+          const jSketches = Array.isArray(j.measureSketches) ? j.measureSketches : [];
+          if (jLines.length > 0 || jSketches.length > 0) {
+            integratedMeasures.push({
+              date: computeJobSheetDateRange(j.teamHours, j.date).label,
+              lines: jLines,
+              sketchCount: jSketches.length,
+              sketches: jSketches
+            });
+          }
         });
         jobSheets.sort((a, b) => String(a.sheet.date || '').localeCompare(String(b.sheet.date || '')));
-        const materials = matAggOrder.map((k) => {
-          const x = matAggMap[k];
-          let qtyStr = x.hasNum ? formatNumDE(x.qtyNum, x.qtyNum % 1 === 0 ? 0 : 2) : '';
-          if (x.rawList.length > 0) qtyStr = [qtyStr].concat(x.rawList).filter(Boolean).join(' + ');
-          return { name: x.name, unit: x.unit, qty: qtyStr || '—' };
-        });
+        const materials = finalizeAggList(matAggMap, matAggOrder);
+        const equipment = finalizeAggList(equipAggMap, equipAggOrder);
+        const disposal = finalizeAggList(dispAggMap, dispAggOrder);
 
         // 3. Aufmaße
         const measures = [];
@@ -18627,6 +19015,9 @@
           jobSheets: jobSheets,
           totalJobTeamH: totalJobTeamH,
           materials: materials,
+          equipment: equipment,
+          disposal: disposal,
+          integratedMeasures: integratedMeasures,
           measures: measures,
           measureTotals: {
             grossArea: grossArea,
@@ -18692,7 +19083,7 @@
           '<div class="sum-kpi-grid">' +
             '<div class="sum-kpi"><span>Arbeitszeit (' + m.dayItems.length + ' Tage)</span><strong class="is-copper discreet-val" data-real="' + escHtml(workReal) + '">' + (uiState.discreet ? '•••' : escHtml(workReal)) + '</strong></div>' +
             '<div class="sum-kpi"><span>Fahrtzeit gesamt</span><strong class="discreet-val" data-real="' + escHtml(travelReal) + '">' + (uiState.discreet ? '•••' : escHtml(travelReal)) + '</strong></div>' +
-            '<div class="sum-kpi"><span>Baustellenzettel (' + m.jobSheets.length + ')</span><strong class="discreet-val" data-real="' + escHtml(jobTeamReal) + '">' + (uiState.discreet ? '•••' : escHtml(jobTeamReal)) + '</strong></div>' +
+            '<div class="sum-kpi"><span>Nachweise (' + m.jobSheets.length + ')</span><strong class="discreet-val" data-real="' + escHtml(jobTeamReal) + '">' + (uiState.discreet ? '•••' : escHtml(jobTeamReal)) + '</strong></div>' +
             '<div class="sum-kpi"><span>' + escHtml(amKpiLabel) + '</span><strong class="is-copper">' + escHtml(amKpiVal) + '</strong></div>' +
           '</div>';
 
@@ -18726,21 +19117,27 @@
         }
         html += '</div>';
 
-        html += '<div class="card"><div class="card-head"><h3 class="card-title">Baustellenzettel &amp; Material</h3><span class="stage-tag">' + m.jobSheets.length + ' Zettel</span></div>';
+        html += '<div class="card"><div class="card-head"><h3 class="card-title">Nachweise, Material, Geräte &amp; Entsorgung</h3><span class="stage-tag">' + m.jobSheets.length + ' Nachweis' + (m.jobSheets.length === 1 ? '' : 'e') + '</span></div>';
         if (m.jobSheets.length === 0) {
-          html += '<p class="muted">Keine Baustellenzettel vorhanden.</p>';
+          html += '<p class="muted">Keine Nachweise vorhanden.</p>';
         } else {
           html += m.jobSheets.map((item) => {
             const j = item.sheet;
             const rng = computeJobSheetDateRange(j.teamHours, j.date);
             const hrs = computeJobHoursBreakdown(j.teamHours);
             const tReal = formatNumDE(hrs.total, 1) + ' h' + (hrs.extra > 0 ? (' (' + formatNumDE(hrs.extra, 1) + ' h Zusatz)') : '');
+            const ampelHtml = j.siteStatus === 'done'
+              ? '<div class="task-meta" style="color:var(--ok); font-weight:700; margin-top:2px;">✓ Baustelle fertig</div>'
+              : (j.siteStatus === 'followup'
+                ? '<div class="task-meta" style="color:var(--err); font-weight:700; margin-top:2px;">✕ Folgetermin nötig' + (j.followUpReason ? (': ' + escHtml(j.followUpReason)) : '') + '</div>'
+                : '');
             return (
               '<div class="sum-list-row">' +
                 '<div style="display:flex; justify-content:space-between; gap:8px;">' +
-                  '<strong>' + escHtml(rng.label) + ' · Baustellenzettel</strong>' +
+                  '<strong>' + escHtml(rng.label) + ' · Nachweis</strong>' +
                   '<span class="discreet-val" style="font-weight:800;" data-real="' + escHtml(tReal) + '">' + (uiState.discreet ? '•••' : escHtml(tReal)) + '</span>' +
                 '</div>' +
+                ampelHtml +
                 (j.workText ? '<div class="task-meta" style="margin-top:3px;">' + escHtml(j.workText) + '</div>' : '') +
               '</div>'
             );
@@ -18751,16 +19148,49 @@
           html += m.materials.map((mat) => (
             '<div class="sum-list-row" style="display:flex; justify-content:space-between; gap:8px;">' +
               '<span>' + escHtml(mat.name) + '</span>' +
-              '<strong>' + escHtml(mat.qty + ' ' + mat.unit) + '</strong>' +
+              '<strong>' + escHtml((mat.qty + ' ' + mat.unit).trim()) + '</strong>' +
+            '</div>'
+          )).join('');
+        }
+        if (m.equipment && m.equipment.length > 0) {
+          html += '<div class="divider"></div><div class="field-label">Geräte, Kran &amp; Gerüst (' + m.equipment.length + ' Pos.)</div>';
+          html += m.equipment.map((eq) => (
+            '<div class="sum-list-row" style="display:flex; justify-content:space-between; gap:8px;">' +
+              '<span>' + escHtml(eq.name) + '</span>' +
+              '<strong>' + escHtml((eq.qty + ' ' + eq.unit).trim()) + '</strong>' +
+            '</div>'
+          )).join('');
+        }
+        if (m.disposal && m.disposal.length > 0) {
+          html += '<div class="divider"></div><div class="field-label">Entsorgung (' + m.disposal.length + ' Pos.)</div>';
+          html += m.disposal.map((dp) => (
+            '<div class="sum-list-row" style="display:flex; justify-content:space-between; gap:8px;">' +
+              '<span>' + escHtml(dp.name) + '</span>' +
+              '<strong>' + escHtml((dp.qty + ' ' + dp.unit).trim()) + '</strong>' +
             '</div>'
           )).join('');
         }
         html += '</div>';
 
-        html += '<div class="card"><div class="card-head"><h3 class="card-title">Aufmaße</h3><span class="stage-tag is-info">' + m.measures.length + ' Blätter</span></div>';
-        if (m.measures.length === 0) {
+        const totalAufmassCnt = m.measures.length + (m.integratedMeasures ? m.integratedMeasures.length : 0);
+        html += '<div class="card"><div class="card-head"><h3 class="card-title">Aufmaße &amp; Skizzen</h3><span class="stage-tag is-info">' + totalAufmassCnt + ' Einträge</span></div>';
+        if (totalAufmassCnt === 0) {
           html += '<p class="muted">Keine Aufmaße vorhanden.</p>';
         } else {
+          if (m.integratedMeasures && m.integratedMeasures.length > 0) {
+            html += m.integratedMeasures.map((im) => {
+              const parts = [];
+              if (im.lines.length > 0) parts.push(im.lines.length + (im.lines.length === 1 ? ' Maßzeile' : ' Maßzeilen'));
+              if (im.sketchCount > 0) parts.push(im.sketchCount + (im.sketchCount === 1 ? ' Skizze' : ' Skizzen'));
+              const linesHtml = im.lines.slice(0, 6).map((ln) => '<div class="task-meta">• ' + escHtml([ln.label, ln.value].filter(Boolean).join(': ')) + '</div>').join('');
+              return (
+                '<div class="sum-list-row">' +
+                  '<strong>' + escHtml(im.date) + ' · Nachweis-Aufmaß (' + escHtml(parts.join(' · ')) + ')</strong>' +
+                  linesHtml +
+                '</div>'
+              );
+            }).join('');
+          }
           html += m.measures.map((item) => {
             const ms = item.measure;
             return (
@@ -18997,16 +19427,19 @@
         }
         y += 18;
 
-        drawSumSection('2. BAUSTELLENZETTEL & MATERIAL');
+        drawSumSection('2. NACHWEISE, MATERIAL, GERÄTE & ENTSORGUNG');
         if (m.jobSheets.length === 0) {
-          drawWrappedBlock('Keine Baustellenzettel vorhanden.');
+          drawWrappedBlock('Keine Nachweise vorhanden.');
         } else {
-          drawKeyValLine('Baustellenzettel gesamt (' + m.jobSheets.length + ' Stück)', formatNumDE(m.totalJobTeamH, 2) + ' h', true);
+          drawKeyValLine('Nachweise gesamt (' + m.jobSheets.length + ' Stück)', formatNumDE(m.totalJobTeamH, 2) + ' h', true);
           m.jobSheets.forEach((item) => {
             const j = item.sheet;
             const rng = computeJobSheetDateRange(j.teamHours, j.date);
             const hrs = computeJobHoursBreakdown(j.teamHours);
-            const head = rng.label + ' · Baustellenzettel';
+            const ampelTag = j.siteStatus === 'done'
+              ? ' [Baustelle fertig]'
+              : (j.siteStatus === 'followup' ? (' [Folgetermin nötig' + (j.followUpReason ? (': ' + j.followUpReason) : '') + ']') : '');
+            const head = rng.label + ' · Nachweis' + ampelTag;
             const rLbl = formatNumDE(hrs.total, 2) + ' h' + (hrs.extra > 0 ? (' (Zusatz ' + formatNumDE(hrs.extra, 2) + ' h)') : '');
             drawKeyValLine(head, rLbl, false);
             if (j.workText) drawWrappedBlock('Arbeiten: ' + j.workText);
@@ -19021,15 +19454,54 @@
           ctx.fillText('Gebündeltes Material:', mL + 10, y + 22);
           y += 32;
           m.materials.forEach((mat) => {
-            drawKeyValLine(mat.name, mat.qty + ' ' + mat.unit, false);
+            drawKeyValLine(mat.name, (mat.qty + ' ' + mat.unit).trim(), false);
+          });
+        }
+        if (m.equipment && m.equipment.length > 0) {
+          y += 10;
+          ensureSumSpace(36);
+          ctx.fillStyle = '#111111';
+          ctx.font = '700 21px ' + sans;
+          ctx.textAlign = 'left';
+          ctx.fillText('Geräte, Kran & Gerüst:', mL + 10, y + 22);
+          y += 32;
+          m.equipment.forEach((eq) => {
+            drawKeyValLine(eq.name, (eq.qty + ' ' + eq.unit).trim(), false);
+          });
+        }
+        if (m.disposal && m.disposal.length > 0) {
+          y += 10;
+          ensureSumSpace(36);
+          ctx.fillStyle = '#111111';
+          ctx.font = '700 21px ' + sans;
+          ctx.textAlign = 'left';
+          ctx.fillText('Entsorgung:', mL + 10, y + 22);
+          y += 32;
+          m.disposal.forEach((dp) => {
+            drawKeyValLine(dp.name, (dp.qty + ' ' + dp.unit).trim(), false);
           });
         }
         y += 18;
 
-        drawSumSection('3. AUFMASSE');
-        if (m.measures.length === 0) {
+        drawSumSection('3. AUFMASSE & SKIZZEN');
+        const hasIntMeasures = Boolean(m.integratedMeasures && m.integratedMeasures.length > 0);
+        if (m.measures.length === 0 && !hasIntMeasures) {
           drawWrappedBlock('Keine Aufmaße vorhanden.');
         } else {
+          if (hasIntMeasures) {
+            m.integratedMeasures.forEach((im) => {
+              const infoParts = [];
+              if (im.lines.length > 0) infoParts.push(im.lines.length + ' Maßzeilen');
+              if (im.sketchCount > 0) infoParts.push(im.sketchCount + ' Skizze(n)');
+              drawKeyValLine(im.date + ' · Nachweis-Aufmaß', infoParts.join(' · '), true);
+              im.lines.slice(0, 14).forEach((ln) => {
+                drawKeyValLine('  ' + (ln.label || '—'), ln.value || '', false);
+              });
+              (im.sketches || []).forEach((sk, si) => {
+                drawWrappedBlock('  Handskizze #' + (si + 1) + (sk.caption ? (': ' + sk.caption) : ''));
+              });
+            });
+          }
           m.measures.forEach((item) => {
             const ms = item.measure;
             const head = formatDateDE(ms.date) + (ms.title ? (' · ' + ms.title) : '');
@@ -19234,58 +19706,6 @@
               '</button>'
             );
           }).join('') +
-          '</div>'
-        );
-      }
-
-      function buildDetailHistoryCardHtml(projId, totals) {
-        const rows = getProjectHistoryEntries(projId);
-        const dayCount = rows.length;
-        const sumReal = formatNumDE(totals.work, 1) + ' h';
-        let bodyHtml = '';
-
-        if (detailHistoryOpen) {
-          if (dayCount === 0) {
-            bodyHtml = '<p class="muted" style="margin-top:10px;">Noch keine Einsatztage auf diese Baustelle gebucht.</p>';
-          } else {
-            bodyHtml =
-              '<div class="hist-list">' +
-              rows.map((r) => {
-                const dObj = parseIsoDate(r.date);
-                const dateLbl = DAY_SHORT[dObj.getDay()] + ', ' + formatDateDE(r.date);
-                const wReal = formatNumDE(r.workHours, 2) + ' h';
-                const tReal = r.travelMinutes > 0 ? formatTravelPlusF(r.travelMinutes) : '';
-                const taskDisplay = r.taskText || 'Ohne Tätigkeitsangabe';
-                return (
-                  '<button class="hist-row" type="button" data-hist-day="' + escHtml(r.date) + '">' +
-                    '<div style="min-width:0; flex:1 1 auto;">' +
-                      '<div class="hist-date">' + escHtml(dateLbl) + '</div>' +
-                      '<div class="hist-task">' + escHtml(taskDisplay) + '</div>' +
-                    '</div>' +
-                    '<div class="hist-hrs">' +
-                      '<span class="discreet-val" data-real="' + escHtml(wReal) + '">' + (uiState.discreet ? '•••' : escHtml(wReal)) + '</span>' +
-                      (tReal ? ('<span class="hist-trv discreet-val" data-real="' + escHtml(tReal) + '">' + (uiState.discreet ? '••' : escHtml(tReal)) + '</span>') : '') +
-                    '</div>' +
-                  '</button>'
-                );
-              }).join('') +
-              '</div>';
-          }
-        }
-
-        return (
-          '<div class="card">' +
-            '<button class="collapse-head-btn" id="btnToggleDetailHistory" type="button" aria-expanded="' + (detailHistoryOpen ? 'true' : 'false') + '">' +
-              '<div style="min-width:0;">' +
-                '<h3 class="card-title">📅 Einsatz-Verlauf (' + dayCount + (dayCount === 1 ? ' Tag' : ' Tage') + ')</h3>' +
-                '<div class="brand-sub">' + (dayCount > 0 ? 'Tippen zum Aufklappen · Zeile = Tag bearbeiten' : 'Noch keine gebuchten Tage') + '</div>' +
-              '</div>' +
-              '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
-                '<span class="stage-tag is-copper discreet-val" data-real="' + escHtml(sumReal) + '">' + (uiState.discreet ? '•••' : escHtml(sumReal)) + '</span>' +
-                '<span style="font-size:15px; font-weight:900; color:var(--text-muted);">' + (detailHistoryOpen ? '▴' : '▾') + '</span>' +
-              '</div>' +
-            '</button>' +
-            bodyHtml +
           '</div>'
         );
       }
@@ -20661,10 +21081,13 @@
             : '';
 
           return (
-            '<div class="yd-item-card' + (isRep ? ' is-reported' : '') + '">' +
+            '<div class="yd-item-card' + (isRep ? ' is-reported' : '') + '" data-lp-kind="yard" data-lp-id="' + escHtml(r.id) + '">' +
               '<div class="yd-item-head">' +
                 '<span class="stage-tag ' + cat.tagClass + '">' + cat.icon + ' ' + escHtml(cat.label) + '</span>' +
-                statusHtml +
+                '<div style="display:flex; align-items:center; gap:6px;">' +
+                  statusHtml +
+                  '<button class="lp-more-btn" type="button" aria-label="Menü" data-lp-trigger="1" data-lp-kind="yard" data-lp-id="' + escHtml(r.id) + '">⋮</button>' +
+                '</div>' +
               '</div>' +
               '<div class="task-meta" style="margin-bottom: 6px;">Erfasst: ' + escHtml(dateLbl) + '</div>' +
               '<div class="yd-item-text">' + escHtml(r.text || '') + '</div>' +
@@ -21314,11 +21737,13 @@
           if (pos >= 0) jsWeatherSelected.splice(pos, 1);
           else jsWeatherSelected.push(w);
           syncJsWeatherUI();
+          updateJsExtraSecBadge();
         });
       }
 
       if (btnJsAddEquip) {
         btnJsAddEquip.addEventListener('click', () => {
+          setJsSectionOpen('equip', true);
           jsEquipEntries.push({ id: makeId('jeq'), std: '', tage: '', wo: '', lfm: '', name: '' });
           renderJsEquipRows();
           const newIdx = jsEquipEntries.length - 1;
@@ -21328,6 +21753,24 @@
       }
 
       if (jsEquipRows) {
+        jsEquipRows.addEventListener('focusin', (e) => {
+          const field = e.target.getAttribute('data-js-efield');
+          const idx = parseInt(e.target.getAttribute('data-idx'), 10);
+          if (field === 'name' && !isNaN(idx) && jsEquipEntries[idx]) {
+            hideSuggestBarsIn(jsEquipRows, 'equipment-' + idx);
+            updateSuggestBarLive(jsEquipRows, 'equipment', idx, e.target.value);
+          } else {
+            hideSuggestBarsIn(jsEquipRows, null);
+          }
+        });
+        jsEquipRows.addEventListener('focusout', () => {
+          setTimeout(() => {
+            const active = document.activeElement;
+            if (!active || !active.getAttribute || (active.getAttribute('data-js-efield') !== 'name' && !active.hasAttribute('data-pick-dict'))) {
+              hideSuggestBarsIn(jsEquipRows, null);
+            }
+          }, 180);
+        });
         jsEquipRows.addEventListener('input', (e) => {
           const field = e.target.getAttribute('data-js-efield');
           const idx = parseInt(e.target.getAttribute('data-idx'), 10);
@@ -21346,6 +21789,7 @@
 
       if (btnJsAddDisposal) {
         btnJsAddDisposal.addEventListener('click', () => {
+          setJsSectionOpen('equip', true);
           jsDisposalEntries.push({ id: makeId('jdp'), m3: '', lfm: '', m2: '', kg: '', name: '' });
           renderJsDisposalRows();
           const newIdx = jsDisposalEntries.length - 1;
@@ -21355,6 +21799,24 @@
       }
 
       if (jsDisposalRows) {
+        jsDisposalRows.addEventListener('focusin', (e) => {
+          const field = e.target.getAttribute('data-js-dfield');
+          const idx = parseInt(e.target.getAttribute('data-idx'), 10);
+          if (field === 'name' && !isNaN(idx) && jsDisposalEntries[idx]) {
+            hideSuggestBarsIn(jsDisposalRows, 'disposal-' + idx);
+            updateSuggestBarLive(jsDisposalRows, 'disposal', idx, e.target.value);
+          } else {
+            hideSuggestBarsIn(jsDisposalRows, null);
+          }
+        });
+        jsDisposalRows.addEventListener('focusout', () => {
+          setTimeout(() => {
+            const active = document.activeElement;
+            if (!active || !active.getAttribute || (active.getAttribute('data-js-dfield') !== 'name' && !active.hasAttribute('data-pick-dict'))) {
+              hideSuggestBarsIn(jsDisposalRows, null);
+            }
+          }, 180);
+        });
         jsDisposalRows.addEventListener('input', (e) => {
           const field = e.target.getAttribute('data-js-dfield');
           const idx = parseInt(e.target.getAttribute('data-idx'), 10);
@@ -21455,116 +21917,369 @@
         });
       }
 
-      function openJsOverviewModal() {
-        const rec = collectJobSheetFromEditor();
-        let html = '';
+      // ============================================================
+      // v1.8 MODUL A: BAUSTELLEN-TASCHENRECHNER (MATERIAL-MENGEN)
+      // ============================================================
+      const MC_UNIT_LABELS = { stk: 'Stk', lfm: 'lfm', m2: 'm²', kg: 'kg' };
+      let mcTargetIdx = -1;
+      let mcTargetUnit = 'm2';
+      let mcTokens = [];
+      let mcCurrentNum = '';
+      let mcLastExprText = '';
+      let mcJustEvaluated = false;
 
-        html += '<div class="search-group-head"><span>Kopf &amp; Info</span></div>';
-        const ampelTxt = rec.siteStatus === 'done' ? '✓ Baustelle fertig' : (rec.siteStatus === 'followup' ? '✕ Folgetermin nötig' : 'Offen');
-        html += '<button class="ov-row" type="button" data-ov-tab="head"><span class="ov-row-left">Baustelle: ' + escHtml(rec.projectName || '—') + (rec.place ? (' (' + escHtml(rec.place) + ')') : '') + '</span><span class="ov-row-right">' + escHtml(ampelTxt) + '</span></button>';
-        if (rec.workText) {
-          html += '<button class="ov-row" type="button" data-ov-tab="head"><span class="ov-row-left">' + escHtml(rec.workText.replace(/\s+/g, ' ')) + '</span><span class="ov-row-right">Arbeiten</span></button>';
-        }
-        if (rec.travelKm || rec.travelTime) {
-          html += '<button class="ov-row" type="button" data-ov-tab="head"><span class="ov-row-left">Anfahrt: ' + escHtml([rec.travelKm ? rec.travelKm + ' km' : '', rec.travelTime].filter(Boolean).join(' · ')) + '</span><span class="ov-row-right">Anfahrt</span></button>';
-        }
-        if (rec.weather.length > 0 || rec.weatherNote) {
-          html += '<button class="ov-row" type="button" data-ov-tab="head"><span class="ov-row-left">Wetter: ' + escHtml([rec.weather.join(', '), rec.weatherNote].filter(Boolean).join(' · ')) + '</span><span class="ov-row-right">Wetter</span></button>';
-        }
-        if (rec.specialNotes) {
-          html += '<button class="ov-row" type="button" data-ov-tab="head"><span class="ov-row-left">Besonderh.: ' + escHtml(rec.specialNotes) + '</span><span class="ov-row-right">Notiz</span></button>';
-        }
+      function formatMcOp(op) {
+        if (op === '*') return '×';
+        if (op === '/') return '÷';
+        if (op === '-') return '−';
+        return '+';
+      }
 
-        html += '<div class="search-group-head"><span>Stunden</span><span>' + rec.teamHours.length + '</span></div>';
-        if (rec.teamHours.length === 0) {
-          html += '<button class="ov-row" type="button" data-ov-tab="hours"><span class="ov-row-left" style="color:var(--text-muted);">Noch keine Stunden eingetragen</span><span class="ov-row-right">+ Neu</span></button>';
-        } else {
-          rec.teamHours.forEach((t) => {
-            html += '<button class="ov-row" type="button" data-ov-tab="hours"><span class="ov-row-left">' + escHtml(formatDateDE(t.date).slice(0, 6) + ' · ' + (t.code || '—') + (t.note ? (': ' + t.note) : '')) + '</span><span class="ov-row-right">' + escHtml(formatNumDE(t.hours, 1) + ' h' + (t.isExtra ? ' (Zus.)' : '')) + '</span></button>';
-          });
+      function evalCalcTokens(tokens) {
+        if (!tokens || tokens.length === 0) return null;
+        const arr = tokens.slice();
+        while (arr.length > 0 && ['+', '-', '*', '/'].indexOf(arr[arr.length - 1]) >= 0) {
+          arr.pop();
         }
-
-        html += '<div class="search-group-head"><span>Material</span><span>' + rec.materials.length + '</span></div>';
-        if (rec.materials.length === 0) {
-          html += '<button class="ov-row" type="button" data-ov-tab="mat"><span class="ov-row-left" style="color:var(--text-muted);">Kein Material eingetragen</span><span class="ov-row-right">+ Neu</span></button>';
-        } else {
-          rec.materials.forEach((m) => {
-            const qty = [m.stk ? m.stk + ' Stk' : '', m.lfm ? m.lfm + ' lfm' : '', m.m2 ? m.m2 + ' m²' : '', m.kg ? m.kg + ' kg' : ''].filter(Boolean).join(', ');
-            html += '<button class="ov-row" type="button" data-ov-tab="mat"><span class="ov-row-left">' + escHtml(m.name || 'Material') + '</span><span class="ov-row-right">' + escHtml(qty || '—') + '</span></button>';
-          });
-        }
-
-        const eqCnt = rec.equipment.length + rec.disposal.length;
-        html += '<div class="search-group-head"><span>Geräte &amp; Entsorgung</span><span>' + eqCnt + '</span></div>';
-        if (eqCnt === 0) {
-          html += '<button class="ov-row" type="button" data-ov-tab="equip"><span class="ov-row-left" style="color:var(--text-muted);">Keine Geräte oder Entsorgung</span><span class="ov-row-right">+ Neu</span></button>';
-        } else {
-          rec.equipment.forEach((eq) => {
-            const qty = [eq.std ? eq.std + ' Std' : '', eq.tage ? eq.tage + ' T' : '', eq.wo ? eq.wo + ' Wo' : '', eq.lfm ? eq.lfm + ' lfm' : ''].filter(Boolean).join(', ');
-            html += '<button class="ov-row" type="button" data-ov-tab="equip"><span class="ov-row-left">🛠 ' + escHtml(eq.name || 'Gerät') + '</span><span class="ov-row-right">' + escHtml(qty || '—') + '</span></button>';
-          });
-          rec.disposal.forEach((dp) => {
-            const qty = [dp.m3 ? dp.m3 + ' m³' : '', dp.lfm ? dp.lfm + ' lfm' : '', dp.m2 ? dp.m2 + ' m²' : '', dp.kg ? dp.kg + ' kg' : ''].filter(Boolean).join(', ');
-            html += '<button class="ov-row" type="button" data-ov-tab="equip"><span class="ov-row-left">♻️ ' + escHtml(dp.name || 'Entsorgung') + '</span><span class="ov-row-right">' + escHtml(qty || '—') + '</span></button>';
-          });
-        }
-
-        const msCnt = rec.measureLines.length + rec.measureSketches.length;
-        html += '<div class="search-group-head"><span>Aufmaß &amp; Skizzen</span><span>' + msCnt + '</span></div>';
-        if (msCnt === 0) {
-          html += '<button class="ov-row" type="button" data-ov-tab="measure"><span class="ov-row-left" style="color:var(--text-muted);">Kein Aufmaß eingetragen</span><span class="ov-row-right">+ Neu</span></button>';
-        } else {
-          rec.measureLines.forEach((ln) => {
-            html += '<button class="ov-row" type="button" data-ov-tab="measure"><span class="ov-row-left">📐 ' + escHtml(ln.label || 'Maßzeile') + '</span><span class="ov-row-right">' + escHtml(ln.value || '—') + '</span></button>';
-          });
-          if (rec.measureSketches.length > 0) {
-            html += '<button class="ov-row" type="button" data-ov-tab="measure"><span class="ov-row-left">📷 Handskizzen / Zeichnungen</span><span class="ov-row-right">' + rec.measureSketches.length + ' Bild(er)</span></button>';
+        if (arr.length === 0) return null;
+        const nums = [];
+        const ops = [];
+        for (let i = 0; i < arr.length; i++) {
+          if (i % 2 === 0) {
+            const v = parseOptionalDecimalDE(arr[i]);
+            if (v === null) return null;
+            nums.push(v);
+          } else {
+            ops.push(arr[i]);
           }
         }
+        if (nums.length !== ops.length + 1) return null;
+        const rNums = [nums[0]];
+        const rOps = [];
+        for (let i = 0; i < ops.length; i++) {
+          const op = ops[i];
+          const nxt = nums[i + 1];
+          if (op === '*') {
+            rNums[rNums.length - 1] = rNums[rNums.length - 1] * nxt;
+          } else if (op === '/') {
+            if (Math.abs(nxt) < 1e-12) return { error: 'Division durch 0' };
+            rNums[rNums.length - 1] = rNums[rNums.length - 1] / nxt;
+          } else {
+            rOps.push(op);
+            rNums.push(nxt);
+          }
+        }
+        let res = rNums[0];
+        for (let i = 0; i < rOps.length; i++) {
+          if (rOps[i] === '+') res += rNums[i + 1];
+          else res -= rNums[i + 1];
+        }
+        if (!isFinite(res)) return { error: 'Ungültig' };
+        return { value: round2(res), hasOp: ops.length > 0 };
+      }
 
-        jsOverviewBody.innerHTML = html;
-        jsOverviewModal.classList.remove('hidden');
+      function buildMcTokenString(tokens, curNum) {
+        const list = tokens.slice();
+        if (curNum) list.push(curNum);
+        return list.map((t) => (['+', '-', '*', '/'].indexOf(t) >= 0 ? formatMcOp(t) : t)).join(' ');
+      }
+
+      function updateMcDisplay() {
+        const allTokens = mcTokens.slice();
+        if (mcCurrentNum) allTokens.push(mcCurrentNum);
+        const exprStr = buildMcTokenString(mcTokens, mcCurrentNum);
+        const ev = evalCalcTokens(allTokens);
+
+        if (mcJustEvaluated && mcLastExprText) {
+          mcExprLine.textContent = mcLastExprText;
+        } else if (ev && !ev.error && ev.hasOp) {
+          mcExprLine.textContent = exprStr + ' = ' + formatInputDE(ev.value);
+        } else {
+          mcExprLine.textContent = exprStr || ' ';
+        }
+
+        if (ev && ev.error) {
+          mcResultDisplay.textContent = ev.error;
+        } else if (mcJustEvaluated && mcCurrentNum) {
+          mcResultDisplay.textContent = mcCurrentNum;
+        } else if (ev && ev.hasOp) {
+          mcResultDisplay.textContent = formatInputDE(ev.value);
+        } else if (mcCurrentNum) {
+          mcResultDisplay.textContent = mcCurrentNum;
+        } else if (ev) {
+          mcResultDisplay.textContent = formatInputDE(ev.value);
+        } else {
+          mcResultDisplay.textContent = '0';
+        }
+
+        if (mcFormulaHint) {
+          const cleanExpr = mcJustEvaluated
+            ? mcLastExprText.split('=')[0].trim()
+            : (ev && !ev.error && ev.hasOp ? exprStr : '');
+          mcFormulaHint.textContent = cleanExpr
+            ? ('Hängt „(' + cleanExpr + ')“ an die Material-Bezeichnung an.')
+            : 'Hängt z. B. „(0,7 × 1,5)“ in Klammern an.';
+        }
+      }
+
+      function syncMcTargetHeader() {
+        const uLabel = MC_UNIT_LABELS[mcTargetUnit] || 'm²';
+        if (mcUnitBar) {
+          Array.from(mcUnitBar.querySelectorAll('[data-mc-unit]')).forEach((b) => {
+            b.classList.toggle('is-active', b.getAttribute('data-mc-unit') === mcTargetUnit);
+          });
+        }
+        if (mcTargetIdx >= 0 && jsMaterialEntries[mcTargetIdx]) {
+          const rowName = jsMaterialEntries[mcTargetIdx].name ? (' · ' + jsMaterialEntries[mcTargetIdx].name) : '';
+          mcTargetSub.textContent = 'Zeile ' + (mcTargetIdx + 1) + ' (' + uLabel + ')' + rowName;
+        } else {
+          mcTargetSub.textContent = 'Neue Material-Zeile (' + uLabel + ')';
+        }
+      }
+
+      function openMatCalcModal(rowIdx, unitKey) {
+        if (typeof rowIdx === 'number' && rowIdx >= 0 && jsMaterialEntries[rowIdx]) {
+          mcTargetIdx = rowIdx;
+        } else if (jsLastMatFocus.idx >= 0 && jsMaterialEntries[jsLastMatFocus.idx]) {
+          mcTargetIdx = jsLastMatFocus.idx;
+        } else if (jsMaterialEntries.length > 0) {
+          mcTargetIdx = jsMaterialEntries.length - 1;
+        } else {
+          mcTargetIdx = -1;
+        }
+        mcTargetUnit = MC_UNIT_LABELS[unitKey] ? unitKey : (MC_UNIT_LABELS[jsLastMatFocus.field] ? jsLastMatFocus.field : 'm2');
+        mcTokens = [];
+        mcCurrentNum = '';
+        mcLastExprText = '';
+        mcJustEvaluated = false;
+
+        if (mcTargetIdx >= 0 && jsMaterialEntries[mcTargetIdx]) {
+          const existingVal = String(jsMaterialEntries[mcTargetIdx][mcTargetUnit] || '').trim();
+          const parsed = parseOptionalDecimalDE(existingVal);
+          if (parsed !== null && parsed !== 0) {
+            mcCurrentNum = formatInputDE(parsed);
+          }
+        }
+        syncMcTargetHeader();
+        updateMcDisplay();
+        matCalcModal.classList.remove('hidden');
         onModalOpened();
       }
 
-      function closeJsOverviewModal() {
-        jsOverviewModal.classList.add('hidden');
+      function closeMatCalcModal() {
+        matCalcModal.classList.add('hidden');
         onModalClosed();
       }
 
-      if (btnJsOpenOverview) btnJsOpenOverview.addEventListener('click', openJsOverviewModal);
-      if (btnCloseJsOverview) btnCloseJsOverview.addEventListener('click', closeJsOverviewModal);
-      if (jsOverviewModal) {
-        jsOverviewModal.addEventListener('click', (e) => {
-          if (e.target === jsOverviewModal) { closeJsOverviewModal(); return; }
-          const row = e.target.closest('[data-ov-tab]');
-          if (row) {
-            const tab = row.getAttribute('data-ov-tab');
-            closeJsOverviewModal();
-            setJsActiveTab(tab);
+      function handleMcKey(key) {
+        const isOp = ['+', '-', '*', '/'].indexOf(key) >= 0;
+        if (key === 'C') {
+          mcTokens = [];
+          mcCurrentNum = '';
+          mcLastExprText = '';
+          mcJustEvaluated = false;
+          updateMcDisplay();
+          return;
+        }
+        if (key === 'back') {
+          if (mcJustEvaluated) {
+            mcJustEvaluated = false;
+            mcLastExprText = '';
           }
+          if (mcCurrentNum.length > 0) {
+            mcCurrentNum = mcCurrentNum.slice(0, -1);
+          } else if (mcTokens.length > 0) {
+            const last = mcTokens.pop();
+            if (['+', '-', '*', '/'].indexOf(last) < 0) {
+              mcCurrentNum = last.slice(0, -1);
+            }
+          }
+          updateMcDisplay();
+          return;
+        }
+        if (key === '=') {
+          const allTokens = mcTokens.slice();
+          if (mcCurrentNum) allTokens.push(mcCurrentNum);
+          const ev = evalCalcTokens(allTokens);
+          if (!ev) return;
+          if (ev.error) {
+            showToast(ev.error);
+            return;
+          }
+          const exprStr = buildMcTokenString(mcTokens, mcCurrentNum);
+          const resStr = formatInputDE(ev.value);
+          mcLastExprText = ev.hasOp ? (exprStr + ' = ' + resStr) : '';
+          mcTokens = [];
+          mcCurrentNum = resStr;
+          mcJustEvaluated = true;
+          updateMcDisplay();
+          return;
+        }
+        if (isOp) {
+          mcJustEvaluated = false;
+          mcLastExprText = '';
+          if (mcCurrentNum) {
+            mcTokens.push(mcCurrentNum);
+            mcCurrentNum = '';
+            mcTokens.push(key);
+          } else if (mcTokens.length > 0) {
+            if (['+', '-', '*', '/'].indexOf(mcTokens[mcTokens.length - 1]) >= 0) {
+              mcTokens[mcTokens.length - 1] = key;
+            } else {
+              mcTokens.push(key);
+            }
+          } else if (key === '-') {
+            mcCurrentNum = '-';
+          }
+          updateMcDisplay();
+          return;
+        }
+        if (mcJustEvaluated) {
+          mcTokens = [];
+          mcCurrentNum = '';
+          mcLastExprText = '';
+          mcJustEvaluated = false;
+        }
+        if (key === ',') {
+          if (mcCurrentNum.indexOf(',') >= 0) return;
+          mcCurrentNum = (!mcCurrentNum || mcCurrentNum === '-') ? (mcCurrentNum + '0,') : (mcCurrentNum + ',');
+        } else {
+          if (mcCurrentNum === '0' && (key === '0' || key === '00')) return;
+          if (mcCurrentNum === '0') mcCurrentNum = (key === '00') ? '0' : key;
+          else mcCurrentNum += key;
+        }
+        updateMcDisplay();
+      }
+
+      if (btnJsOpenMatCalc) {
+        btnJsOpenMatCalc.addEventListener('click', () => {
+          openMatCalcModal(jsLastMatFocus.idx, jsLastMatFocus.field);
+        });
+      }
+      if (btnCloseMatCalc) btnCloseMatCalc.addEventListener('click', closeMatCalcModal);
+      if (matCalcModal) {
+        matCalcModal.addEventListener('click', (e) => {
+          if (e.target === matCalcModal) closeMatCalcModal();
+        });
+      }
+      if (mcUnitBar) {
+        mcUnitBar.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-mc-unit]');
+          if (!b) return;
+          mcTargetUnit = b.getAttribute('data-mc-unit') || 'm2';
+          jsLastMatFocus.field = mcTargetUnit;
+          syncMcTargetHeader();
+        });
+      }
+      if (mcKeypad) {
+        mcKeypad.addEventListener('click', (e) => {
+          const k = e.target.closest('[data-mc]');
+          if (!k) return;
+          handleMcKey(k.getAttribute('data-mc'));
+        });
+      }
+      if (btnMcApply) {
+        btnMcApply.addEventListener('click', () => {
+          const allTokens = mcTokens.slice();
+          if (mcCurrentNum) allTokens.push(mcCurrentNum);
+          const ev = evalCalcTokens(allTokens);
+          if (!ev || ev.error) {
+            showToast(ev && ev.error ? ev.error : 'Bitte zuerst eine Zahl eingeben');
+            return;
+          }
+          const finalStr = formatInputDE(ev.value);
+          const formulaRaw = mcJustEvaluated
+            ? mcLastExprText.split('=')[0].trim()
+            : (ev.hasOp ? buildMcTokenString(mcTokens, mcCurrentNum) : '');
+
+          if (mcTargetIdx < 0 || !jsMaterialEntries[mcTargetIdx]) {
+            jsMaterialEntries.push({ id: makeId('jm'), stk: '', lfm: '', m2: '', kg: '', name: '' });
+            mcTargetIdx = jsMaterialEntries.length - 1;
+          }
+          const row = jsMaterialEntries[mcTargetIdx];
+          row[mcTargetUnit] = finalStr;
+          jsLastMatFocus = { idx: mcTargetIdx, field: mcTargetUnit };
+
+          if (chkMcAppendFormula && chkMcAppendFormula.checked && formulaRaw) {
+            const paren = '(' + formulaRaw + ')';
+            const curName = String(row.name || '').trim();
+            if (!curName) {
+              row.name = paren;
+            } else if (curName.indexOf(paren) < 0) {
+              row.name = curName + ' ' + paren;
+            }
+          }
+          renderJsMaterialRows();
+          closeMatCalcModal();
+          showToast(finalStr + ' ' + (MC_UNIT_LABELS[mcTargetUnit] || '') + ' übernommen ✓');
         });
       }
 
       // ============================================================
-      // v1.7 MODUL B: EINHEITLICHES VERSAND-MENÜ & DIGITALE KUNDENUNTERSCHRIFT
+      // v1.8 MODUL B: EINHEITLICHES VERSAND-MENÜ & DIGITALE KUNDENUNTERSCHRIFT
       // ============================================================
-      function openUnifiedSendModal(kind) {
+      function openUnifiedSendModal(kind, directId) {
         unifiedSendKind = kind;
+        unifiedSendSheetId = (kind === 'job' && directId) ? directId : null;
+        unifiedSendMeasureId = (kind === 'measure' && directId) ? directId : null;
         const isJob = (kind === 'job');
-        usModalTitle.textContent = isJob ? '📤 Nachweis versenden' : '📤 Aufmaß versenden';
-        usModalSub.textContent = 'DIN A4 · 100 % offline erstellt';
+        const directSheet = unifiedSendSheetId ? getJobSheetById(unifiedSendSheetId) : null;
+        const directMeasure = unifiedSendMeasureId ? getMeasureById(unifiedSendMeasureId) : null;
+
+        if (isJob && directSheet) {
+          const p = directSheet.projectId ? getProjectById(directSheet.projectId) : null;
+          const title = p ? formatProjLabel(p, false) : (directSheet.projectName || 'Nachweis');
+          const rng = computeJobSheetDateRange(directSheet.teamHours, directSheet.date);
+          const hrs = computeJobHoursBreakdown(directSheet.teamHours);
+          const matCnt = (directSheet.materials || []).length;
+          usModalTitle.textContent = title;
+          usModalSub.textContent = rng.label + ' · Nachweis';
+          if (usModalInfo) {
+            usModalInfo.textContent = [
+              hrs.total > 0 ? (formatNumDE(hrs.total, 1) + ' Std.') : '',
+              matCnt > 0 ? (matCnt + ' Material-Pos.') : '',
+              (Array.isArray(directSheet.measureLines) && directSheet.measureLines.length > 0) || (Array.isArray(directSheet.measureSketches) && directSheet.measureSketches.length > 0) ? 'inkl. Aufmaß' : ''
+            ].filter(Boolean).join(' · ') || 'Nachweis fertig zum Versand.';
+            usModalInfo.classList.remove('hidden');
+          }
+          if (usEditLinkWrap) usEditLinkWrap.classList.remove('hidden');
+        } else if (!isJob && directMeasure) {
+          const p = directMeasure.projectId ? getProjectById(directMeasure.projectId) : null;
+          usModalTitle.textContent = (p ? formatProjLabel(p, false) : (directMeasure.projectName || 'Aufmaß'));
+          usModalSub.textContent = formatDateDE(directMeasure.date) + ' · Aufmaß';
+          if (usModalInfo) {
+            usModalInfo.textContent = getMeasureCardSummaryText(directMeasure);
+            usModalInfo.classList.remove('hidden');
+          }
+          if (usEditLinkWrap) usEditLinkWrap.classList.add('hidden');
+        } else {
+          usModalTitle.textContent = isJob ? '📤 Nachweis versenden' : '📤 Aufmaß versenden';
+          usModalSub.textContent = 'DIN A4 · 100 % offline erstellt';
+          if (usModalInfo) usModalInfo.classList.add('hidden');
+          if (usEditLinkWrap) usEditLinkWrap.classList.add('hidden');
+        }
+
         usNachweisExtras.classList.toggle('hidden', !isJob);
         if (isJob) {
-          if (jsClientSignature) {
-            btnUsClientSign.textContent = '✍️ Kundenunterschrift ansehen / erneuern';
-            usClientSignInfo.textContent = 'Unterschrieben' + (jsClientSignedAt ? (' am ' + formatTimestampDE(jsClientSignedAt, true)) : '') + (jsClientCopySentAt ? (' · Durchschrift gesendet am ' + formatTimestampDE(jsClientCopySentAt, false)) : '');
+          const sigObj = directSheet || {
+            clientSignature: jsClientSignature,
+            clientSignedAt: jsClientSignedAt,
+            clientCopySentAt: jsClientCopySentAt,
+            workflowState: jsWorkflowState,
+            submittedAt: (jsWorkflowState === 'submitted') ? todayIso() : null
+          };
+          if (sigObj.clientSignature) {
+            btnUsClientSign.textContent = '✍️ Kundenansicht & Unterschrift (vorhanden)';
+            usClientSignInfo.textContent = 'Unterschrieben' +
+              (sigObj.clientSignedAt ? (' am ' + formatTimestampDE(sigObj.clientSignedAt, true)) : '') +
+              (sigObj.clientCopySentAt ? (' · Durchschrift gesendet am ' + formatTimestampDE(sigObj.clientCopySentAt, false)) : '');
             usClientSignInfo.classList.remove('hidden');
           } else {
-            btnUsClientSign.textContent = '✍️ Kundenunterschrift einholen';
+            btnUsClientSign.textContent = '✍️ Kundenansicht & Unterschrift';
             usClientSignInfo.classList.add('hidden');
           }
-          btnUsMarkSubmitted.textContent = (jsWorkflowState === 'submitted')
+          const isSub = Boolean(sigObj.submittedAt || sigObj.workflowState === 'submitted');
+          btnUsMarkSubmitted.textContent = isSub
             ? '✓ Bereits als abgegeben markiert'
             : '✓ Als abgegeben abhaken';
         }
@@ -21575,6 +22290,8 @@
       function closeUnifiedSendModal() {
         unifiedSendModal.classList.add('hidden');
         unifiedSendKind = null;
+        unifiedSendSheetId = null;
+        unifiedSendMeasureId = null;
         onModalClosed();
       }
 
@@ -21588,13 +22305,15 @@
       if (btnUsWhatsApp) {
         btnUsWhatsApp.addEventListener('click', () => {
           const kind = unifiedSendKind;
+          const directJId = unifiedSendSheetId;
+          const directMId = unifiedSendMeasureId;
           closeUnifiedSendModal();
           if (kind === 'job') {
-            const saved = saveJobSheetFromEditor(true);
-            if (saved) exportJobSheetPng(saved);
+            const sh = directJId ? getJobSheetById(directJId) : saveJobSheetFromEditor(true);
+            if (sh) exportJobSheetPng(sh);
           } else if (kind === 'measure') {
-            const saved = saveMeasureFromEditor(true);
-            if (saved) exportMeasurePng(saved);
+            const ms = directMId ? getMeasureById(directMId) : saveMeasureFromEditor(true);
+            if (ms) exportMeasurePng(ms);
           }
         });
       }
@@ -21602,13 +22321,15 @@
       if (btnUsPdf) {
         btnUsPdf.addEventListener('click', () => {
           const kind = unifiedSendKind;
+          const directJId = unifiedSendSheetId;
+          const directMId = unifiedSendMeasureId;
           closeUnifiedSendModal();
           if (kind === 'job') {
-            const saved = saveJobSheetFromEditor(true);
-            if (saved) exportJobSheetPdf(saved, true);
+            const sh = directJId ? getJobSheetById(directJId) : saveJobSheetFromEditor(true);
+            if (sh) exportJobSheetPdf(sh, true);
           } else if (kind === 'measure') {
-            const saved = saveMeasureFromEditor(true);
-            if (saved) exportMeasurePdf(saved, true);
+            const ms = directMId ? getMeasureById(directMId) : saveMeasureFromEditor(true);
+            if (ms) exportMeasurePdf(ms, true);
           }
         });
       }
@@ -21616,37 +22337,115 @@
       if (btnUsPrint) {
         btnUsPrint.addEventListener('click', async () => {
           const kind = unifiedSendKind;
+          const directJId = unifiedSendSheetId;
+          const directMId = unifiedSendMeasureId;
           closeUnifiedSendModal();
           if (kind === 'job') {
-            const saved = saveJobSheetFromEditor(true);
-            if (saved) {
+            const sh = directJId ? getJobSheetById(directJId) : saveJobSheetFromEditor(true);
+            if (sh) {
               showToast('Druckansicht wird vorbereitet…');
-              const canvases = await renderJobSheetCanvases(saved);
+              const canvases = await renderJobSheetCanvases(sh);
               openPrintCanvases(canvases, 'a4-port');
             }
           } else if (kind === 'measure') {
-            const saved = saveMeasureFromEditor(true);
-            if (saved) {
+            const ms = directMId ? getMeasureById(directMId) : saveMeasureFromEditor(true);
+            if (ms) {
               showToast('Druckansicht wird vorbereitet…');
-              const canvases = await renderMeasureCanvases(saved);
+              const canvases = await renderMeasureCanvases(ms);
               openPrintCanvases(canvases, 'a4-port');
             }
           }
         });
       }
 
+      if (btnUsEditJob) {
+        btnUsEditJob.addEventListener('click', () => {
+          const sh = unifiedSendSheetId ? getJobSheetById(unifiedSendSheetId) : null;
+          closeUnifiedSendModal();
+          if (sh) openJobSheetModal(sh, null);
+        });
+      }
+
       if (btnUsMarkSubmitted) {
         btnUsMarkSubmitted.addEventListener('click', () => {
+          const directId = unifiedSendSheetId;
           closeUnifiedSendModal();
-          jsWorkflowState = 'submitted';
-          syncJsWorkflowUI();
-          saveJobSheetFromEditor(false, 'Nachweis als abgegeben markiert ✓');
+          if (directId) {
+            const sh = getJobSheetById(directId);
+            if (!sh) return;
+            sh.workflowState = 'submitted';
+            sh.submittedAt = todayIso();
+            sh.updatedAt = new Date().toISOString();
+            if (sh.projectId) {
+              const p = getProjectById(sh.projectId);
+              if (p && needsSheet(p) && !p.sheetSubmittedAt) {
+                p.sheetSubmittedAt = sh.submittedAt;
+                p.updatedAt = sh.updatedAt;
+                syncProjectStatusAfterDocChange(p);
+              }
+            }
+            saveAppData();
+            renderAll();
+            if (openDetailProjectId) renderProjectDetail();
+            showToast('Nachweis als abgegeben abgehakt ✓');
+          } else {
+            jsWorkflowState = 'submitted';
+            syncJsWorkflowUI();
+            saveJobSheetFromEditor(false, 'Nachweis als abgegeben markiert ✓');
+          }
         });
       }
 
       let csHasInk = false;
       let csActiveSheet = null;
       let csDrawing = false;
+      let csLogicalW = 320;
+      let csLogicalH = 210;
+
+      function resizeCsCanvas(preserveDrawing) {
+        if (!csCanvas) return;
+        const rect = csCanvas.getBoundingClientRect();
+        const cssW = Math.max(260, Math.round(rect.width || 320));
+        const cssH = Math.max(180, Math.round(rect.height || 210));
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const targetW = Math.round(cssW * dpr);
+        const targetH = Math.round(cssH * dpr);
+
+        let backupData = null;
+        if (preserveDrawing && csHasInk && csCanvas.width > 0 && csCanvas.height > 0) {
+          try { backupData = csCanvas.toDataURL('image/png'); } catch (err) { backupData = null; }
+        }
+
+        csLogicalW = cssW;
+        csLogicalH = cssH;
+        csCanvas.width = targetW;
+        csCanvas.height = targetH;
+
+        const ctx = csCanvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, cssW, cssH);
+
+        if (backupData) {
+          const im = new Image();
+          im.onload = () => {
+            ctx.drawImage(im, 0, 0, cssW, cssH);
+          };
+          im.src = backupData;
+        } else {
+          csHasInk = false;
+        }
+      }
+
+      function clearCsCanvas() {
+        if (!csCanvas) return;
+        const ctx = csCanvas.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, csLogicalW, csLogicalH);
+        csHasInk = false;
+      }
 
       function setClientSignStep(step) {
         csStepPreview.classList.toggle('hidden', step !== 'preview');
@@ -21661,18 +22460,11 @@
         } else if (step === 'sign') {
           csTitle.textContent = '✍️ Kundenunterschrift';
           csSub.textContent = 'Mit Finger oder Touch-Stift unterschreiben';
+          requestAnimationFrame(() => resizeCsCanvas(csHasInk));
         } else {
           csTitle.textContent = 'Kontrolle & Durchschrift';
           csSub.textContent = 'Dokument inkl. Unterschrift & Datum';
         }
-      }
-
-      function clearCsCanvas() {
-        if (!csCanvas) return;
-        const ctx = csCanvas.getContext('2d');
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, csCanvas.width, csCanvas.height);
-        csHasInk = false;
       }
 
       function initClientSignPad() {
@@ -21682,20 +22474,24 @@
           const rect = csCanvas.getBoundingClientRect();
           const t = (ev.touches && ev.touches[0]) ? ev.touches[0] : ev;
           return {
-            x: ((t.clientX - rect.left) / Math.max(1, rect.width)) * csCanvas.width,
-            y: ((t.clientY - rect.top) / Math.max(1, rect.height)) * csCanvas.height
+            x: t.clientX - rect.left,
+            y: t.clientY - rect.top
           };
         }
         function startDraw(ev) {
           ev.preventDefault();
+          if (csCanvas.width < 10) resizeCsCanvas(false);
           csDrawing = true;
           const p = getPos(ev);
           ctx.strokeStyle = '#0F172A';
-          ctx.lineWidth = 4.2;
+          ctx.lineWidth = 2.6;
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + 0.01, p.y + 0.01);
+          ctx.stroke();
+          csHasInk = true;
         }
         function moveDraw(ev) {
           if (!csDrawing) return;
@@ -21714,10 +22510,15 @@
         csCanvas.addEventListener('mousedown', startDraw);
         csCanvas.addEventListener('mousemove', moveDraw);
         window.addEventListener('mouseup', endDraw);
+        window.addEventListener('resize', () => {
+          if (!clientSignModal.classList.contains('hidden') && !csStepSign.classList.contains('hidden')) {
+            resizeCsCanvas(true);
+          }
+        });
       }
 
-      async function openClientSignModal() {
-        const saved = saveJobSheetFromEditor(true);
+      async function openClientSignModal(directSheet) {
+        const saved = directSheet || saveJobSheetFromEditor(true);
         if (!saved) return;
         csActiveSheet = saved;
         showToast('Kundenansicht wird vorbereitet…');
@@ -21729,9 +22530,9 @@
           img.alt = 'Nachweis Vorschau';
           csPreviewPages.appendChild(img);
         });
-        clearCsCanvas();
-        csSignerName.value = jsClientSignerName || '';
-        chkCsClientCopy.checked = jsClientSignature ? Boolean(jsClientCopyRequested) : true;
+        csHasInk = false;
+        csSignerName.value = saved.clientSignerName || jsClientSignerName || '';
+        chkCsClientCopy.checked = saved.clientSignature ? Boolean(saved.clientCopyRequested) : true;
         setClientSignStep('preview');
         clientSignModal.classList.remove('hidden');
         onModalOpened();
@@ -21742,13 +22543,23 @@
         csPreviewPages.innerHTML = '';
         csConfirmPages.innerHTML = '';
         csActiveSheet = null;
+        csHasInk = false;
         onModalClosed();
       }
 
       if (btnUsClientSign) {
-        btnUsClientSign.addEventListener('click', () => {
+        btnUsClientSign.addEventListener('click', async () => {
+          const directId = unifiedSendSheetId;
           closeUnifiedSendModal();
-          openClientSignModal();
+          if (directId) {
+            const sh = getJobSheetById(directId);
+            if (sh) {
+              await openJobSheetModal(sh, null);
+              openClientSignModal();
+            }
+          } else {
+            openClientSignModal();
+          }
         });
       }
       if (btnCloseClientSign) btnCloseClientSign.addEventListener('click', closeClientSignModal);
@@ -21772,6 +22583,7 @@
           jsSignedContentHash = computeJobSheetContentHash(saved);
           csActiveSheet = saved;
           syncJsSignStatusCard();
+          syncJsWorkflowUI();
 
           showToast('Unterschrift wird ins Blatt eingefügt…');
           const canvases = await renderJobSheetCanvases(saved);
@@ -21792,13 +22604,17 @@
       if (btnCsSendCopy) {
         btnCsSendCopy.addEventListener('click', async () => {
           if (!csActiveSheet) return;
+          const okSent = await exportJobSheetPdf(csActiveSheet, true);
+          if (!okSent) return;
           jsClientCopySentAt = new Date().toISOString();
           csActiveSheet.clientCopySentAt = jsClientCopySentAt;
           const saved = saveJobSheetFromEditor(true);
           if (saved) {
             jsSignedContentHash = computeJobSheetContentHash(saved);
+            csActiveSheet = saved;
             syncJsSignStatusCard();
-            await exportJobSheetPdf(saved, true);
+            csConfirmInfo.innerHTML = '<strong>✓ Unterschrift &amp; Durchschrift bestätigt</strong><div class="task-meta" style="margin-top:2px;">' +
+              escHtml(formatTimestampDE(jsClientSignedAt, true) + (jsClientSignerName ? (' · ' + jsClientSignerName) : '') + ' · Durchschrift gesendet') + '</div>';
           }
         });
       }
@@ -21811,6 +22627,462 @@
       }
 
       initClientSignPad();
+
+      // ============================================================
+      // v1.8 MODUL C: APP-WEITES LONG-PRESS 2×2 KACHELMENÜ (INKL. ⋮)
+      // ============================================================
+      let lpActiveActions = [];
+      let lpSuppressClickUntil = 0;
+
+      function closeLongPressMenu() {
+        if (!longPressMenuModal) return;
+        longPressMenuModal.classList.add('hidden');
+        lpActiveActions = [];
+        onModalClosed();
+      }
+
+      async function shareSingleTextItem(textStr, titleStr) {
+        const clean = String(textStr || '').trim();
+        if (!clean) return;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: titleStr || 'DachLog', text: clean });
+            showToast('Geteilt ✓');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        window.open('https://wa.me/?text=' + encodeURIComponent(clean), '_blank');
+      }
+
+      function findListEntryRef(listKind, projId, itemId) {
+        const isPack = (listKind === 'pack');
+        let list = null;
+        let proj = null;
+        if (projId === '__general__') {
+          list = isPack ? (appData.generalPackList || []) : (appData.generalLeftovers || []);
+        } else {
+          proj = getProjectById(projId);
+          if (proj) list = isPack ? (proj.packList || []) : (proj.leftovers || []);
+        }
+        const item = list ? list.find((x) => x.id === itemId) : null;
+        return { isPack: isPack, proj: proj, list: list, item: item };
+      }
+
+      function openLongPressMenu(kind, id, extra) {
+        if (!longPressMenuModal || !lpMenuGrid) return;
+        let title = 'Aktionen';
+        let sub = '';
+        let actions = [];
+
+        if (kind === 'project') {
+          const p = getProjectById(id);
+          if (!p) return;
+          title = formatProjLabel(p, false);
+          sub = (p.place ? (p.place + ' · ') : '') + (p.status === 'done' ? 'Archiv' : 'Laufend');
+          const isArch = (p.status === 'done');
+          const readySheet = appData.jobSheets.find((j) => j.projectId === p.id && getJobSheetState(j) === 'ready');
+          const inProgSheet = appData.jobSheets.find((j) => j.projectId === p.id && getJobSheetState(j) === 'in_progress');
+          actions = [
+            {
+              ico: '✏️',
+              label: 'Bearbeiten',
+              cls: 'is-primary',
+              run: () => openProjectForm(p)
+            },
+            {
+              ico: readySheet ? '📤' : '📄',
+              label: readySheet ? 'Nachweis senden' : (inProgSheet ? 'Nachweis öffnen' : 'Neuer Nachweis'),
+              cls: 'is-ok',
+              run: () => {
+                if (readySheet) openUnifiedSendModal('job', readySheet.id);
+                else if (inProgSheet) openJobSheetModal(inProgSheet, null);
+                else openJobSheetModal(null, p.id);
+              }
+            },
+            {
+              ico: isArch ? '↺' : '📦',
+              label: isArch ? 'Wiederherstellen' : 'Archivieren',
+              cls: 'is-warn',
+              run: () => {
+                p.status = isArch ? 'active' : 'done';
+                p.updatedAt = new Date().toISOString();
+                saveAppData();
+                renderAll();
+                if (openDetailProjectId === p.id) renderProjectDetail();
+                showToast(isArch ? 'Baustelle wiederhergestellt ✓' : 'Baustelle archiviert ✓');
+              }
+            },
+            {
+              ico: '🗑',
+              label: 'Löschen',
+              cls: 'is-danger',
+              run: () => {
+                if (!window.confirm('Baustelle „' + p.name + '“ wirklich dauerhaft löschen?')) return;
+                appData.projects = appData.projects.filter((x) => x.id !== p.id);
+                saveAppData();
+                if (openDetailProjectId === p.id) closeDetailModal();
+                renderAll();
+                refreshPhotoMetaCache();
+                showToast('Baustelle gelöscht');
+              }
+            }
+          ];
+        } else if (kind === 'job') {
+          const j = getJobSheetById(id);
+          if (!j) return;
+          const p = j.projectId ? getProjectById(j.projectId) : null;
+          const st = getJobSheetState(j);
+          const rng = computeJobSheetDateRange(j.teamHours, j.date);
+          title = p ? formatProjLabel(p, false) : (j.projectName || 'Nachweis');
+          sub = rng.label + ' · ' + (st === 'submitted' ? 'Abgegeben' : (st === 'ready' ? 'Bereit fürs Büro' : 'In Arbeit'));
+          const nextStateLabel = st === 'in_progress'
+            ? 'Bereit fürs Büro'
+            : (st === 'ready' ? 'Als abgegeben abhaken' : 'Wieder in Arbeit');
+          actions = [
+            {
+              ico: '✏️',
+              label: 'Bearbeiten',
+              cls: 'is-primary',
+              run: () => {
+                if (nachweisQuickModal && !nachweisQuickModal.classList.contains('hidden')) closeNachweisQuickModal();
+                openJobSheetModal(j, null);
+              }
+            },
+            {
+              ico: '📤',
+              label: 'Versenden',
+              cls: 'is-ok',
+              run: () => openUnifiedSendModal('job', j.id)
+            },
+            {
+              ico: st === 'submitted' ? '↺' : '✓',
+              label: nextStateLabel,
+              cls: 'is-warn',
+              run: () => {
+                const nowIso = new Date().toISOString();
+                if (st === 'in_progress') {
+                  j.workflowState = 'ready';
+                  j.submittedAt = null;
+                } else if (st === 'ready') {
+                  j.workflowState = 'submitted';
+                  j.submittedAt = todayIso();
+                  if (j.projectId) {
+                    const pr = getProjectById(j.projectId);
+                    if (pr && needsSheet(pr) && !pr.sheetSubmittedAt) {
+                      pr.sheetSubmittedAt = j.submittedAt;
+                      pr.updatedAt = nowIso;
+                      syncProjectStatusAfterDocChange(pr);
+                    }
+                  }
+                } else {
+                  j.workflowState = 'in_progress';
+                  j.submittedAt = null;
+                }
+                j.updatedAt = nowIso;
+                saveAppData();
+                renderAll();
+                if (openDetailProjectId) renderProjectDetail();
+                if (nachweisQuickModal && !nachweisQuickModal.classList.contains('hidden')) openNachweisQuickModal();
+                showToast('Status aktualisiert ✓');
+              }
+            },
+            {
+              ico: '🗑',
+              label: 'Löschen',
+              cls: 'is-danger',
+              run: () => {
+                if (!window.confirm('Diesen Nachweis wirklich löschen?')) return;
+                const skIds = (j.measureSketches || []).map((s) => s && s.id).filter(Boolean);
+                if (skIds.length > 0) photoDbDeleteMany(skIds).catch(() => {});
+                appData.jobSheets = appData.jobSheets.filter((x) => x.id !== j.id);
+                saveAppData();
+                renderAll();
+                if (openDetailProjectId) renderProjectDetail();
+                if (nachweisQuickModal && !nachweisQuickModal.classList.contains('hidden')) {
+                  if (getInProgressJobSheets().length === 0) closeNachweisQuickModal();
+                  else openNachweisQuickModal();
+                }
+                showToast('Nachweis gelöscht');
+              }
+            }
+          ];
+        } else if (kind === 'measure') {
+          const m = getMeasureById(id);
+          if (!m) return;
+          const p = m.projectId ? getProjectById(m.projectId) : null;
+          const isSub = Boolean(m.submittedAt);
+          title = (m.title || (p ? formatProjLabel(p, false) : (m.projectName || 'Aufmaß')));
+          sub = formatDateDE(m.date) + ' · ' + (isSub ? 'Abgegeben' : 'Offen');
+          actions = [
+            {
+              ico: '✏️',
+              label: 'Bearbeiten',
+              cls: 'is-primary',
+              run: () => openMeasureModal(m, null)
+            },
+            {
+              ico: '📤',
+              label: 'Versenden',
+              cls: 'is-ok',
+              run: () => openUnifiedSendModal('measure', m.id)
+            },
+            {
+              ico: isSub ? '↺' : '✓',
+              label: isSub ? 'Wieder öffnen' : 'Als abgegeben abhaken',
+              cls: 'is-warn',
+              run: () => {
+                m.submittedAt = isSub ? null : todayIso();
+                m.updatedAt = new Date().toISOString();
+                saveAppData();
+                renderAll();
+                if (openDetailProjectId) renderProjectDetail();
+                showToast(isSub ? 'Aufmaß wieder offen' : 'Aufmaß abgehakt ✓');
+              }
+            },
+            {
+              ico: '🗑',
+              label: 'Löschen',
+              cls: 'is-danger',
+              run: () => {
+                if (!window.confirm('Dieses Aufmaß wirklich löschen?')) return;
+                const skIds = (m.sketches || []).map((s) => s && s.id).filter(Boolean);
+                if (skIds.length > 0) photoDbDeleteMany(skIds).catch(() => {});
+                appData.measures = appData.measures.filter((x) => x.id !== m.id);
+                saveAppData();
+                renderAll();
+                if (openDetailProjectId) renderProjectDetail();
+                showToast('Aufmaß gelöscht');
+              }
+            }
+          ];
+        } else if (kind === 'list') {
+          const listKind = (extra && extra.listKind) || 'pack';
+          const projId = (extra && extra.projId) || '__general__';
+          const ref = findListEntryRef(listKind, projId, id);
+          if (!ref.item) return;
+          const it = ref.item;
+          const scopeLbl = ref.proj ? formatProjLabel(ref.proj, false) : 'Allgemein / Bus';
+          title = it.text || 'Eintrag';
+          sub = (ref.isPack ? 'Materialliste' : 'Liegenbleiber / Bus') + ' · ' + scopeLbl;
+          actions = [
+            {
+              ico: '✏️',
+              label: 'Bearbeiten',
+              cls: 'is-primary',
+              run: () => {
+                const nextTxt = window.prompt('Eintrag bearbeiten:', it.text || '');
+                if (nextTxt === null) return;
+                const trimmed = nextTxt.trim();
+                if (!trimmed) { showToast('Text darf nicht leer sein'); return; }
+                it.text = trimmed;
+                if (ref.proj) ref.proj.updatedAt = new Date().toISOString();
+                saveAppData();
+                renderAll();
+                if (openDetailProjectId) renderProjectDetail();
+                showToast('Eintrag geändert ✓');
+              }
+            },
+            {
+              ico: '💬',
+              label: 'Per WhatsApp teilen',
+              cls: 'is-ok',
+              run: () => {
+                const prefix = ref.isPack ? 'Materialliste' : 'Liegenbleiber / Bus';
+                shareSingleTextItem(prefix + ' (' + scopeLbl + '): ' + it.text, prefix);
+              }
+            },
+            {
+              ico: it.done ? '↺' : '✓',
+              label: it.done ? 'Wieder öffnen' : 'Abhaken',
+              cls: 'is-warn',
+              run: () => {
+                it.done = !it.done;
+                if (it.done) it.doneAt = new Date().toISOString();
+                else delete it.doneAt;
+                if (ref.proj) ref.proj.updatedAt = new Date().toISOString();
+                saveAppData();
+                renderAll();
+                if (openDetailProjectId) renderProjectDetail();
+                showToast(it.done ? 'Abgehakt ✓' : 'Wieder geöffnet ↺');
+              }
+            },
+            {
+              ico: '🗑',
+              label: 'Löschen',
+              cls: 'is-danger',
+              run: () => {
+                if (!window.confirm('Eintrag „' + it.text + '“ wirklich löschen?')) return;
+                if (projId === '__general__') {
+                  if (ref.isPack) appData.generalPackList = (appData.generalPackList || []).filter((x) => x.id !== id);
+                  else appData.generalLeftovers = (appData.generalLeftovers || []).filter((x) => x.id !== id);
+                } else if (ref.proj) {
+                  if (ref.isPack) ref.proj.packList = (ref.proj.packList || []).filter((x) => x.id !== id);
+                  else ref.proj.leftovers = (ref.proj.leftovers || []).filter((x) => x.id !== id);
+                  ref.proj.updatedAt = new Date().toISOString();
+                }
+                saveAppData();
+                renderAll();
+                if (openDetailProjectId) renderProjectDetail();
+                showToast('Eintrag gelöscht');
+              }
+            }
+          ];
+        } else if (kind === 'yard') {
+          const rep = (appData.yardReports || []).find((x) => x.id === id);
+          if (!rep) return;
+          const cat = getYardCategoryInfo(rep.category);
+          const isRep = (rep.status === 'reported');
+          title = (rep.text || cat.label).slice(0, 60);
+          sub = cat.label + ' · ' + (isRep ? 'Gemeldet' : 'Offen');
+          actions = [
+            {
+              ico: '💬',
+              label: 'Per WhatsApp melden',
+              cls: 'is-ok',
+              run: () => sendYardReportWhatsApp(rep.id)
+            },
+            {
+              ico: '✉️',
+              label: 'Per E-Mail melden',
+              cls: 'is-primary',
+              run: () => sendYardReportEmail(rep.id)
+            },
+            {
+              ico: isRep ? '↺' : '✓',
+              label: isRep ? 'Wieder öffnen' : 'Als gemeldet abhaken',
+              cls: 'is-warn',
+              run: () => {
+                const nowIso = new Date().toISOString();
+                if (isRep) {
+                  rep.status = 'open';
+                  rep.reportedAt = null;
+                } else {
+                  rep.status = 'reported';
+                  rep.reportedAt = nowIso;
+                }
+                saveAppData();
+                renderAll();
+                showToast(isRep ? 'Meldung wieder offen' : 'Als gemeldet abgehakt ✓');
+              }
+            },
+            {
+              ico: '🗑',
+              label: 'Löschen',
+              cls: 'is-danger',
+              run: () => {
+                if (!window.confirm('Diese Meldung wirklich löschen?')) return;
+                if (rep.photoId) photoDbDeleteMany([rep.photoId]).catch(() => {});
+                appData.yardReports = (appData.yardReports || []).filter((x) => x.id !== rep.id);
+                saveAppData();
+                renderAll();
+                showToast('Meldung gelöscht');
+              }
+            }
+          ];
+        }
+
+        if (actions.length === 0) return;
+        lpActiveActions = actions;
+        lpMenuTitle.textContent = title;
+        lpMenuSub.textContent = sub;
+        lpMenuGrid.innerHTML = actions.map((a, idx) => (
+          '<button class="lp-tile ' + escHtml(a.cls || '') + '" type="button" data-lp-act="' + idx + '">' +
+            '<span class="lp-tile-ico" aria-hidden="true">' + a.ico + '</span>' +
+            '<span>' + escHtml(a.label) + '</span>' +
+          '</button>'
+        )).join('');
+        longPressMenuModal.classList.remove('hidden');
+        onModalOpened();
+      }
+
+      if (btnCloseLongPressMenu) btnCloseLongPressMenu.addEventListener('click', closeLongPressMenu);
+      if (longPressMenuModal) {
+        longPressMenuModal.addEventListener('click', (e) => {
+          if (e.target === longPressMenuModal) { closeLongPressMenu(); return; }
+          const tile = e.target.closest('[data-lp-act]');
+          if (!tile) return;
+          const idx = parseInt(tile.getAttribute('data-lp-act'), 10);
+          const act = lpActiveActions[idx];
+          closeLongPressMenu();
+          if (act && typeof act.run === 'function') act.run();
+        });
+      }
+
+      // Globaler Long-Press- & ⋮-Handler (~500 ms, Vibration, Abbruch bei > 10 px Bewegung)
+      (function initGlobalLongPress() {
+        let lpTimer = null;
+        let lpStartX = 0;
+        let lpStartY = 0;
+
+        function cancelLpTimer() {
+          if (lpTimer) {
+            clearTimeout(lpTimer);
+            lpTimer = null;
+          }
+        }
+
+        document.addEventListener('click', (e) => {
+          const trigger = e.target.closest('[data-lp-trigger]');
+          if (trigger) {
+            e.preventDefault();
+            e.stopPropagation();
+            openLongPressMenu(
+              trigger.getAttribute('data-lp-kind'),
+              trigger.getAttribute('data-lp-id'),
+              {
+                listKind: trigger.getAttribute('data-lp-listkind') || '',
+                projId: trigger.getAttribute('data-lp-proj') || ''
+              }
+            );
+            return;
+          }
+          if (Date.now() < lpSuppressClickUntil) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, true);
+
+        document.addEventListener('touchstart', (e) => {
+          cancelLpTimer();
+          if (!e.touches || e.touches.length !== 1) return;
+          if (e.target.closest('button, input, select, textarea, a')) return;
+          const host = e.target.closest('[data-lp-kind]');
+          if (!host) return;
+          lpStartX = e.touches[0].clientX;
+          lpStartY = e.touches[0].clientY;
+          const kind = host.getAttribute('data-lp-kind');
+          const id = host.getAttribute('data-lp-id');
+          const extra = {
+            listKind: host.getAttribute('data-lp-listkind') || '',
+            projId: host.getAttribute('data-lp-proj') || ''
+          };
+          lpTimer = setTimeout(() => {
+            lpTimer = null;
+            lpSuppressClickUntil = Date.now() + 450;
+            if (navigator.vibrate) {
+              try { navigator.vibrate(25); } catch (err) { /* ignore */ }
+            }
+            openLongPressMenu(kind, id, extra);
+          }, 500);
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+          if (!lpTimer || !e.touches || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - lpStartX;
+          const dy = e.touches[0].clientY - lpStartY;
+          if (Math.hypot(dx, dy) > 10) cancelLpTimer();
+        }, { passive: true });
+
+        document.addEventListener('touchend', cancelLpTimer, { passive: true });
+        document.addEventListener('touchcancel', cancelLpTimer, { passive: true });
+        document.addEventListener('contextmenu', (e) => {
+          if (e.target && e.target.closest && e.target.closest('[data-lp-kind]')) {
+            e.preventDefault();
+          }
+        });
+      })();
 
       // ============================================================
       // v1.7 MODUL C: FREISCHALTCODE-SPERRE (30 TAGE OFFLINE-FRIST, SCHLAFEND BIS URL GESETZT)
