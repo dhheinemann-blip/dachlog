@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="DachLog">
   <meta name="description" content="DachLog – Persönliche Offline-Arbeits-App für Baustellen, Stunden, Nachweise und Aufmaße.">
-  <meta name="dachlog-version" content="1.8.1">
+  <meta name="dachlog-version" content="1.9.2">
   <meta name="dachlog-update-ui" content="1">
-  <meta name="dachlog-changelog" content="Baustellenstunden- &amp; Materialnachweis als durchgehendes Formular mit 1-Tipp-Sprungleiste, einklappbaren Bereichen &amp; festem Abschluss-Block|Baustellen-Taschenrechner (🧮) direkt im Material-Bereich inkl. Formel-Übernahme in Klammern|App-weites Long-Press-Kachelmenü (2×2 &amp; ⋮) für Baustellen, Nachweise, Materialliste/Bus &amp; Mängel/Hof|Scharfe Kundenunterschrift (DPR-angepasst) &amp; Durchschrift-Zeitstempel erst nach echtem Teilen|Vollständige globale Suche &amp; A4-Zusammenfassung inkl. Geräten, Entsorgung, Büro-Ampel &amp; Nachweis-Aufmaßen|Aufgeräumtes Baustellen-Formular, entschlacktes Setup &amp; vereinheitlichtes Versand-Menü">
+  <meta name="dachlog-changelog" content="v1.9.2: Alle Stunden- und Urlaubsfelder im Setup sowie alle Anzeigen komplett auf exakte Brüche (¼, ½, ¾) umgestellt|Tages-Editor zeigt bei Abwesenheit das echte Arbeits-Soll &amp; gemischte Tage (Teil-Arbeit + Schlechtwetter/Krank) ohne Doppelzählung|Freitags-Check „Zettel raus?“ schaltet immer Zettel 1 &amp; Sonntags-Hinweis bei Monatswechsel nur im passenden Teil|Mehrtages-Buchung spart auch Starttag am Wochenende/Feiertag aus + Sicherheitsabfrage bei Einzel-Urlaub|Fehlerbereinigungen bei Nachweis-Status, Kundenunterschrift, Aufmaß-Long-Press &amp; Start-Schutz">
   <title>DachLog</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icon-512.png">
@@ -4867,6 +4867,153 @@
     .license-msg.is-err { color: var(--err); font-weight: 700; }
     .license-msg.is-ok { color: var(--ok); font-weight: 700; }
 
+    /* ======================== */
+    /* DACHLOG v1.9 ETAPPE 1    */
+    /* ======================== */
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .update-step-status {
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--warn-dim);
+      border: 1px solid var(--warn);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .update-step-status.is-ready {
+      background: var(--ok-dim);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .update-step-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Eigenständiger Notfall-Startschutz-Schirm (z-index über allem) */
+    .boot-rescue-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg, #14161B);
+      color: var(--text, #F2F4F8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(22px + env(safe-area-inset-bottom, 0px)) 16px;
+      overflow-y: auto;
+    }
+
+    .boot-rescue-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-elev, #1D2027);
+      border: 1.5px solid var(--warn, #E5A93B);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .boot-rescue-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0 0 6px 0;
+      color: var(--warn, #E5A93B);
+    }
+
+    .boot-rescue-stat {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--ok-dim, rgba(59, 178, 115, 0.16));
+      border: 1px solid var(--ok, #3BB273);
+      color: var(--text, #F2F4F8);
+      font-size: 13px;
+      font-weight: 700;
+      margin: 10px 0 12px 0;
+      line-height: 1.4;
+    }
+
+    .boot-rescue-stat.is-warn {
+      background: var(--warn-dim, rgba(229, 169, 59, 0.16));
+      border-color: var(--warn, #E5A93B);
+    }
+
+    .boot-rescue-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .boot-rescue-details {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-soft, #262B35);
+      border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+      font-size: 11.5px;
+      color: var(--text-muted, #9AA3B2);
+      word-break: break-word;
+    }
+
+    .boot-rescue-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text, #F2F4F8);
+    }
+
+    .boot-rescue-err {
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      white-space: pre-wrap;
+      color: var(--err, #E05A5A);
+    }
+
+    /* ======================== */
+    /* DACHLOG v1.9 ETAPPE 2    */
+    /* ======================== */
+    .de-pill-btn.is-frac {
+      min-width: 34px;
+      padding: 3px 10px;
+      font-size: 13px;
+    }
+
+    .js-hr-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .absence-summary-strip {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px dashed var(--border-strong);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    .absence-summary-strip strong {
+      color: var(--text);
+    }
+
     @media (max-width: 390px) {
       .modal-head-btn { font-size: 11.5px; padding: 4px 8px; min-height: 34px; }
       .js-tab-btn { font-size: 11.5px; padding: 5px 8px; }
@@ -4894,7 +5041,7 @@
         <div class="brand-text">
           <div class="brand-title">
             <span>DachLog</span>
-            <span class="brand-badge">v1.8.1</span>
+            <span class="brand-badge">v1.9.2</span>
           </div>
           <div class="brand-sub" id="headerSubtitle">Cockpit</div>
         </div>
@@ -4944,14 +5091,17 @@
           <div class="update-card hidden" id="updateBannerCard" role="region" aria-label="App-Update verfügbar">
             <div class="card-head" style="margin-bottom: 4px;">
               <h2 class="card-title">Neues Update verfügbar</h2>
-              <span class="stage-tag is-copper" id="updateBannerVer">v1.8.1</span>
+              <span class="stage-tag is-copper" id="updateBannerVer">v1.9.2</span>
             </div>
-            <p class="muted" id="updateBannerIntro">Eine neue Version von DachLog liegt bereit. Vor dem Wechsel wird automatisch ein Notfall-Stand gesichert.</p>
+            <p class="muted" id="updateBannerIntro">Eine neue Version von DachLog liegt bereit. Zur Datensicherheit muss vor dem Update zuerst ein lokales JSON-Backup gesichert werden.</p>
             <ul class="update-list" id="updateChangelogList"></ul>
-            <button class="btn btn-primary" id="btnUpdateBackupAndApply" type="button">💾 Sichern &amp; Aktualisieren</button>
-            <div class="update-actions-sub">
-              <button class="btn btn-sm" id="btnUpdateOnlyApply" type="button" style="width:100%;">Nur aktualisieren</button>
-              <button class="btn btn-sm" id="btnUpdateDismiss" type="button">Später</button>
+            <div class="update-step-status" id="updateBackupStatusBox">Schritt 1 offen: Bitte zuerst lokales Backup auf diesem Handy sichern.</div>
+            <div class="update-step-stack">
+              <button class="btn btn-primary" id="btnUpdateBackupStep" type="button">💾 1. Backup sichern (Pflicht)</button>
+              <div class="update-actions-sub" style="margin-top: 0;">
+                <button class="btn" id="btnUpdateApplyStep" type="button" disabled style="width:100%;">🔒 2. Erst Backup sichern</button>
+                <button class="btn btn-sm" id="btnUpdateDismiss" type="button">Später</button>
+              </div>
             </div>
           </div>
 
@@ -5003,23 +5153,24 @@
             <div class="week-kpi-grid" id="cockpitWeekGrid" title="Zum Wochenzettel">
               <div>
                 <span class="week-kpi-label">Ist</span>
-                <span class="week-kpi-val is-copper discreet-val" id="cockpitWeekWork" data-real="0,0 h">0,0 h</span>
+                <span class="week-kpi-val is-copper discreet-val" id="cockpitWeekWork" data-real="0 h">0 h</span>
                 <span class="week-kpi-sub discreet-val" id="cockpitWeekTravel" data-real=""></span>
               </div>
               <div>
                 <span class="week-kpi-label">Soll</span>
-                <span class="week-kpi-val discreet-val" id="cockpitWeekTarget" data-real="0,0 h">0,0 h</span>
+                <span class="week-kpi-val discreet-val" id="cockpitWeekTarget" data-real="0 h">0 h</span>
                 <span class="week-kpi-sub" id="cockpitWeekBooked">0 Tage</span>
               </div>
               <div>
                 <span class="week-kpi-label">Saldo</span>
-                <span class="week-kpi-val discreet-val" id="cockpitWeekBalance" data-real="0,0 h">0,0 h</span>
+                <span class="week-kpi-val discreet-val" id="cockpitWeekBalance" data-real="0 h">0 h</span>
                 <span class="week-kpi-sub">Woche</span>
               </div>
             </div>
+            <div class="absence-summary-strip hidden" id="cockpitWeekAbsences"></div>
             <div class="week-acct-bar" id="cockpitAcctBar" title="Zu Stunden &amp; Konten">
-              <span>Zeitkonto: <strong class="discreet-val" id="cockpitTimeAcct" data-real="0,0 h">0,0 h</strong></span>
-              <span>Resturlaub: <strong class="discreet-val" id="cockpitVacAcct" data-real="30,0 T">30,0 T</strong></span>
+              <span>Zeitkonto: <strong class="discreet-val" id="cockpitTimeAcct" data-real="0 h">0 h</strong></span>
+              <span>Resturlaub: <strong class="discreet-val" id="cockpitVacAcct" data-real="30 T">30 T</strong></span>
             </div>
           </div>
 
@@ -5070,12 +5221,12 @@
           <div class="accounts-inline-bar" id="calAccountsStrip">
             <button class="acct-inline-btn" id="calTimeAcctBox" type="button">
               <span class="acct-inline-lbl">Zeitkonto:</span>
-              <span class="acct-inline-val discreet-val" id="calTimeAcctVal" data-real="0,0 h">0,0 h</span>
+              <span class="acct-inline-val discreet-val" id="calTimeAcctVal" data-real="0 h">0 h</span>
             </button>
             <span class="acct-inline-sep" aria-hidden="true"></span>
             <button class="acct-inline-btn" id="calVacAcctBox" type="button">
               <span class="acct-inline-lbl">Resturlaub:</span>
-              <span class="acct-inline-val is-copper discreet-val" id="calVacAcctVal" data-real="30,0 T">30,0 T</span>
+              <span class="acct-inline-val is-copper discreet-val" id="calVacAcctVal" data-real="30 T">30 T</span>
             </button>
           </div>
 
@@ -5096,21 +5247,22 @@
               <div class="ml-summary-bar">
                 <div>
                   <span class="day-sum-label">Arbeit</span>
-                  <span class="day-sum-val is-copper discreet-val" id="wkSumWork" data-real="0,0 h">0,0 h</span>
+                  <span class="day-sum-val is-copper discreet-val" id="wkSumWork" data-real="0 h">0 h</span>
                 </div>
                 <div>
                   <span class="day-sum-label">Fahrt</span>
-                  <span class="day-sum-val discreet-val" id="wkSumTravel" data-real="0 Min">0 Min</span>
+                  <span class="day-sum-val discreet-val" id="wkSumTravel" data-real="0 Min.">0 Min.</span>
                 </div>
                 <div>
                   <span class="day-sum-label">Soll</span>
-                  <span class="day-sum-val discreet-val" id="wkSumTarget" data-real="0,0 h">0,0 h</span>
+                  <span class="day-sum-val discreet-val" id="wkSumTarget" data-real="0 h">0 h</span>
                 </div>
                 <div>
                   <span class="day-sum-label">Saldo</span>
-                  <span class="day-sum-val discreet-val" id="wkSumBalance" data-real="0,0 h">0,0 h</span>
+                  <span class="day-sum-val discreet-val" id="wkSumBalance" data-real="0 h">0 h</span>
                 </div>
               </div>
+              <div class="absence-summary-strip hidden" id="wkAbsenceStrip" style="margin-top: -2px; margin-bottom: 9px;"></div>
 
               <div class="cal-swipe-hint" style="margin-top: 0; margin-bottom: 8px;">Wischen = KW wechseln · Tippen auf Tag = buchen</div>
               <div class="ml-list" id="weekDaysContainer"></div>
@@ -5145,7 +5297,7 @@
                 </button>
                 <button class="wk-mode-btn" type="button" data-wkmode="overtime" id="btnWkModeOvertime">
                   <span>Fahrt &amp; Überstd.</span>
-                  <span class="wk-mode-badge hidden" id="wkOvertimeBadge">0:00</span>
+                  <span class="wk-mode-badge hidden" id="wkOvertimeBadge">0 Min.</span>
                 </button>
               </div>
 
@@ -5186,7 +5338,7 @@
                 <div class="wk-opt-row hidden" id="wkOptTravelByProjRow">
                   <div>
                     <div class="wk-opt-title">Fahrtzeit pro Baustelle auflisten</div>
-                    <div class="wk-opt-sub">Standard: gesammelt in einer Zeile „Fahrtzeit“ (Std:Min).</div>
+                    <div class="wk-opt-sub">Standard: gesammelt in einer Zeile „Fahrtzeit“ (Min. / Std. Min.).</div>
                   </div>
                   <label class="switch">
                     <input type="checkbox" id="toggleWkTravelByProj">
@@ -5240,21 +5392,22 @@
               <div class="ml-summary-bar">
                 <div>
                   <span class="day-sum-label">Arbeit</span>
-                  <span class="day-sum-val is-copper discreet-val" id="mlSumWork" data-real="0,0 h">0,0 h</span>
+                  <span class="day-sum-val is-copper discreet-val" id="mlSumWork" data-real="0 h">0 h</span>
                 </div>
                 <div>
                   <span class="day-sum-label">Fahrt</span>
-                  <span class="day-sum-val discreet-val" id="mlSumTravel" data-real="0 Min">0 Min</span>
+                  <span class="day-sum-val discreet-val" id="mlSumTravel" data-real="0 Min.">0 Min.</span>
                 </div>
                 <div>
                   <span class="day-sum-label">Soll</span>
-                  <span class="day-sum-val discreet-val" id="mlSumTarget" data-real="0,0 h">0,0 h</span>
+                  <span class="day-sum-val discreet-val" id="mlSumTarget" data-real="0 h">0 h</span>
                 </div>
                 <div>
                   <span class="day-sum-label">Saldo</span>
-                  <span class="day-sum-val discreet-val" id="mlSumBalance" data-real="0,0 h">0,0 h</span>
+                  <span class="day-sum-val discreet-val" id="mlSumBalance" data-real="0 h">0 h</span>
                 </div>
               </div>
+              <div class="absence-summary-strip hidden" id="mlAbsenceStrip" style="margin-top: -2px; margin-bottom: 9px;"></div>
 
               <div class="ml-list" id="monthListContainer"></div>
             </div>
@@ -5405,12 +5558,12 @@
                   <h2 class="card-title">Arbeitszeit (Sommer &amp; Winter)</h2>
                   <span class="stage-tag is-live">Flexibel</span>
                 </div>
-                <p class="muted" style="margin-bottom: 10px;">Bestimmt automatisch dein Tages-Soll. Sa &amp; So sind immer <strong>0,0 h Soll</strong>.</p>
+                <p class="muted" style="margin-bottom: 10px;">Bestimmt automatisch dein Tages-Soll. Sa &amp; So sind immer <strong>0 h Soll</strong>.</p>
 
                 <div class="season-box">
                   <div class="season-head">
                     <span class="season-title">☀️ Sommerzeit</span>
-                    <span class="stage-tag is-copper" id="summerWeekBadge">38,5 h/Woche</span>
+                    <span class="stage-tag is-copper" id="summerWeekBadge">38 ½ h/Woche</span>
                   </div>
                   <div class="form-grid-2" style="margin-bottom: 8px;">
                     <div>
@@ -5431,11 +5584,11 @@
                   <div class="form-grid-2">
                     <div>
                       <label class="field-label" for="setSummerMonThu">Mo–Do (Std.)</label>
-                      <input class="input" id="setSummerMonThu" type="text" inputmode="decimal" placeholder="8,0">
+                      <input class="input" id="setSummerMonThu" type="text" inputmode="decimal" placeholder="8">
                     </div>
                     <div>
                       <label class="field-label" for="setSummerFri">Freitag (Std.)</label>
-                      <input class="input" id="setSummerFri" type="text" inputmode="decimal" placeholder="6,5">
+                      <input class="input" id="setSummerFri" type="text" inputmode="decimal" placeholder="6 ½">
                     </div>
                   </div>
                 </div>
@@ -5443,17 +5596,17 @@
                 <div class="season-box">
                   <div class="season-head">
                     <span class="season-title">❄️ Winter-/Schlechtwetterzeit</span>
-                    <span class="stage-tag is-info" id="winterWeekBadge">36,0 h/Woche</span>
+                    <span class="stage-tag is-info" id="winterWeekBadge">36 h/Woche</span>
                   </div>
                   <div class="winter-auto-info" id="winterAutoRangeInfo">Automatisch (Rest des Jahres): 01.12. – 31.03.</div>
                   <div class="form-grid-2">
                     <div>
                       <label class="field-label" for="setWinterMonThu">Mo–Do (Std.)</label>
-                      <input class="input" id="setWinterMonThu" type="text" inputmode="decimal" placeholder="7,5">
+                      <input class="input" id="setWinterMonThu" type="text" inputmode="decimal" placeholder="7 ½">
                     </div>
                     <div>
                       <label class="field-label" for="setWinterFri">Freitag (Std.)</label>
-                      <input class="input" id="setWinterFri" type="text" inputmode="decimal" placeholder="6,0">
+                      <input class="input" id="setWinterFri" type="text" inputmode="decimal" placeholder="6">
                     </div>
                   </div>
                 </div>
@@ -5513,7 +5666,7 @@
                       <button class="sign-btn is-active" type="button" data-sign="1" aria-label="Plus">+</button>
                       <button class="sign-btn" type="button" data-sign="-1" aria-label="Minus">&minus;</button>
                     </div>
-                    <input class="input discreet-input" id="setOvertimeCarry" type="text" inputmode="decimal" placeholder="0,0">
+                    <input class="input discreet-input" id="setOvertimeCarry" type="text" inputmode="decimal" placeholder="0">
                   </div>
                 </div>
 
@@ -5640,7 +5793,7 @@
                 </div>
                 <div class="diag-grid">
                   <span class="muted">App-Version</span>
-                  <span class="diag-val" id="diagAppVersion">Release v1.8.1</span>
+                  <span class="diag-val" id="diagAppVersion">Release v1.9.2</span>
                   <span class="muted">Start-Modus</span>
                   <span class="diag-val" id="diagDisplayMode">Browser</span>
                   <span class="muted">Offline-Cache (SW)</span>
@@ -5660,7 +5813,7 @@
                   <button class="btn btn-xs btn-danger" id="btnRestoreEmergencySnap" type="button">Wiederherstellen</button>
                 </div>
                 <div class="changelog-box">
-                  <div style="font-size: 12.5px; font-weight: 800; color: var(--copper-hi); margin-bottom: 5px;">Was ist neu in v1.8?</div>
+                  <div id="setupChangelogTitle" style="font-size: 12.5px; font-weight: 800; color: var(--copper-hi); margin-bottom: 5px;">Was ist neu in v1.9.2?</div>
                   <ul class="update-list" id="setupChangelogList" style="margin: 0; font-size: 12.5px;"></ul>
                 </div>
                 <div style="margin-top: 12px;">
@@ -5762,19 +5915,19 @@
           <div class="day-summary-bar">
             <div>
               <span class="day-sum-label">Arbeit</span>
-              <span class="day-sum-val is-copper" id="deSumWork">0,0 h</span>
+              <span class="day-sum-val is-copper" id="deSumWork">0 h</span>
             </div>
             <div>
               <span class="day-sum-label">Fahrt</span>
-              <span class="day-sum-val" id="deSumTravel">0 Min</span>
+              <span class="day-sum-val" id="deSumTravel">0 Min.</span>
             </div>
             <div>
               <span class="day-sum-label">Soll</span>
-              <span class="day-sum-val" id="deSumTarget">8,0 h</span>
+              <span class="day-sum-val" id="deSumTarget">8 h</span>
             </div>
             <div>
               <span class="day-sum-label">Saldo</span>
-              <span class="day-sum-val" id="deSumBalance">0,0 h</span>
+              <span class="day-sum-val" id="deSumBalance">0 h</span>
             </div>
           </div>
 
@@ -5806,8 +5959,8 @@
           <div class="field hidden" id="deVacationFactorWrap">
             <label class="field-label">Urlaubsumfang</label>
             <div class="choice-grid" id="deVacChoices">
-              <button class="choice-btn is-active" type="button" data-vac="1">Ganzer Tag (1,0)</button>
-              <button class="choice-btn" type="button" data-vac="0.5">Halber Tag (0,5)</button>
+              <button class="choice-btn is-active" type="button" data-vac="1">Ganzer Tag (1 Tag)</button>
+              <button class="choice-btn" type="button" data-vac="0.5">Halber Tag (½ Tag)</button>
             </div>
           </div>
 
@@ -5853,7 +6006,7 @@
                     <button class="sign-btn is-active" type="button" data-sign="1" aria-label="Plus">+</button>
                     <button class="sign-btn" type="button" data-sign="-1" aria-label="Minus">&minus;</button>
                   </div>
-                  <input class="input" id="deAdjVal" type="text" inputmode="decimal" placeholder="0,00">
+                  <input class="input" id="deAdjVal" type="text" inputmode="decimal" placeholder="0">
                 </div>
                 <div class="input-mic-wrap">
                   <input class="input" id="deAdjNote" type="text" maxlength="80" placeholder="Kurznotiz (optional), z. B. Auszahlung, Nachtrag…">
@@ -5972,11 +6125,11 @@
             <div class="js-sum-strip">
               <div class="js-sum-line">
                 <span>Gesamtstunden</span>
-                <span id="jsTeamSumLabel" style="color: var(--copper-hi);">0,0 h</span>
+                <span id="jsTeamSumLabel" style="color: var(--copper-hi);">0 h</span>
               </div>
               <div class="js-sum-line is-sub hidden" id="jsExtraSumRow">
                 <span>davon Zusatz / Std.-Lohn</span>
-                <span id="jsExtraSumLabel">0,0 h</span>
+                <span id="jsExtraSumLabel">0 h</span>
               </div>
             </div>
             <button class="btn btn-sm" id="btnJsAddManualCode" type="button" style="width: 100%;">+ Stundenzeile manuell hinzufügen</button>
@@ -6041,7 +6194,7 @@
                     <input class="input" id="jsTravelKm" type="text" inputmode="decimal" maxlength="20" placeholder="Entfernung (km), z. B. 42">
                   </div>
                   <div>
-                    <input class="input" id="jsTravelTime" type="text" maxlength="30" placeholder="Zeit, z. B. 45 Min">
+                    <input class="input" id="jsTravelTime" type="text" maxlength="30" placeholder="Zeit, z. B. 45 Min.">
                   </div>
                 </div>
               </div>
@@ -6058,7 +6211,7 @@
                   <button class="weather-chip" type="button" data-weather="Gewitter">Gewitter</button>
                 </div>
                 <div class="input-mic-wrap">
-                  <input class="input" id="jsWeatherNote" type="text" maxlength="80" placeholder="Zusatz zum Wetter (z. B. 3,5 Std. Regenunterbrechung)…" autocomplete="off">
+                  <input class="input" id="jsWeatherNote" type="text" maxlength="80" placeholder="Zusatz zum Wetter (z. B. 3 ½ Std. Regenunterbrechung)…" autocomplete="off">
                   <button class="mic-inline-btn" type="button" data-voice-target="jsWeatherNote" data-voice-mode="append" aria-label="Wetter-Zusatz diktieren" title="Diktieren">🎤</button>
                 </div>
               </div>
@@ -7014,7 +7167,266 @@
 
     <div class="toast" id="appToast" role="status" aria-live="polite"></div>
   </div>
+  <!-- EIGENSTÄNDIGER NOTFALL-STARTSCHUTZ (v1.9 ETAPPE 1) -->
+  <div class="boot-rescue-overlay hidden" id="bootRescueOverlay" role="alertdialog" aria-modal="true" aria-labelledby="bootRescueTitle">
+    <div class="boot-rescue-box">
+      <h2 class="boot-rescue-title" id="bootRescueTitle">⚠️ Start-Schutz ausgelöst</h2>
+      <p class="muted" style="margin: 0;">Beim Start von DachLog ist ein Fehler aufgetreten. Die App wurde gestoppt, damit nichts auf „0“ angezeigt oder überschrieben wird.</p>
+      <div class="boot-rescue-stat" id="bootRescueStat">Prüfe lokalen Speicher…</div>
+      <div class="boot-rescue-actions">
+        <button class="btn btn-primary" id="btnBootRescueBackup" type="button">💾 Sofort-Backup sichern (JSON)</button>
+        <button class="btn btn-ok hidden" id="btnBootRescueRestoreSnap" type="button">↺ Notfall-Stand wiederherstellen</button>
+        <button class="btn" id="btnBootRescueReload" type="button">🔄 App sauber neu laden</button>
+      </div>
+      <p class="muted" style="font-size: 12px; margin: 0;">Tipp: Zuerst auf „Sofort-Backup sichern“ tippen. Beim Neuladen bleiben alle gespeicherten Daten im Speicher erhalten.</p>
+      <details class="boot-rescue-details">
+        <summary>Technische Fehlerinfo anzeigen</summary>
+        <div class="boot-rescue-err" id="bootRescueErrText">Unbekannter Startfehler</div>
+      </details>
+    </div>
+  </div>
+
   <div id="printSheetHost" class="print-sheet-host" aria-hidden="true"></div>
+
+  <script>
+    /* Eigenständiger Start-Wächter (v1.9 Etappe 1) – läuft getrennt vom Haupt-Skript */
+    (function () {
+      'use strict';
+      window.__dachlogBooted = false;
+      window.__dachlogBootRescueShown = false;
+
+      var DATA_KEY = 'dachlog_data_v1';
+      var UI_KEY = 'dachlog_ui_v1';
+      var SNAP_KEY = 'dachlog_emergency_snapshot_v1';
+      var GUARD_VER = '1.9.2';
+
+      function pad2(n) { return n < 10 ? ('0' + n) : String(n); }
+      function isoToday() {
+        var d = new Date();
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+
+      function readStorageSummary() {
+        var info = { hasRaw: false, validJson: false, raw: '', parsed: null, hasSnap: false, snapInfo: '' };
+        try {
+          var raw = localStorage.getItem(DATA_KEY);
+          if (raw && raw.length > 0) {
+            info.hasRaw = true;
+            info.raw = raw;
+            try {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object') {
+                info.validJson = true;
+                info.parsed = parsed;
+              }
+            } catch (e1) {
+              info.validJson = false;
+            }
+          }
+          var snapRaw = localStorage.getItem(SNAP_KEY);
+          if (snapRaw) {
+            try {
+              var sp = JSON.parse(snapRaw);
+              if (sp && sp.app === 'DachLog' && sp.data) {
+                info.hasSnap = true;
+                info.snapInfo = 'v' + (sp.version || '?') + (sp.savedAt ? (' · ' + String(sp.savedAt).slice(0, 16).replace('T', ' ')) : '');
+              }
+            } catch (e2) { /* ignore */ }
+          }
+        } catch (e0) { /* storage blocked */ }
+        return info;
+      }
+
+      function triggerRescueBackup() {
+        try {
+          var info = readStorageSummary();
+          var nowIso = new Date().toISOString();
+          var uiObj = {};
+          try {
+            var rawUi = localStorage.getItem(UI_KEY);
+            if (rawUi) uiObj = JSON.parse(rawUi);
+          } catch (eUi) { uiObj = {}; }
+
+          var payload;
+          var filename;
+          if (info.validJson && info.parsed) {
+            payload = {
+              app: 'DachLog',
+              version: GUARD_VER,
+              exportedAt: nowIso,
+              rescueExport: true,
+              ui: uiObj,
+              data: info.parsed
+            };
+            filename = 'DachLog-Notfall-Backup-' + isoToday() + '.json';
+          } else if (info.hasRaw) {
+            payload = {
+              app: 'DachLog',
+              version: GUARD_VER,
+              exportedAt: nowIso,
+              rescueRawExport: true,
+              rawDataString: info.raw,
+              ui: uiObj
+            };
+            filename = 'DachLog-Rohdaten-Notfall-' + isoToday() + '.json';
+          } else {
+            window.alert('Im lokalen Speicher wurden keine gespeicherten DachLog-Daten gefunden.');
+            return;
+          }
+
+          var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+
+          var btn = document.getElementById('btnBootRescueBackup');
+          if (btn) btn.textContent = '✓ Notfall-Backup gesichert (erneut laden)';
+        } catch (err) {
+          window.alert('Backup konnte nicht erstellt werden: ' + (err && err.message ? err.message : String(err)));
+        }
+      }
+
+      function triggerRescueRestoreSnap() {
+        try {
+          var snapRaw = localStorage.getItem(SNAP_KEY);
+          if (!snapRaw) {
+            window.alert('Kein interner Notfall-Schnappschuss vorhanden.');
+            return;
+          }
+          var sp = JSON.parse(snapRaw);
+          if (!sp || sp.app !== 'DachLog' || !sp.data) {
+            window.alert('Der interne Notfall-Schnappschuss ist ungültig.');
+            return;
+          }
+          var ok = window.confirm('Internen Notfall-Stand (v' + (sp.version || '?') + ') wiederherstellen und DachLog neu laden?');
+          if (!ok) return;
+          localStorage.setItem(DATA_KEY, JSON.stringify(sp.data));
+          if (sp.ui && typeof sp.ui === 'object') {
+            localStorage.setItem(UI_KEY, JSON.stringify(sp.ui));
+          }
+          window.location.reload();
+        } catch (err) {
+          window.alert('Wiederherstellung fehlgeschlagen: ' + (err && err.message ? err.message : String(err)));
+        }
+      }
+
+      function triggerRescueReload() {
+        var doReload = function () {
+          var cleanUrl = window.location.href.split('?')[0].split('#')[0];
+          window.location.replace(cleanUrl + '?dachlog_rescue=' + Date.now());
+        };
+        try {
+          if ('caches' in window && typeof caches.keys === 'function') {
+            caches.keys().then(function (keys) {
+              return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+            }).then(doReload, doReload);
+          } else {
+            doReload();
+          }
+        } catch (err) {
+          doReload();
+        }
+      }
+
+      function showBootRescue(reasonText) {
+        if (window.__dachlogBootRescueShown) {
+          var errElAdd = document.getElementById('bootRescueErrText');
+          if (errElAdd && reasonText && errElAdd.textContent.indexOf(reasonText) === -1) {
+            errElAdd.textContent += '\n' + String(reasonText);
+          }
+          return;
+        }
+        window.__dachlogBootRescueShown = true;
+
+        var overlay = document.getElementById('bootRescueOverlay');
+        var statEl = document.getElementById('bootRescueStat');
+        var errEl = document.getElementById('bootRescueErrText');
+        var btnBackup = document.getElementById('btnBootRescueBackup');
+        var btnSnap = document.getElementById('btnBootRescueRestoreSnap');
+        var btnReload = document.getElementById('btnBootRescueReload');
+
+        var info = readStorageSummary();
+        if (statEl) {
+          if (info.validJson && info.parsed) {
+            var pCnt = Array.isArray(info.parsed.projects) ? info.parsed.projects.length : 0;
+            var dCnt = Array.isArray(info.parsed.timeEntries) ? info.parsed.timeEntries.length : 0;
+            var jCnt = Array.isArray(info.parsed.jobSheets) ? info.parsed.jobSheets.length : 0;
+            statEl.classList.remove('is-warn');
+            statEl.textContent = '✓ Deine Daten sind sicher im Speicher: ' + pCnt + ' Baustellen · ' + dCnt + ' Tageinträge · ' + jCnt + ' Nachweise.';
+          } else if (info.hasRaw) {
+            statEl.classList.add('is-warn');
+            statEl.textContent = '⚠️ Speicherdaten vorhanden, aber beschädigt. Bitte zuerst das Rohdaten-Backup sichern oder den Notfall-Stand wiederherstellen.';
+          } else {
+            statEl.classList.add('is-warn');
+            statEl.textContent = 'Hinweis: Noch keine gespeicherten Daten im lokalen Speicher gefunden.';
+          }
+        }
+
+        if (btnSnap) {
+          if (info.hasSnap) {
+            btnSnap.classList.remove('hidden');
+            btnSnap.textContent = '↺ Notfall-Stand wiederherstellen (' + info.snapInfo + ')';
+          } else {
+            btnSnap.classList.add('hidden');
+          }
+        }
+
+        if (errEl) {
+          errEl.textContent = String(reasonText || 'App-Start wurde nicht innerhalb von 3,5 Sekunden abgeschlossen.');
+        }
+
+        if (btnBackup && !btnBackup.__bound) {
+          btnBackup.__bound = true;
+          btnBackup.addEventListener('click', triggerRescueBackup);
+        }
+        if (btnSnap && !btnSnap.__bound) {
+          btnSnap.__bound = true;
+          btnSnap.addEventListener('click', triggerRescueRestoreSnap);
+        }
+        if (btnReload && !btnReload.__bound) {
+          btnReload.__bound = true;
+          btnReload.addEventListener('click', triggerRescueReload);
+        }
+
+        if (overlay) overlay.classList.remove('hidden');
+      }
+
+      window.__dachlogShowBootRescue = showBootRescue;
+
+      window.addEventListener('error', function (ev) {
+        if (window.__dachlogBooted) return;
+        var msg = (ev && ev.message) ? ev.message : 'Skriptfehler beim Start';
+        if (ev && ev.lineno) msg += ' (Zeile ' + ev.lineno + ')';
+        showBootRescue(msg);
+      });
+
+      window.addEventListener('unhandledrejection', function (ev) {
+        if (window.__dachlogBooted) return;
+        var r = ev && ev.reason;
+        var msg = (r && r.message) ? r.message : String(r || 'Unbehandelter Startfehler');
+        showBootRescue(msg);
+      });
+
+      function armWatchdog() {
+        setTimeout(function () {
+          if (!window.__dachlogBooted) {
+            showBootRescue('Start-Wächter: Haupt-Skript wurde nicht vollständig ausgeführt (möglicher Syntax- oder Ladefehler).');
+          }
+        }, 3500);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', armWatchdog);
+      } else {
+        armWatchdog();
+      }
+    })();
+  </script>
 
   <script>
     (function () {
@@ -7027,14 +7439,13 @@
       const LICENSE_STORAGE_KEY = 'dachlog_license_v1';
       const LICENSE_ENDPOINT_URL = ''; // Hier später die Google Apps Script /exec-URL eintragen (leer = Sperre aus)
       const LICENSE_OFFLINE_GRACE_DAYS = 30;
-      const APP_VERSION = '1.8.1';
+      const APP_VERSION = '1.9.2';
       const APP_CHANGELOG = [
-        'Baustellenstunden- & Materialnachweis als durchgehendes Formular mit 1-Tipp-Sprungleiste, einklappbaren Bereichen & festem Abschluss-Block',
-        'Baustellen-Taschenrechner (🧮) direkt im Material-Bereich mit deutschem Komma & optionaler Formel-Übernahme in Klammern',
-        'App-weites Long-Press-Kachelmenü (2×2 mit Vibration & ⋮-Button) für Baustellen, Nachweise/Aufmaße, Materialliste/Bus & Mängel/Hof',
-        'Kundenunterschrift mit dynamischer DPR-Schärfe & Durchschrift-Zeitstempel erst nach erfolgreichem Teilen',
-        'Vollständige globale Suche & Baustellen-Zusammenfassung (A4-PDF) inkl. Geräten, Entsorgung, Büro-Ampel & Nachweis-Aufmaßen',
-        'Entschlacktes Baustellen-Formular (Laufend / Archiv), aufgeräumtes Setup & einheitliches Versand-Menü'
+        'Setup-Felder (Arbeitszeit, Urlaub, Überstunden-Übertrag) und alle Anzeigen komplett auf exakte Brüche (¼, ½, ¾) umgestellt – fehlertolerante Eingabe bleibt aktiv',
+        'Tages-Editor zeigt bei Urlaub, Krank, Schlechtwetter & Feiertag konsistent das echte Arbeits-Soll; gemischte Tage (Teil-Arbeit + Abwesenheit) ohne Doppelzählung',
+        'Freitags-Check „Zettel raus?“ schaltet gezielt Zettel 1 (auch bei offenem Zettel 2) und Sonntags-Hinweis erscheint bei Monatswechsel nur im passenden Teil',
+        'Mehrtages-Buchung spart auch Starttage am Wochenende/Feiertag aus + Sicherheitsabfrage bei Einzel-Urlaub an freien Tagen',
+        'Fehlerbereinigungen bei abgebrochener Unterschrifts-Warnung, Kundenunterschrift-Speicherung, Aufmaß-Long-Press-Status & Start-Schutz'
       ];
       const DEFAULT_WORD_DICTS = {
         material: ['Dachlatten', 'Konterlatten', 'Unterspannbahn', 'Glaswolle', 'Holzfaser', 'Dachziegel', 'Firstziegel', 'Schrauben', 'Dichtband', 'Zinkblech', 'OSB-Platte', 'KVH'],
@@ -7139,6 +7550,7 @@
         };
       }
 
+      let appDataCorruptGuard = false;
       let uiState = loadUiState();
       let appData = loadAppData();
       let projectSearch = '';
@@ -7168,6 +7580,7 @@
       let wkTravelByProject = false;
       let pendingUpdateInfo = null;
       let updateBannerDismissed = false;
+      let updateBackupDoneForVersion = null;
       let lastUpdateCheckAt = 0;
 
       // Day Editor State
@@ -7672,6 +8085,7 @@
       const cockpitWeekTarget = document.getElementById('cockpitWeekTarget');
       const cockpitWeekBooked = document.getElementById('cockpitWeekBooked');
       const cockpitWeekBalance = document.getElementById('cockpitWeekBalance');
+      const cockpitWeekAbsences = document.getElementById('cockpitWeekAbsences');
       const cockpitAcctBar = document.getElementById('cockpitAcctBar');
       const cockpitTimeAcct = document.getElementById('cockpitTimeAcct');
       const cockpitVacAcct = document.getElementById('cockpitVacAcct');
@@ -7705,6 +8119,7 @@
       const mlSumTravel = document.getElementById('mlSumTravel');
       const mlSumTarget = document.getElementById('mlSumTarget');
       const mlSumBalance = document.getElementById('mlSumBalance');
+      const mlAbsenceStrip = document.getElementById('mlAbsenceStrip');
       const monthListContainer = document.getElementById('monthListContainer');
 
       // Week View & Wochenzettel DOM (2B)
@@ -7719,6 +8134,7 @@
       const wkSumTravel = document.getElementById('wkSumTravel');
       const wkSumTarget = document.getElementById('wkSumTarget');
       const wkSumBalance = document.getElementById('wkSumBalance');
+      const wkAbsenceStrip = document.getElementById('wkAbsenceStrip');
       const weekDaysContainer = document.getElementById('weekDaysContainer');
       const wkPageInfoBadge = document.getElementById('wkPageInfoBadge');
       const wkStampNotice = document.getElementById('wkStampNotice');
@@ -7744,12 +8160,14 @@
       const updateBannerVer = document.getElementById('updateBannerVer');
       const updateBannerIntro = document.getElementById('updateBannerIntro');
       const updateChangelogList = document.getElementById('updateChangelogList');
-      const btnUpdateBackupAndApply = document.getElementById('btnUpdateBackupAndApply');
-      const btnUpdateOnlyApply = document.getElementById('btnUpdateOnlyApply');
+      const updateBackupStatusBox = document.getElementById('updateBackupStatusBox');
+      const btnUpdateBackupStep = document.getElementById('btnUpdateBackupStep');
+      const btnUpdateApplyStep = document.getElementById('btnUpdateApplyStep');
       const btnUpdateDismiss = document.getElementById('btnUpdateDismiss');
       const emergencySnapBox = document.getElementById('emergencySnapBox');
       const emergencySnapInfo = document.getElementById('emergencySnapInfo');
       const btnRestoreEmergencySnap = document.getElementById('btnRestoreEmergencySnap');
+      const setupChangelogTitle = document.getElementById('setupChangelogTitle');
       const setupChangelogList = document.getElementById('setupChangelogList');
       const printSheetHost = document.getElementById('printSheetHost');
 
@@ -8008,58 +8426,129 @@
         return Math.round((m / 60) * 10000) / 10000;
       }
 
-      function formatMinutesHM(totalMin) {
+      // Kompakt für schmale DIN-A5-Tageskästchen (M D M D F S): "26 m" / "1h" / "1h 12m"
+      function formatMinutesCell(totalMin) {
         const m = Math.max(0, Math.round(Number(totalMin) || 0));
         if (m === 0) return '';
         const h = Math.floor(m / 60);
         const rem = m % 60;
-        return h + ':' + String(rem).padStart(2, '0');
+        if (h === 0) return rem + ' m';
+        if (rem === 0) return h + 'h';
+        return h + 'h ' + rem + 'm';
       }
 
+      // Einheitliche lesbare Zeitangabe: "0 Min." / "26 Min." / "1 Std." / "1 Std. 12 Min."
       function formatMinutesLabel(totalMin) {
         const m = Math.max(0, Math.round(Number(totalMin) || 0));
-        if (m === 0) return '0 Min';
+        if (m === 0) return '0 Min.';
         const h = Math.floor(m / 60);
         const rem = m % 60;
-        if (h === 0) return rem + ' Min';
-        if (rem === 0) return h + ' Std';
-        return h + ' Std ' + String(rem).padStart(2, '0') + ' Min';
+        if (h === 0) return rem + ' Min.';
+        if (rem === 0) return h + ' Std.';
+        return h + ' Std. ' + rem + ' Min.';
       }
 
       function formatTravelCompact(totalMin) {
-        const m = Math.max(0, Math.round(Number(totalMin) || 0));
-        if (m === 0) return '0 Min';
-        if (m < 60) return m + ' Min';
-        return formatMinutesHM(m) + ' h';
+        return formatMinutesLabel(totalMin);
       }
 
       function formatTravelPlusF(totalMin) {
         const m = Math.max(0, Math.round(Number(totalMin) || 0));
         if (m <= 0) return '';
-        if (m < 60) return '+' + m + ' Min F';
-        return '+' + formatMinutesHM(m) + ' h F';
+        return '+' + formatMinutesLabel(m) + ' F';
       }
 
       function formatTravelPlusFull(totalMin) {
         const m = Math.max(0, Math.round(Number(totalMin) || 0));
         if (m <= 0) return '';
-        if (m < 60) return '+' + m + ' Min Fahrt';
         return '+' + formatMinutesLabel(m) + ' Fahrt';
       }
 
+      // Exakte Bruch-Darstellung für Arbeitsstunden (¼, ½, ¾ – niemals 7,25 auf 7,3 runden!)
+      function formatHoursFrac(val, opts) {
+        const num = Number(val) || 0;
+        const r = round2(num);
+        if (Math.abs(r) < 0.005) return (opts && opts.blankZero) ? '' : '0';
+        const sign = r < 0 ? '-' : '';
+        const abs = Math.abs(r);
+        const q = abs * 4;
+        const qRound = Math.round(q);
+        if (Math.abs(q - qRound) < 0.015) {
+          const whole = Math.floor(qRound / 4);
+          const rem = qRound % 4;
+          const fracs = ['', '¼', '½', '¾'];
+          if (rem === 0) return sign + String(whole);
+          if (whole === 0) return sign + fracs[rem];
+          return sign + whole + ' ' + fracs[rem];
+        }
+        const dec = (Math.round(abs * 100) % 10 === 0) ? 1 : 2;
+        return sign + formatNumDE(abs, dec);
+      }
+
+      function formatHoursH(val) {
+        return formatHoursFrac(val) + ' h';
+      }
+
+      function formatHoursInput(val) {
+        if (val === '' || val === null || val === undefined) return '';
+        const n = parseDecimalDE(val);
+        if (!isFinite(n) || n <= 0.004) return '';
+        return formatHoursFrac(n);
+      }
+
+      function getActiveHourFraction(val) {
+        const n = Math.max(0, parseDecimalDE(val));
+        if (n <= 0.004) return 0;
+        const frac = round2(n - Math.floor(n + 0.0001));
+        if (Math.abs(frac - 0.25) < 0.02) return 0.25;
+        if (Math.abs(frac - 0.5) < 0.02) return 0.5;
+        if (Math.abs(frac - 0.75) < 0.02) return 0.75;
+        return 0;
+      }
+
+      function toggleHourFraction(currentVal, fracVal) {
+        const cur = Math.max(0, parseDecimalDE(currentVal));
+        const whole = Math.floor(cur + 0.0001);
+        const active = getActiveHourFraction(cur);
+        if (Math.abs(active - fracVal) < 0.02) {
+          return whole;
+        }
+        return round2(whole + fracVal);
+      }
 
       function formatSignedH(val, compact) {
         const r = round2(val);
-        if (Math.abs(r) < 0.005) return compact ? '±0' : '0,0 h';
+        if (Math.abs(r) < 0.005) return compact ? '±0' : '0 h';
         const sign = r > 0 ? '+' : '-';
-        const abs = Math.abs(r);
-        const dec = (Math.round(abs * 100) % 10 === 0) ? 1 : 2;
-        return sign + formatNumDE(abs, dec) + (compact ? '' : ' h');
+        const absStr = formatHoursFrac(Math.abs(r));
+        return sign + absStr + (compact ? '' : ' h');
+      }
+
+      function parseFractionNumberDE(val) {
+        if (typeof val === 'number') return isFinite(val) ? val : null;
+        let s = String(val == null ? '' : val).trim();
+        if (!s) return null;
+        // Einheit am Ende tolerieren ("7 ¼ h", "8,5 Std.")
+        s = s.replace(/\s*(?:std\.?|h)\s*$/i, '').trim();
+        if (!s) return null;
+        // Unicode-Brüche & Text-Brüche: "7 ¼", "7¼", "¼", "7 1/4", "-1 ½", "3/4"
+        const fracMap = { '¼': 0.25, '½': 0.5, '¾': 0.75, '1/4': 0.25, '1/2': 0.5, '3/4': 0.75 };
+        const mFrac = s.match(/^([+-]?)\s*(\d+)?\s*(?:\+\s*)?(¼|½|¾|1\/4|1\/2|3\/4)$/);
+        if (mFrac) {
+          const sign = (mFrac[1] === '-') ? -1 : 1;
+          const whole = mFrac[2] ? parseInt(mFrac[2], 10) : 0;
+          const fv = fracMap[mFrac[3]];
+          if (isFinite(whole) && fv !== undefined) {
+            return round2(sign * (whole + fv));
+          }
+        }
+        return null;
       }
 
       function normalizeDecimalStringDE(val) {
         let s = String(val == null ? '' : val).trim();
         if (!s) return '';
+        s = s.replace(/\s*(?:std\.?|h)\s*$/i, '').trim();
         s = s.replace(/[€\s\u00A0]+/g, '');
         if (!s) return '';
         const lastComma = s.lastIndexOf(',');
@@ -8084,6 +8573,8 @@
 
       function parseOptionalDecimalDE(val) {
         if (typeof val === 'number') return isFinite(val) ? val : null;
+        const fracN = parseFractionNumberDE(val);
+        if (fracN !== null) return fracN;
         const s = normalizeDecimalStringDE(val);
         if (!s || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return null;
         const n = parseFloat(s);
@@ -8092,6 +8583,8 @@
 
       function parseDecimalDE(val) {
         if (typeof val === 'number') return isFinite(val) ? val : 0;
+        const fracN = parseFractionNumberDE(val);
+        if (fracN !== null) return fracN;
         const s = normalizeDecimalStringDE(val);
         if (!s) return 0;
         const n = parseFloat(s);
@@ -8103,6 +8596,75 @@
         const n = parseDecimalDE(val);
         if (!isFinite(n)) return '';
         return String(round2(n)).replace('.', ',');
+      }
+
+      // Hilfsfunktionen für sauber getrennte Abwesenheiten (Urlaub, Krank, Schlechtwetter, Feiertag ...)
+      function getDayWorkTargetAndAbsence(isoDate, rec, holName) {
+        const baseTarget = getDailyTargetHours(isoDate);
+        if (baseTarget <= 0) {
+          return { workTarget: 0, absStatus: null, absDays: 0, absHours: 0 };
+        }
+        const status = rec ? (rec.status || 'work') : (holName ? 'holiday' : null);
+        if (!status || status === 'work') {
+          return { workTarget: baseTarget, absStatus: null, absDays: 0, absHours: 0 };
+        }
+        let workedHours = 0;
+        if (rec && Array.isArray(rec.entries)) {
+          rec.entries.forEach((e) => {
+            workedHours += Math.max(0, parseDecimalDE(e.workHours));
+          });
+          workedHours = round2(workedHours);
+        }
+        const remAbsenceHours = Math.max(0, round2(baseTarget - workedHours));
+        if (status === 'vacation') {
+          const vf = (rec && Number(rec.vacationFactor) === 0.5) ? 0.5 : 1;
+          const plannedAbs = round2(baseTarget * vf);
+          return {
+            workTarget: round2(baseTarget * (1 - vf)),
+            absStatus: 'vacation',
+            absDays: vf,
+            absHours: workedHours > 0 ? Math.min(plannedAbs, remAbsenceHours) : plannedAbs
+          };
+        }
+        if (status === 'overtime_off') {
+          // Überstundenabbau senkt das Zeitkonto regulär gegen das Soll
+          return {
+            workTarget: baseTarget,
+            absStatus: 'overtime_off',
+            absDays: 1,
+            absHours: workedHours > 0 ? remAbsenceHours : baseTarget
+          };
+        }
+        // Feiertag, Krank, Kind krank, Schlechtwetter, Kurzarbeit, Unbezahlter Urlaub:
+        // Arbeits-Soll = 0, Abwesenheits-Stunden separat geführt (bei Teil-Arbeit auf Reststunden begrenzt)
+        return {
+          workTarget: 0,
+          absStatus: status,
+          absDays: 1,
+          absHours: workedHours > 0 ? remAbsenceHours : baseTarget
+        };
+      }
+
+      function addAbsenceBucket(absMap, absOrder, status, days, hours) {
+        if (!status || (days <= 0 && hours <= 0)) return;
+        if (!absMap[status]) {
+          absMap[status] = { status: status, days: 0, hours: 0 };
+          absOrder.push(status);
+        }
+        absMap[status].days = round2(absMap[status].days + days);
+        absMap[status].hours = round2(absMap[status].hours + hours);
+      }
+
+      function formatAbsenceSummaryText(absMap, absOrder) {
+        if (!absOrder || absOrder.length === 0) return '';
+        return absOrder.map((st) => {
+          const b = absMap[st];
+          if (!b) return '';
+          const lbl = (DAY_STATUS_META[st] && DAY_STATUS_META[st].label) ? DAY_STATUS_META[st].label : st;
+          const dStr = formatHoursFrac(b.days) + ' T';
+          const hStr = b.hours > 0 ? (' (' + formatHoursH(b.hours) + ')') : '';
+          return lbl + ' ' + dStr + hStr;
+        }).filter(Boolean).join(' · ');
       }
 
       function parseMmdd(mmdd, fallback) {
@@ -8235,16 +8797,33 @@
       }
 
       function loadAppData() {
+        let raw = null;
         try {
-          const raw = localStorage.getItem(DATA_STORAGE_KEY);
-          if (!raw) return createDefaultData();
-          return mergeAppData(JSON.parse(raw));
+          raw = localStorage.getItem(DATA_STORAGE_KEY);
         } catch (err) {
+          return createDefaultData();
+        }
+        if (!raw) return createDefaultData();
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') {
+            throw new Error('Ungültige Datenstruktur');
+          }
+          return mergeAppData(parsed);
+        } catch (err) {
+          appDataCorruptGuard = true;
+          if (typeof window.__dachlogShowBootRescue === 'function') {
+            window.__dachlogShowBootRescue('Lokaler Speicher konnte nicht gelesen werden (' + (err && err.message ? err.message : 'JSON-Fehler') + '). Bestehende Daten wurden nicht überschrieben.');
+          }
           return createDefaultData();
         }
       }
 
       function saveAppData() {
+        if (appDataCorruptGuard) {
+          showToast('Schreibschutz aktiv – bitte zuerst Notfall-Backup sichern!');
+          return;
+        }
         appData.updatedAt = new Date().toISOString();
         try {
           localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify(appData));
@@ -8518,14 +9097,17 @@
         let target = 0;
         let balance = 0;
         let bookedDays = 0;
+        const absMap = {};
+        const absOrder = [];
 
         for (let i = 0; i < 7; i++) {
           const iso = addDaysIso(mon, i);
           const rec = getDayRecord(iso);
           const sum = computeDaySummary(iso, rec);
-          const isHoliday = Boolean(sum.holidayName) || (rec && rec.status === 'holiday');
-          if (!isHoliday) {
-            target = round2(target + sum.targetHours);
+          const split = getDayWorkTargetAndAbsence(iso, rec, sum.holidayName);
+          target = round2(target + split.workTarget);
+          if (split.absStatus) {
+            addAbsenceBucket(absMap, absOrder, split.absStatus, split.absDays, split.absHours);
           }
           if (rec) {
             work = round2(work + sum.workHours);
@@ -8544,7 +9126,8 @@
           travel: minutesToExactHours(travelMinutes),
           target: target,
           balance: balance,
-          bookedDays: bookedDays
+          bookedDays: bookedDays,
+          absenceText: formatAbsenceSummaryText(absMap, absOrder)
         };
       }
 
@@ -8591,6 +9174,37 @@
           return 'moved_office';
         }
         return 'same';
+      }
+
+      function deleteProjectCleanly(p) {
+        if (!p) return;
+        const pid = p.id;
+        const pName = String(p.name || '');
+        const pPlace = String(p.place || '');
+        (appData.jobSheets || []).forEach((j) => {
+          if (j && j.projectId === pid) {
+            if (!j.projectName) j.projectName = pName;
+            if (!j.place && pPlace) j.place = pPlace;
+            j.projectId = '';
+          }
+        });
+        (appData.measures || []).forEach((m) => {
+          if (m && m.projectId === pid) {
+            if (!m.projectName) m.projectName = pName;
+            if (!m.place && pPlace) m.place = pPlace;
+            m.projectId = '';
+          }
+        });
+        (appData.timeEntries || []).forEach((dayRec) => {
+          (dayRec && dayRec.entries || []).forEach((e) => {
+            if (e && e.projectId === pid) {
+              if (!e.projectName) e.projectName = pName;
+              if (!e.place && pPlace) e.place = pPlace;
+              e.projectId = '';
+            }
+          });
+        });
+        appData.projects = appData.projects.filter((x) => x.id !== pid);
       }
 
       function getProjectTotals(projId) {
@@ -8898,7 +9512,7 @@
             const matCnt = (j.materials || []).length;
             const metaParts = [
               rng.label,
-              hrs.total > 0 ? (formatNumDE(hrs.total, 1) + ' h') : '',
+              hrs.total > 0 ? formatHoursH(hrs.total) : '',
               matCnt > 0 ? (matCnt + ' Mat.') : ''
             ].filter(Boolean).join(' · ');
             return (
@@ -8924,9 +9538,9 @@
         cockpitWeekTitle.textContent = 'Diese Woche';
         cockpitWeekRange.textContent = 'KW ' + wk.kw + ' · ' + formatDateDE(wk.startIso).slice(0, 6) + '–' + formatDateDE(wk.endIso).slice(0, 6);
 
-        const wkWorkReal = formatNumDE(wk.work, 1) + ' h';
+        const wkWorkReal = formatHoursH(wk.work);
         const wkTravelReal = wk.travelMinutes > 0 ? formatTravelPlusF(wk.travelMinutes) : 'Mo–So';
-        const wkTargetReal = formatNumDE(wk.target, 1) + ' h';
+        const wkTargetReal = formatHoursH(wk.target);
         const wkBalReal = formatSignedH(wk.balance, false);
 
         cockpitWeekWork.setAttribute('data-real', wkWorkReal);
@@ -8944,8 +9558,18 @@
         cockpitWeekBalance.textContent = uiState.discreet ? '•••' : wkBalReal;
         cockpitWeekBalance.className = 'week-kpi-val discreet-val ' + (wk.balance > 0.005 ? 'is-ok' : (wk.balance < -0.005 ? 'is-err' : ''));
 
+        if (cockpitWeekAbsences) {
+          if (wk.absenceText) {
+            cockpitWeekAbsences.innerHTML = '<strong>Getrennt:</strong> <span class="discreet-val" data-real="' + escHtml(wk.absenceText) + '">' + (uiState.discreet ? '•••' : escHtml(wk.absenceText)) + '</span>';
+            cockpitWeekAbsences.classList.remove('hidden');
+          } else {
+            cockpitWeekAbsences.innerHTML = '';
+            cockpitWeekAbsences.classList.add('hidden');
+          }
+        }
+
         const timeAcctReal = formatSignedH(acct.timeTotal, false);
-        const vacAcctReal = formatNumDE(acct.vacRemaining, 1) + ' T';
+        const vacAcctReal = formatHoursFrac(acct.vacRemaining) + ' T';
         cockpitTimeAcct.setAttribute('data-real', timeAcctReal);
         cockpitTimeAcct.textContent = uiState.discreet ? '•••' : timeAcctReal;
         cockpitTimeAcct.style.color = (acct.timeTotal > 0.005 ? 'var(--ok)' : (acct.timeTotal < -0.005 ? 'var(--err)' : 'var(--text)'));
@@ -9096,7 +9720,7 @@
       function renderAccountsStrip() {
         const acct = computeRunningAccounts();
         const timeReal = formatSignedH(acct.timeTotal, false);
-        const vacReal = formatNumDE(acct.vacRemaining, 1) + ' T';
+        const vacReal = formatHoursFrac(acct.vacRemaining) + ' T';
 
         calTimeAcctVal.setAttribute('data-real', timeReal);
         calTimeAcctVal.textContent = uiState.discreet ? '•••' : timeReal;
@@ -9280,6 +9904,8 @@
         let sumTravelMin = 0;
         let sumTarget = 0;
         let sumBalance = 0;
+        const mlAbsMap = {};
+        const mlAbsOrder = [];
         let rowsHtml = '';
 
         for (let d = 1; d <= daysInMonth; d++) {
@@ -9292,9 +9918,10 @@
           const sum = computeDaySummary(iso, rec);
           const holName = holidays[iso] || null;
 
-          const isHolidayEff = Boolean(holName) || (rec && rec.status === 'holiday');
-          if (!isHolidayEff) {
-            sumTarget = round2(sumTarget + sum.targetHours);
+          const split = getDayWorkTargetAndAbsence(iso, rec, holName);
+          sumTarget = round2(sumTarget + split.workTarget);
+          if (split.absStatus) {
+            addAbsenceBucket(mlAbsMap, mlAbsOrder, split.absStatus, split.absDays, split.absHours);
           }
           if (rec) {
             sumWork = round2(sumWork + sum.workHours);
@@ -9342,12 +9969,12 @@
           } else if (rec && rec.note) {
             subLine = rec.note;
           } else if (!isWknd) {
-            subLine = 'Soll ' + formatNumDE(sum.targetHours, 1) + ' h';
+            subLine = 'Soll ' + formatHoursH(sum.targetHours);
           }
 
           let rightHtml = '';
           if (rec) {
-            const hrsReal = formatNumDE(sum.workHours, 2) + ' h';
+            const hrsReal = formatHoursH(sum.workHours);
             const trvReal = sum.travelMinutes > 0 ? formatTravelPlusF(sum.travelMinutes) : '';
             const balReal = formatSignedH(sum.balance, false);
             const balCls = sum.balance > 0.005 ? 'is-pos' : (sum.balance < -0.005 ? 'is-neg' : 'is-muted');
@@ -9376,9 +10003,9 @@
             '</button>';
         }
 
-        const wReal = formatNumDE(sumWork, 1) + ' h';
+        const wReal = formatHoursH(sumWork);
         const tReal = formatTravelCompact(sumTravelMin);
-        const sReal = formatNumDE(sumTarget, 1) + ' h';
+        const sReal = formatHoursH(sumTarget);
         const bReal = formatSignedH(sumBalance, false);
 
         mlSumWork.setAttribute('data-real', wReal);
@@ -9390,6 +10017,17 @@
         mlSumBalance.setAttribute('data-real', bReal);
         mlSumBalance.textContent = uiState.discreet ? '•••' : bReal;
         mlSumBalance.className = 'day-sum-val discreet-val ' + (sumBalance > 0.005 ? 'is-pos' : (sumBalance < -0.005 ? 'is-neg' : ''));
+
+        const mlAbsText = formatAbsenceSummaryText(mlAbsMap, mlAbsOrder);
+        if (mlAbsenceStrip) {
+          if (mlAbsText) {
+            mlAbsenceStrip.innerHTML = '<strong>Abwesenheit (getrennt):</strong> <span class="discreet-val" data-real="' + escHtml(mlAbsText) + '">' + (uiState.discreet ? '•••' : escHtml(mlAbsText)) + '</span>';
+            mlAbsenceStrip.classList.remove('hidden');
+          } else {
+            mlAbsenceStrip.innerHTML = '';
+            mlAbsenceStrip.classList.add('hidden');
+          }
+        }
 
         monthListContainer.innerHTML = rowsHtml;
       }
@@ -9404,7 +10042,7 @@
 
         selDayTitle.textContent = dowName + ', ' + formatDateDE(selectedDayIso) + ' · KW ' + kw;
         selDaySub.textContent =
-          seasonLabel + ' · Soll ' + formatNumDE(sum.targetHours, 1) + ' h' +
+          seasonLabel + ' · Soll ' + formatHoursH(sum.targetHours) +
           (sum.holidayName ? (' · ' + sum.holidayName) : '');
 
         if (sum.effectiveStatus && DAY_STATUS_META[sum.effectiveStatus]) {
@@ -9419,7 +10057,7 @@
         if (!rec) {
           const hint = sum.holidayName
             ? 'Gesetzlicher Feiertag (' + escHtml(sum.holidayName) + '). Bei Bedarf trotzdem Arbeit oder Notiz eintragen.'
-            : (sum.targetHours === 0 ? 'Wochenende (0,0 h Soll). Jede gebuchte Stunde zählt voll als Plusstunde.' : 'Noch keine Stunden oder Status für diesen Tag eingetragen.');
+            : (sum.targetHours === 0 ? 'Wochenende (0 h Soll). Jede gebuchte Stunde zählt voll als Plusstunde.' : 'Noch keine Stunden oder Status für diesen Tag eingetragen.');
           selDayContent.innerHTML = '<p class="muted">' + hint + '</p>';
           btnOpenDayEditor.textContent = '+ Tag buchen';
           return;
@@ -9430,7 +10068,7 @@
         let html = '';
 
         const balReal = formatSignedH(sum.balance, false);
-        const workReal = formatNumDE(sum.workHours, 2) + ' h';
+        const workReal = formatHoursH(sum.workHours);
         const travelReal = formatMinutesLabel(sum.travelMinutes) + (sum.travelCountsActive && sum.travelMinutes > 0 ? ' (angerechnet)' : '');
         const balColor = sum.balance > 0.005 ? 'var(--ok)' : (sum.balance < -0.005 ? 'var(--err)' : 'var(--text)');
 
@@ -9470,8 +10108,8 @@
                   (subParts ? '<div class="day-entry-sub">' + escHtml(subParts) + '</div>' : '') +
                 '</div>' +
                 '<div class="day-entry-hrs">' +
-                  '<div class="day-entry-work discreet-val" data-real="' + escHtml(formatNumDE(wH, 2) + ' h') + '">' +
-                    (uiState.discreet ? '•••' : escHtml(formatNumDE(wH, 2) + ' h')) +
+                  '<div class="day-entry-work discreet-val" data-real="' + escHtml(formatHoursH(wH)) + '">' +
+                    (uiState.discreet ? '•••' : escHtml(formatHoursH(wH))) +
                   '</div>' +
                   (tFull ? '<div class="day-entry-travel discreet-val" data-real="' + escHtml(tFull) + '">' + (uiState.discreet ? '••' : escHtml(tFull)) + '</div>' : '') +
                 '</div>' +
@@ -9480,7 +10118,7 @@
             );
           }).join('');
         } else if (rec.status === 'vacation') {
-          html += '<p class="muted">' + (Number(rec.vacationFactor) === 0.5 ? 'Halber Urlaubstag (0,5 Tage).' : 'Ganzer Urlaubstag (1,0 Tag) – Soll erfüllt.') + '</p>';
+          html += '<p class="muted">' + (Number(rec.vacationFactor) === 0.5 ? 'Halber Urlaubstag (½ Tag).' : 'Ganzer Urlaubstag (1 Tag) – Soll erfüllt.') + '</p>';
         } else {
           html += '<p class="muted">Keine einzelnen Baustellen-Zeilen eingetragen.</p>';
         }
@@ -9514,18 +10152,7 @@
       function formatSheetHours(val) {
         const r = round2(Number(val) || 0);
         if (r <= 0.004) return '';
-        const q = r * 4;
-        const qRound = Math.round(q);
-        if (Math.abs(q - qRound) < 0.01) {
-          const whole = Math.floor(qRound / 4);
-          const rem = qRound % 4;
-          const fracs = ['', '¼', '½', '¾'];
-          if (rem === 0) return String(whole);
-          if (whole === 0) return fracs[rem];
-          return whole + ' ' + fracs[rem];
-        }
-        const dec = (Math.round(r * 100) % 10 === 0) ? 1 : 2;
-        return formatNumDE(r, dec);
+        return formatHoursFrac(r, { blankZero: true });
       }
 
       function populateWeekPickers() {
@@ -9582,6 +10209,8 @@
         let sumTravelMin = 0;
         let sumTarget = 0;
         let sumBalance = 0;
+        const wkAbsMap = {};
+        const wkAbsOrder = [];
 
         for (let i = 0; i < 7; i++) {
           const iso = addDaysIso(mon, i);
@@ -9589,9 +10218,10 @@
           const rec = getDayRecord(iso);
           const sum = computeDaySummary(iso, rec);
           const holName = getHolidayName(iso);
-          const isHolidayEff = Boolean(holName) || (rec && rec.status === 'holiday');
-          if (!isHolidayEff) {
-            sumTarget = round2(sumTarget + sum.targetHours);
+          const split = getDayWorkTargetAndAbsence(iso, rec, holName);
+          sumTarget = round2(sumTarget + split.workTarget);
+          if (split.absStatus) {
+            addAbsenceBucket(wkAbsMap, wkAbsOrder, split.absStatus, split.absDays, split.absHours);
           }
           if (rec) {
             sumWork = round2(sumWork + sum.workHours);
@@ -9676,12 +10306,15 @@
         const otChronSeen = {};
         const otDailyDetails = [[], [], [], [], [], []];
 
-        function ensureAbsenceRow(code) {
+        function ensureAbsenceRow(code, statusKey) {
           if (!absenceMap[code]) {
             absenceMap[code] = {
               kind: 'absence',
+              statusKey: statusKey || '',
               label: code,
               cells: ['', '', '', '', '', ''],
+              daysCount: 0,
+              hoursTotal: 0,
               rowTotal: 0,
               tasks: []
             };
@@ -9797,19 +10430,29 @@
             });
           }
 
-          // Abwesenheits-Kürzel (ohne Stunden, ohne private Notizen!)
+          // Abwesenheits-Kürzel (strikt von Arbeitsstunden getrennt, bei Teil-Arbeit auf Reststunden begrenzt)
+          const dayBaseTarget = getDailyTargetHours(day.iso);
           if (rec && rec.status && rec.status !== 'work') {
             const meta = DAY_STATUS_META[rec.status];
             const code = meta ? meta.sheetCode : '';
             if (code) {
-              const aRow = ensureAbsenceRow(code);
-              const mark = (rec.status === 'vacation' && Number(rec.vacationFactor) === 0.5) ? '½' : 'X';
-              aRow.cells[i] = mark;
+              const aRow = ensureAbsenceRow(code, rec.status);
+              const vf = (rec.status === 'vacation' && Number(rec.vacationFactor) === 0.5) ? 0.5 : 1;
+              const plannedAbsH = round2(dayBaseTarget * vf);
+              const dayWorkedH = day.sum ? round2(day.sum.workHours) : 0;
+              const effectiveAbsH = dayWorkedH > 0
+                ? Math.min(plannedAbsH, Math.max(0, round2(dayBaseTarget - dayWorkedH)))
+                : plannedAbsH;
+              aRow.cells[i] = (vf === 0.5) ? '½' : 'X';
+              aRow.daysCount = round2(aRow.daysCount + vf);
+              aRow.hoursTotal = round2(aRow.hoursTotal + effectiveAbsH);
             }
           } else if (!rec && day.holName && i < 5) {
             // Automatischer Niedersachsen-Feiertag Mo–Fr (nicht ungefragt am Samstag)
-            const aRow = ensureAbsenceRow('F');
+            const aRow = ensureAbsenceRow('F', 'holiday');
             aRow.cells[i] = 'X';
+            aRow.daysCount = round2(aRow.daysCount + 1);
+            aRow.hoursTotal = round2(aRow.hoursTotal + dayBaseTarget);
           }
         }
 
@@ -9831,32 +10474,43 @@
         });
 
         // Optional: Fahrtzeit zusätzlich als eigene Zeile auf dem regulären Wochenzettel
+        // (bleibt strikt von der Arbeitsstunden-Bruchsumme unten getrennt – keine krumme Dezimal-Addition!)
         const totalTravelMin = travelDaysMin.reduce((a, b) => a + b, 0);
-        const totalMonSatTravel = round2(totalTravelMin / 60);
         if (includeTravel && totalTravelMin > 0) {
-          grandTotal = round2(grandTotal + totalMonSatTravel);
           sheetRows.push({
             kind: 'travel',
             label: 'Fahrtzeit',
-            cells: travelDaysMin.map((m) => formatMinutesHM(m)),
-            sumText: formatMinutesHM(totalTravelMin),
-            tasksText: ''
+            cells: travelDaysMin.map((m) => formatMinutesCell(m)),
+            sumText: formatMinutesLabel(totalTravelMin),
+            tasksText: 'Fahrtzeit (getrennt von Arbeitsstd.)'
           });
         }
 
-        // Abwesenheitszeilen anhängen (ohne Stunden)
+        // Abwesenheitszeilen anhängen (Spalte Summe bleibt leer, Tage & Saison-Stunden sauber in Tätigkeiten)
+        const sheetFooterParts = [];
+        if (includeTravel && totalTravelMin > 0) {
+          sheetFooterParts.push('Fahrt ' + formatMinutesLabel(totalTravelMin));
+        }
         absenceOrder.forEach((code) => {
           const a = absenceMap[code];
+          const meta = a.statusKey && DAY_STATUS_META[a.statusKey] ? DAY_STATUS_META[a.statusKey] : null;
+          const lbl = meta ? meta.label : code;
+          const dayUnit = Math.abs(a.daysCount - 1) < 0.01 ? 'Tag' : 'Tage';
+          const dTxt = formatHoursFrac(a.daysCount) + ' ' + dayUnit;
+          const hTxt = a.hoursTotal > 0 ? (' · ' + formatHoursH(a.hoursTotal)) : '';
+          const rowDesc = lbl + ' (' + dTxt + hTxt + ')';
+          sheetFooterParts.push(lbl + ' ' + formatHoursFrac(a.daysCount) + ' T' + (a.hoursTotal > 0 ? (' (' + formatHoursH(a.hoursTotal) + ')') : ''));
           sheetRows.push({
             kind: 'absence',
             label: a.label,
             cells: a.cells,
             sumText: '',
-            tasksText: ''
+            tasksText: rowDesc
           });
         });
+        const sheetFooterNote = sheetFooterParts.length > 0 ? ('Getrennt: ' + sheetFooterParts.join(' · ')) : '';
 
-        // ---- ZETTEL 2: FAHRZEITEN- UND ÜBERSTUNDENZETTEL (Std:Min, streng chronologisch Mo->Sa) ----
+        // ---- ZETTEL 2: FAHRZEITEN- UND ÜBERSTUNDENZETTEL (Tageskästchen: 26 m / 1h 12m; Summen: 26 Min. / 1 Std. 12 Min.) ----
         const overtimeRows = [];
         let totalOvertimeMin = 0;
 
@@ -9869,8 +10523,8 @@
               overtimeRows.push({
                 kind: 'overtime',
                 label: o.label,
-                cells: o.mins.map((m) => formatMinutesHM(m)),
-                sumText: formatMinutesHM(o.totalMin),
+                cells: o.mins.map((m) => formatMinutesCell(m)),
+                sumText: formatMinutesLabel(o.totalMin),
                 tasksText: o.tasks.join(', ')
               });
             } else if (ev.kind === 'travel') {
@@ -9879,8 +10533,8 @@
               overtimeRows.push({
                 kind: 'travel',
                 label: tr.label,
-                cells: tr.mins.map((m) => formatMinutesHM(m)),
-                sumText: formatMinutesHM(tr.totalMin),
+                cells: tr.mins.map((m) => formatMinutesCell(m)),
+                sumText: formatMinutesLabel(tr.totalMin),
                 tasksText: 'Fahrtzeit'
               });
             }
@@ -9893,8 +10547,8 @@
             overtimeRows.push({
               kind: 'overtime',
               label: o.label,
-              cells: o.mins.map((m) => formatMinutesHM(m)),
-              sumText: formatMinutesHM(o.totalMin),
+              cells: o.mins.map((m) => formatMinutesCell(m)),
+              sumText: formatMinutesLabel(o.totalMin),
               tasksText: o.tasks.join(', ')
             });
           });
@@ -9902,8 +10556,8 @@
             overtimeRows.push({
               kind: 'travel',
               label: 'Fahrtzeit',
-              cells: travelDaysMin.map((m) => formatMinutesHM(m)),
-              sumText: formatMinutesHM(totalTravelMin),
+              cells: travelDaysMin.map((m) => formatMinutesCell(m)),
+              sumText: formatMinutesLabel(totalTravelMin),
               tasksText: 'Fahrzeiten (minutengenau)'
             });
           }
@@ -9955,16 +10609,19 @@
           rangeToIso: rangeToIso,
           hasSaturdayBooked: hasSaturdayBooked,
           hasSundayBooked: hasSundayBooked,
+          showSundayNotice: hasSundayBooked && (!isMonthSplit || days[6].iso.slice(0, 7) === (activePart === 'part2' ? lastYm : firstYm)),
           sheetRows: sheetRows,
           pages: pages,
           grandTotal: grandTotal,
           grandTotalText: formatSheetHours(grandTotal),
+          sheetFooterNote: sheetFooterNote,
+          weekAbsenceText: formatAbsenceSummaryText(wkAbsMap, wkAbsOrder),
           overtimeRows: overtimeRows,
           overtimePages: overtimePages,
           totalTravelMin: totalTravelMin,
           totalOvertimeMin: totalOvertimeMin,
           otGrandTotalMin: otGrandTotalMin,
-          otGrandTotalText: formatMinutesHM(otGrandTotalMin),
+          otGrandTotalText: otGrandTotalMin > 0 ? formatMinutesLabel(otGrandTotalMin) : '',
           otDailyDetails: otDailyDetails,
           allowedSet: allowedSet,
           stamp: stamp,
@@ -10222,22 +10879,26 @@
 
           if (row.sumText) {
             const sx = colX[7] + colW[7] * 0.5;
-            drawFittedText(ctx, row.sumText, sx, yBase, colW[7] - 18, 'center', '700 35px ' + sans, 0.68);
+            drawFittedText(ctx, row.sumText, sx, yBase, colW[7] - 14, 'center', '700 33px ' + sans, 0.52);
           }
 
           if (row.tasksText) {
-            drawFittedText(ctx, row.tasksText, colX[8] + 18, yBase, colW[8] - 28, 'left', '400 32px ' + sans, 0.64);
+            drawFittedText(ctx, row.tasksText, colX[8] + 18, yBase, colW[8] - 28, 'left', '400 32px ' + sans, 0.62);
           }
         }
 
         // ---- WOCHEN-ENDERGEBNIS GANZ UNTEN IN ZEILE 13 (SPALTE "Summe der Std.") ----
         const isLastPage = (pageIndex === activePages.length - 1);
+        const yLastBottom = tblTop + headH + numRows * rowH;
+        const yLastBase = yLastBottom - Math.round(rowH * 0.23);
         if (isLastPage && activeGrandText) {
-          const yLastBottom = tblTop + headH + numRows * rowH;
-          const yLastBase = yLastBottom - Math.round(rowH * 0.23);
           const sx = colX[7] + colW[7] * 0.5;
           ctx.fillStyle = '#000000';
-          drawFittedText(ctx, activeGrandText, sx, yLastBase, colW[7] - 16, 'center', '800 38px ' + sans, 0.68);
+          drawFittedText(ctx, activeGrandText, sx, yLastBase, colW[7] - 14, 'center', '800 36px ' + sans, 0.50);
+        }
+        if (isLastPage && !isOtSheet && model.sheetFooterNote) {
+          ctx.fillStyle = '#333333';
+          drawFittedText(ctx, model.sheetFooterNote, colX[8] + 18, yLastBase, colW[8] - 28, 'left', '600 27px ' + sans, 0.60);
         }
 
         return canvas;
@@ -10448,10 +11109,10 @@
           const d = model.days[i];
           const dayHead = d.wdLabel + ' ' + formatDateDE(d.iso).slice(0, 6) + ': ';
           const parts = details.map((it) => {
-            const hm = formatMinutesHM(it.mins);
+            const lbl = formatMinutesLabel(it.mins);
             return it.type === 'travel'
-              ? ('Fahrt ' + hm + ' (' + it.label + ')')
-              : ('ÜStd. ' + hm + ' (' + it.label + ')');
+              ? ('Fahrt ' + lbl + ' (' + it.label + ')')
+              : ('ÜStd. ' + lbl + ' (' + it.label + ')');
           });
           lines.push(dayHead + parts.join(' · '));
         }
@@ -10461,9 +11122,9 @@
         } else {
           lines.push('');
           const sub = [];
-          if (model.totalTravelMin > 0) sub.push('Fahrt ' + formatMinutesHM(model.totalTravelMin));
-          if (model.totalOvertimeMin > 0) sub.push('Überstunden ' + formatMinutesHM(model.totalOvertimeMin));
-          lines.push('Gesamt: ' + formatMinutesHM(model.otGrandTotalMin) + ' (' + formatMinutesLabel(model.otGrandTotalMin) + ')' + (sub.length ? (' · ' + sub.join(', ')) : ''));
+          if (model.totalTravelMin > 0) sub.push('Fahrt ' + formatMinutesLabel(model.totalTravelMin));
+          if (model.totalOvertimeMin > 0) sub.push('Überstunden ' + formatMinutesLabel(model.totalOvertimeMin));
+          lines.push('Gesamt: ' + formatMinutesLabel(model.otGrandTotalMin) + (sub.length ? (' (' + sub.join(', ') + ')') : ''));
         }
         return lines.join('\n');
       }
@@ -10587,9 +11248,9 @@
           formatDateDE(model.days[0].iso) + ' – ' + formatDateDE(model.days[6].iso) +
           ' (Zettel: ' + formatDateDE(model.rangeFromIso).slice(0, 6) + '–' + formatDateDE(model.rangeToIso).slice(0, 6) + ')';
 
-        const wReal = formatNumDE(model.sumWork, 1) + ' h';
+        const wReal = formatHoursH(model.sumWork);
         const tReal = formatTravelCompact(model.sumTravelMin);
-        const sReal = formatNumDE(model.sumTarget, 1) + ' h';
+        const sReal = formatHoursH(model.sumTarget);
         const bReal = formatSignedH(model.sumBalance, false);
 
         wkSumWork.setAttribute('data-real', wReal);
@@ -10601,6 +11262,16 @@
         wkSumBalance.setAttribute('data-real', bReal);
         wkSumBalance.textContent = uiState.discreet ? '•••' : bReal;
         wkSumBalance.className = 'day-sum-val discreet-val ' + (model.sumBalance > 0.005 ? 'is-pos' : (model.sumBalance < -0.005 ? 'is-neg' : ''));
+
+        if (wkAbsenceStrip) {
+          if (model.weekAbsenceText) {
+            wkAbsenceStrip.innerHTML = '<strong>Abwesenheit (getrennt):</strong> <span class="discreet-val" data-real="' + escHtml(model.weekAbsenceText) + '">' + (uiState.discreet ? '•••' : escHtml(model.weekAbsenceText)) + '</span>';
+            wkAbsenceStrip.classList.remove('hidden');
+          } else {
+            wkAbsenceStrip.innerHTML = '';
+            wkAbsenceStrip.classList.add('hidden');
+          }
+        }
 
         let daysHtml = '';
         model.days.forEach((day) => {
@@ -10639,13 +11310,13 @@
           } else if (day.holName) {
             subParts.push(day.holName);
           } else if (!isWknd) {
-            subParts.push('Soll ' + formatNumDE(sum.targetHours, 1) + ' h');
+            subParts.push('Soll ' + formatHoursH(sum.targetHours));
           }
           const subLine = subParts.join(' · ');
 
           let rightHtml = '';
           if (rec) {
-            const hrsReal = formatNumDE(sum.workHours, 2) + ' h';
+            const hrsReal = formatHoursH(sum.workHours);
             const trvReal = sum.travelMinutes > 0 ? formatTravelPlusF(sum.travelMinutes) : '';
             const balReal = formatSignedH(sum.balance, false);
             const balCls = sum.balance > 0.005 ? 'is-pos' : (sum.balance < -0.005 ? 'is-neg' : 'is-muted');
@@ -10688,7 +11359,7 @@
         btnWkModeRegular.classList.toggle('is-active', !isOtMode);
         btnWkModeOvertime.classList.toggle('is-active', isOtMode);
         if (model.otGrandTotalMin > 0) {
-          wkOvertimeBadge.textContent = uiState.discreet ? '••' : formatMinutesHM(model.otGrandTotalMin);
+          wkOvertimeBadge.textContent = uiState.discreet ? '••' : formatMinutesLabel(model.otGrandTotalMin);
           wkOvertimeBadge.classList.remove('hidden');
         } else {
           wkOvertimeBadge.classList.add('hidden');
@@ -10755,7 +11426,7 @@
         }
 
         wkStampNotice.classList.toggle('hidden', !model.missingSetup);
-        wkSundayNotice.classList.toggle('hidden', !model.hasSundayBooked);
+        wkSundayNotice.classList.toggle('hidden', !model.showSundayNotice);
         toggleWkIncludeTravel.checked = wkIncludeTravel;
 
         const activePagesList = isOtMode ? model.overtimePages : model.pages;
@@ -11004,7 +11675,7 @@
         while (guard++ < 95) {
           const iso = toIso(cur.getFullYear(), cur.getMonth(), cur.getDate());
           if (iso > endIso) break;
-          if (iso === startIso || isWorkdayNoHoliday(iso)) {
+          if (isWorkdayNoHoliday(iso)) {
             out.push(iso);
           }
           cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1);
@@ -11020,11 +11691,15 @@
           return;
         }
         const days = getMultiDayRangeWorkdays(deDateIso, endVal);
-        if (days.length <= 1) {
-          deRangePreview.textContent = 'Nur 1 Tag im gewählten Zeitraum.';
+        if (days.length === 0) {
+          deRangePreview.textContent = 'Keine Werktage im gewählten Zeitraum (nur Sa/So oder Feiertage).';
           return;
         }
         const firstLbl = DAY_SHORT[parseIsoDate(days[0]).getDay()] + ' ' + formatDateDE(days[0]).slice(0, 6);
+        if (days.length === 1) {
+          deRangePreview.textContent = '1 Werktag im gewählten Zeitraum (' + firstLbl + ') · Sa/So & Feiertage ausgespart.';
+          return;
+        }
         const lastLbl = DAY_SHORT[parseIsoDate(days[days.length - 1]).getDay()] + ' ' + formatDateDE(days[days.length - 1]).slice(0, 6);
         deRangePreview.textContent = days.length + ' Werktage am Stück (' + firstLbl + ' – ' + lastLbl + ') · Sa/So & Feiertage ausgespart.';
       }
@@ -11052,7 +11727,7 @@
         const season = getSeasonForDate(isoDate) === 'summer' ? 'Sommerzeit' : 'Winterzeit';
 
         dayEditorTitle.textContent = DAY_SHORT[dObj.getDay()] + ', ' + formatDateDE(isoDate) + ' · KW ' + getIsoWeek(dObj);
-        dayEditorSub.textContent = season + ' · Soll ' + formatNumDE(target, 1) + ' h' + (holName ? (' · ' + holName) : '');
+        dayEditorSub.textContent = season + ' · Soll ' + formatHoursH(target) + (holName ? (' · ' + holName) : '');
         if (deDatePicker) {
           deDatePicker.min = MIN_CAL_YEAR + '-01-01';
           deDatePicker.value = isoDate;
@@ -11090,7 +11765,7 @@
             }
             const wNum = parseDecimalDE(copy.workHours);
             const tMin = getEntryTravelMinutes(copy);
-            copy.workHours = wNum > 0 ? formatInputDE(wNum) : '';
+            copy.workHours = wNum > 0 ? formatHoursInput(wNum) : '';
             copy.travelMinutes = tMin > 0 ? String(tMin) : '';
             copy.travelHours = tMin > 0 ? formatInputDE(minutesToExactHours(tMin)) : '';
             return copy;
@@ -11098,7 +11773,7 @@
           deDayNote.value = rec.note || '';
           const adjNum = round2(parseDecimalDE(rec.manualAdj));
           deAdjSign = adjNum < 0 ? -1 : 1;
-          deAdjVal.value = Math.abs(adjNum) > 0.005 ? formatInputDE(Math.abs(adjNum)) : '';
+          deAdjVal.value = Math.abs(adjNum) > 0.005 ? formatHoursInput(Math.abs(adjNum)) : '';
           deAdjNote.value = rec.manualAdjNote || '';
           deMoreOpen = (Math.abs(adjNum) > 0.005 || Boolean(rec.manualAdjNote) || Boolean(rec.note && rec.note.trim()));
           btnDeDelete.classList.remove('hidden');
@@ -11194,7 +11869,7 @@
             projectName: proj ? proj.name : String(e.projectName || ''),
             place: proj ? (e.place || proj.place || '') : String(e.place || ''),
             task: String(e.task || ''),
-            workHours: wNum > 0 ? formatInputDE(wNum) : '',
+            workHours: wNum > 0 ? formatHoursInput(wNum) : '',
             travelMinutes: tMin > 0 ? String(tMin) : '',
             travelHours: tMin > 0 ? formatInputDE(minutesToExactHours(tMin)) : ''
           };
@@ -11335,18 +12010,24 @@
               '<div class="form-grid-2">' +
                 '<div>' +
                   '<label class="field-label">Arbeitsstunden (h)</label>' +
-                  '<input class="input" type="text" inputmode="decimal" placeholder="0,00" value="' + escHtml(row.workHours === '' ? '' : row.workHours) + '" data-de-field="workHours" data-idx="' + idx + '">' +
+                  '<input class="input" type="text" inputmode="decimal" placeholder="z. B. 8" value="' + escHtml(row.workHours === '' ? '' : row.workHours) + '" data-de-field="workHours" data-idx="' + idx + '">' +
                   '<div class="de-quick-pills">' +
                     (deDateIso && getDailyTargetHours(deDateIso) > 0
-                      ? '<button class="de-pill-btn is-copper" type="button" data-de-setsoll="' + idx + '">Soll (' + escHtml(formatNumDE(getDailyTargetHours(deDateIso), 1)) + ')</button>'
-                      : '<button class="de-pill-btn is-copper" type="button" data-de-setwork="8" data-idx="' + idx + '">8,0</button>') +
-                    '<button class="de-pill-btn" type="button" data-de-stepwork="-0.5" data-idx="' + idx + '">−0,5</button>' +
-                    '<button class="de-pill-btn" type="button" data-de-stepwork="0.5" data-idx="' + idx + '">+0,5</button>' +
+                      ? '<button class="de-pill-btn is-copper" type="button" data-de-setsoll="' + idx + '">Soll (' + escHtml(formatHoursFrac(getDailyTargetHours(deDateIso))) + ')</button>'
+                      : '<button class="de-pill-btn is-copper" type="button" data-de-setwork="8" data-idx="' + idx + '">8</button>') +
+                    [
+                      { v: 0.25, lbl: '¼' },
+                      { v: 0.5,  lbl: '½' },
+                      { v: 0.75, lbl: '¾' }
+                    ].map((fr) => {
+                      const onF = Math.abs(getActiveHourFraction(row.workHours) - fr.v) < 0.02;
+                      return '<button class="de-pill-btn is-frac' + (onF ? ' is-active' : '') + '" type="button" data-de-frac="' + fr.v + '" data-idx="' + idx + '">' + fr.lbl + '</button>';
+                    }).join('') +
                   '</div>' +
                 '</div>' +
                 '<div>' +
                   '<label class="field-label">Fahrtzeit (Min.)' +
-                    '<span class="de-travel-hint" data-de-trvhint="' + idx + '">' + (getEntryTravelMinutes(row) >= 60 ? ('= ' + formatMinutesLabel(getEntryTravelMinutes(row))) : (getEntryTravelMinutes(row) > 0 ? ('= ' + getEntryTravelMinutes(row) + ' Min') : '')) + '</span>' +
+                    '<span class="de-travel-hint" data-de-trvhint="' + idx + '">' + (getEntryTravelMinutes(row) > 0 ? ('= ' + formatMinutesLabel(getEntryTravelMinutes(row))) : '') + '</span>' +
                   '</label>' +
                   '<input class="input" type="text" inputmode="numeric" placeholder="z. B. 6" value="' + escHtml(row.travelMinutes === '' || row.travelMinutes === undefined ? '' : row.travelMinutes) + '" data-de-field="travelMinutes" data-idx="' + idx + '">' +
                   '<div class="de-quick-pills">' +
@@ -11380,10 +12061,11 @@
           })
         };
         const sum = computeDaySummary(deDateIso, tempRec);
+        const split = getDayWorkTargetAndAbsence(deDateIso, tempRec, sum.holidayName);
         const totalTrvMin = tempRec.entries.reduce((acc, it) => acc + (it.travelMinutes || 0), 0);
-        deSumWork.textContent = formatNumDE(sum.workHours, 2) + ' h';
+        deSumWork.textContent = formatHoursH(sum.workHours);
         deSumTravel.textContent = formatTravelCompact(totalTrvMin);
-        deSumTarget.textContent = formatNumDE(sum.targetHours, 1) + ' h';
+        deSumTarget.textContent = formatHoursH(split.workTarget);
         deSumBalance.textContent = formatSignedH(sum.balance, false);
         deSumBalance.className = 'day-sum-val ' + (sum.balance > 0.005 ? 'is-pos' : (sum.balance < -0.005 ? 'is-neg' : ''));
       }
@@ -11441,42 +12123,44 @@
 
         if (isMultiRange) {
           const targetDays = getMultiDayRangeWorkdays(deDateIso, endVal);
-          if (targetDays.length > 1) {
-            const existingOthers = targetDays.filter((d) => d !== deDateIso && Boolean(getDayRecord(d)));
-            if (existingOthers.length > 0) {
-              const okOver = window.confirm(
-                existingOthers.length + ' Tag(e) im Zeitraum sind bereits gebucht und werden mit „' +
-                (DAY_STATUS_META[deStatus] ? DAY_STATUS_META[deStatus].label : deStatus) +
-                '“ überschrieben. Fortfahren?'
-              );
-              if (!okOver) return;
-            }
-            const nowTs = new Date().toISOString();
-            const noteVal = deDayNote.value.trim();
-            targetDays.forEach((dIso) => {
-              const recItem = {
-                date: dIso,
-                status: deStatus,
-                vacationFactor: deStatus === 'vacation' ? deVacFactor : 1,
-                manualAdj: dIso === deDateIso ? manualAdj : 0,
-                manualAdjNote: (dIso === deDateIso && Math.abs(manualAdj) > 0.005) ? manualAdjNote : '',
-                entries: dIso === deDateIso ? cleanedRows : [],
-                note: noteVal,
-                updatedAt: nowTs
-              };
-              const eIdx = appData.timeEntries.findIndex((t) => t.date === dIso);
-              if (eIdx >= 0) appData.timeEntries[eIdx] = recItem;
-              else appData.timeEntries.push(recItem);
-            });
-            appData.timeEntries.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-            learnActivityChipsFromRows(cleanedRows);
-            selectedDayIso = targetDays[targetDays.length - 1];
-            saveAppData();
-            closeDayEditor();
-            renderAll();
-            showToast(targetDays.length + ' Werktage als „' + (DAY_STATUS_META[deStatus] ? DAY_STATUS_META[deStatus].label : deStatus) + '“ gespeichert ✓');
+          if (targetDays.length === 0) {
+            showToast('Keine Werktage im gewählten Zeitraum (nur Sa/So oder Feiertage)');
             return;
           }
+          const existingOthers = targetDays.filter((d) => d !== deDateIso && Boolean(getDayRecord(d)));
+          if (existingOthers.length > 0) {
+            const okOver = window.confirm(
+              existingOthers.length + ' Tag(e) im Zeitraum sind bereits gebucht und werden mit „' +
+              (DAY_STATUS_META[deStatus] ? DAY_STATUS_META[deStatus].label : deStatus) +
+              '“ überschrieben. Fortfahren?'
+            );
+            if (!okOver) return;
+          }
+          const nowTs = new Date().toISOString();
+          const noteVal = deDayNote.value.trim();
+          targetDays.forEach((dIso) => {
+            const recItem = {
+              date: dIso,
+              status: deStatus,
+              vacationFactor: deStatus === 'vacation' ? deVacFactor : 1,
+              manualAdj: dIso === deDateIso ? manualAdj : 0,
+              manualAdjNote: (dIso === deDateIso && Math.abs(manualAdj) > 0.005) ? manualAdjNote : '',
+              entries: dIso === deDateIso ? cleanedRows : [],
+              note: noteVal,
+              updatedAt: nowTs
+            };
+            const eIdx = appData.timeEntries.findIndex((t) => t.date === dIso);
+            if (eIdx >= 0) appData.timeEntries[eIdx] = recItem;
+            else appData.timeEntries.push(recItem);
+          });
+          appData.timeEntries.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+          learnActivityChipsFromRows(cleanedRows);
+          selectedDayIso = targetDays[targetDays.length - 1];
+          saveAppData();
+          closeDayEditor();
+          renderAll();
+          showToast(targetDays.length + (targetDays.length === 1 ? ' Werktag' : ' Werktage') + ' als „' + (DAY_STATUS_META[deStatus] ? DAY_STATUS_META[deStatus].label : deStatus) + '“ gespeichert ✓');
+          return;
         }
 
         const record = {
@@ -11490,6 +12174,18 @@
           updatedAt: new Date().toISOString()
         };
 
+        // Sicherheitsabfrage bei Urlaubs-Einzelbuchung an Wochenende oder gesetzlichem Feiertag
+        if (record.status === 'vacation' && !isWorkdayNoHoliday(deDateIso)) {
+          const holNm = getHolidayName(deDateIso);
+          const dayReason = holNm ? ('ein gesetzlicher Feiertag (' + holNm + ')') : 'ein Wochenende (0 h Soll)';
+          const okVacFree = window.confirm(
+            'Hinweis: Der ' + formatDateDE(deDateIso) + ' ist ' + dayReason + '.\n\n' +
+            'Urlaub an diesem Tag zieht ' + (record.vacationFactor === 0.5 ? '½ Urlaubstag' : '1 Urlaubstag') + ' vom Konto ab.\n\n' +
+            'Trotzdem als Urlaub speichern?'
+          );
+          if (!okVacFree) return;
+        }
+
         // Sicherheitsabfrage bei komplett leerem Arbeitstag mit vollem Minus-Soll
         const checkSum = computeDaySummary(deDateIso, record);
         if (
@@ -11500,7 +12196,7 @@
           Math.abs(record.manualAdj) < 0.005
         ) {
           const okEmpty = window.confirm(
-            'Achtung: Dieser Arbeitstag hat 0,0 h Arbeitszeit und wird mit ' +
+            'Achtung: Dieser Arbeitstag hat 0 h Arbeitszeit und wird mit ' +
             formatSignedH(checkSum.balance, false) + ' (volles Minus-Soll) gebucht.\n\n' +
             'Trotzdem als Arbeitstag speichern?'
           );
@@ -11525,6 +12221,17 @@
         if (goNextOpen) {
           const nextIso = getNextOpenWorkdayAfter(savedIso);
           if (nextIso) {
+            const nextObj = parseIsoDate(nextIso);
+            calYear = Math.max(MIN_CAL_YEAR, nextObj.getFullYear());
+            calMonth = nextObj.getMonth();
+            const nextWk = getIsoWeekInfo(nextObj);
+            if (nextWk.year >= MIN_CAL_YEAR) {
+              wkYear = nextWk.year;
+              wkNum = nextWk.week;
+              wkSplitPart = getDefaultSplitPartForWeek(wkYear, wkNum);
+            }
+            selectedDayIso = nextIso;
+            renderCalendarSection();
             showToast(formatDateDE(savedIso).slice(0, 6) + ' gespeichert → weiter ✓');
             openDayEditor(nextIso, null);
             return;
@@ -11647,7 +12354,7 @@
         const packItems = p.packList || [];
         const leftovers = p.leftovers || [];
         const totals = getProjectTotals(p.id);
-        const workStr = formatNumDE(totals.work, 2) + ' h' + (totals.travelMinutes > 0 ? (' (' + formatTravelPlusFull(totals.travelMinutes) + ')') : '');
+        const workStr = formatHoursH(totals.work) + (totals.travelMinutes > 0 ? (' (' + formatTravelPlusFull(totals.travelMinutes) + ')') : '');
         const photoCnt = getProjectPhotoCount(p.id);
 
         // 1. Alle Nachweise ("Stunden & Material") dieser Baustelle
@@ -11670,7 +12377,7 @@
               ? '<span class="stage-tag is-live">✓ Abgegeben</span>'
               : (st === 'ready' ? '<span class="stage-tag is-warn">Bereit fürs Büro</span>' : '<span class="stage-tag is-copper">In Arbeit</span>');
             const subParts = [
-              hrs.total > 0 ? (formatNumDE(hrs.total, 1) + ' h') : '',
+              hrs.total > 0 ? formatHoursH(hrs.total) : '',
               matCnt > 0 ? (matCnt + ' Mat.') : '',
               (amLinesCnt > 0 || amSkCnt > 0) ? 'inkl. Aufmaß' : ''
             ].filter(Boolean).join(' · ');
@@ -11938,11 +12645,11 @@
         if (jsAutoRangeDisplay) jsAutoRangeDisplay.textContent = range.label;
 
         const hrs = computeJobHoursBreakdown(jsTeamEntries);
-        jsTeamSumLabel.textContent = formatNumDE(hrs.total, 1) + ' h (' + jsTeamEntries.length + (jsTeamEntries.length === 1 ? ' Zeile)' : ' Zeilen)');
+        jsTeamSumLabel.textContent = formatHoursH(hrs.total) + ' (' + jsTeamEntries.length + (jsTeamEntries.length === 1 ? ' Zeile)' : ' Zeilen)');
         updateJsTabCounts();
         if (hrs.extra > 0) {
           jsExtraSumRow.classList.remove('hidden');
-          jsExtraSumLabel.textContent = formatNumDE(hrs.extra, 1) + ' h';
+          jsExtraSumLabel.textContent = formatHoursH(hrs.extra);
         } else {
           jsExtraSumRow.classList.add('hidden');
         }
@@ -11978,24 +12685,41 @@
           return;
         }
 
-        jsTeamRows.innerHTML = jsTeamEntries.map((row, idx) => (
-          '<div class="js-row-card ' + (row.isExtra ? 'is-extra-row' : '') + '">' +
-            '<div class="js-hr-top">' +
-              '<input class="input" type="date" value="' + escHtml(row.date || todayIso()) + '" data-js-tfield="date" data-idx="' + idx + '" aria-label="Datum">' +
-              '<input class="input" type="text" maxlength="8" placeholder="Kürzel" value="' + escHtml(row.code || '') + '" data-js-tfield="code" data-idx="' + idx + '" style="text-transform:uppercase; font-weight:800; text-align:center;">' +
-              '<input class="input" type="text" inputmode="decimal" placeholder="Std." value="' + escHtml(row.hours === '' ? '' : row.hours) + '" data-js-tfield="hours" data-idx="' + idx + '" style="text-align:center;">' +
-              '<button class="task-del" type="button" aria-label="Entfernen" data-js-tdel="' + idx + '">&times;</button>' +
-            '</div>' +
-            '<div class="js-hr-mid">' +
-              '<input class="input" type="text" maxlength="90" placeholder="Tätigkeit / Hinweis (optional)" value="' + escHtml(row.note || '') + '" data-js-tfield="note" data-idx="' + idx + '">' +
-              '<button class="mic-inline-btn is-compact" type="button" data-voice-row="js-team-note" data-idx="' + idx + '" aria-label="Tätigkeit diktieren" title="Diktieren">🎤</button>' +
-            '</div>' +
-            '<button class="js-hr-extra-btn ' + (row.isExtra ? 'is-on' : '') + '" type="button" data-js-textra="' + idx + '">' +
-              '<span class="js-hr-extra-box">' + (row.isExtra ? '✓' : '') + '</span>' +
-              '<span>Zusatz / Std.-Lohn (zusätzliche Stundenlohnarbeit)</span>' +
-            '</button>' +
-          '</div>'
-        )).join('');
+        jsTeamRows.innerHTML = jsTeamEntries.map((row, idx) => {
+          const rowDt = row.date || todayIso();
+          const rowTarget = getDailyTargetHours(rowDt);
+          const activeF = getActiveHourFraction(row.hours);
+          return (
+            '<div class="js-row-card ' + (row.isExtra ? 'is-extra-row' : '') + '" data-js-tcard="' + idx + '">' +
+              '<div class="js-hr-top">' +
+                '<input class="input" type="date" value="' + escHtml(rowDt) + '" data-js-tfield="date" data-idx="' + idx + '" aria-label="Datum">' +
+                '<input class="input" type="text" maxlength="8" placeholder="Kürzel" value="' + escHtml(row.code || '') + '" data-js-tfield="code" data-idx="' + idx + '" style="text-transform:uppercase; font-weight:800; text-align:center;">' +
+                '<input class="input" type="text" inputmode="decimal" placeholder="Std." value="' + escHtml(row.hours === '' ? '' : row.hours) + '" data-js-tfield="hours" data-idx="' + idx + '" style="text-align:center;">' +
+                '<button class="task-del" type="button" aria-label="Entfernen" data-js-tdel="' + idx + '">&times;</button>' +
+              '</div>' +
+              '<div class="js-hr-quick-pills">' +
+                (rowTarget > 0
+                  ? '<button class="de-pill-btn is-copper" type="button" data-js-tsoll="' + idx + '">Soll (' + escHtml(formatHoursFrac(rowTarget)) + ')</button>'
+                  : '') +
+                [
+                  { v: 0.25, lbl: '¼' },
+                  { v: 0.5,  lbl: '½' },
+                  { v: 0.75, lbl: '¾' }
+                ].map((fr) => (
+                  '<button class="de-pill-btn is-frac' + (Math.abs(activeF - fr.v) < 0.02 ? ' is-active' : '') + '" type="button" data-js-tfrac="' + fr.v + '" data-idx="' + idx + '">' + fr.lbl + '</button>'
+                )).join('') +
+              '</div>' +
+              '<div class="js-hr-mid">' +
+                '<input class="input" type="text" maxlength="90" placeholder="Tätigkeit / Hinweis (optional)" value="' + escHtml(row.note || '') + '" data-js-tfield="note" data-idx="' + idx + '">' +
+                '<button class="mic-inline-btn is-compact" type="button" data-voice-row="js-team-note" data-idx="' + idx + '" aria-label="Tätigkeit diktieren" title="Diktieren">🎤</button>' +
+              '</div>' +
+              '<button class="js-hr-extra-btn ' + (row.isExtra ? 'is-on' : '') + '" type="button" data-js-textra="' + idx + '">' +
+                '<span class="js-hr-extra-box">' + (row.isExtra ? '✓' : '') + '</span>' +
+                '<span>Zusatz / Std.-Lohn (zusätzliche Stundenlohnarbeit)</span>' +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
       }
 
       function getWordDictionary(cat) {
@@ -12512,7 +13236,7 @@
             return cmp !== 0 ? cmp : (a.idx - b.idx);
           }).map((x) => {
             const hNum = parseDecimalDE(x.norm.hours);
-            x.norm.hours = hNum > 0 ? formatInputDE(hNum) : '';
+            x.norm.hours = hNum > 0 ? formatHoursInput(hNum) : '';
             return x.norm;
           });
           jsMaterialEntries = (sheetOrNull.materials || []).map((m) => normalizeJobMaterialEntry(m));
@@ -12905,21 +13629,21 @@
         });
         hrs = round2(hrs);
         if (hrs <= 0) {
-          showToast('Für diese Baustelle am ' + formatDateDE(dt) + ' sind 0,0 h gebucht');
+          showToast('Für diese Baustelle am ' + formatDateDE(dt) + ' sind 0 h gebucht');
           return;
         }
         const selfMember = (appData.settings.team || []).find((m) => m.isSelf);
         const myCode = selfMember ? selfMember.code : 'ICH';
         const existingRow = jsTeamEntries.find((t) => String(t.code).toUpperCase() === myCode && t.date === dt && !t.isExtra);
         if (existingRow) {
-          existingRow.hours = formatInputDE(hrs);
+          existingRow.hours = formatHoursInput(hrs);
           if (!existingRow.note && tasks.length > 0) existingRow.note = tasks.join(', ');
         } else {
           jsTeamEntries.push({
             id: makeId('jt'),
             date: dt,
             code: myCode,
-            hours: formatInputDE(hrs),
+            hours: formatHoursInput(hrs),
             note: tasks.join(', '),
             isExtra: false
           });
@@ -12928,7 +13652,7 @@
           jsWorkText.value = tasks.join(', ');
         }
         renderJsTeamRows();
-        showToast(formatNumDE(hrs, 1) + ' h für ' + myCode + ' (' + formatDateDE(dt) + ') übernommen ✓');
+        showToast(formatHoursH(hrs) + ' für ' + myCode + ' (' + formatDateDE(dt) + ') übernommen ✓');
       }
 
       // ---- TEXT-UMBRUCH HELFER FÜR DIN-A4-CANVAS ----
@@ -13233,7 +13957,7 @@
             ctx.fillStyle = '#111111';
             drawFittedText(ctx, formatDateDE(t.date), mL + 12, y + 30, sColDate - 20, 'left', '400 22px ' + sans, 0.72);
             drawFittedText(ctx, t.code || '—', sX1 + sColCode * 0.5, y + 30, sColCode - 14, 'center', '700 23px ' + sans, 0.72);
-            drawFittedText(ctx, formatNumDE(hVal, 2) + ' h', sX3 - 14, y + 30, sColHrs - 20, 'right', '700 23px ' + sans, 0.72);
+            drawFittedText(ctx, formatHoursH(hVal), sX3 - 14, y + 30, sColHrs - 20, 'right', '700 23px ' + sans, 0.72);
 
             ctx.font = noteFont;
             ctx.textAlign = 'left';
@@ -13265,7 +13989,7 @@
           ctx.textAlign = 'left';
           ctx.fillText('Gesamtstunden', mL + 14, y + 31);
           ctx.textAlign = 'right';
-          ctx.fillText(formatNumDE(hrsBreak.total, 2) + ' h', sX3 - 14, y + 31);
+          ctx.fillText(formatHoursH(hrsBreak.total), sX3 - 14, y + 31);
           y += sumRowH;
 
           ctx.fillStyle = hrsBreak.extra > 0 ? '#FFF3D6' : '#FAFAFB';
@@ -13278,7 +14002,7 @@
           ctx.textAlign = 'left';
           ctx.fillText('davon Zusatz / Stundenlohn', mL + 14, y + 31);
           ctx.textAlign = 'right';
-          ctx.fillText(formatNumDE(hrsBreak.extra, 2) + ' h', sX3 - 14, y + 31);
+          ctx.fillText(formatHoursH(hrsBreak.extra), sX3 - 14, y + 31);
           y += sumRowH;
         }
         y += 28;
@@ -14889,8 +15613,8 @@
         const sf = Math.max(0, parseDecimalDE(setSummerFri.value));
         const wm = Math.max(0, parseDecimalDE(setWinterMonThu.value));
         const wf = Math.max(0, parseDecimalDE(setWinterFri.value));
-        summerWeekBadge.textContent = formatNumDE(sm * 4 + sf, 1) + ' h/Woche';
-        winterWeekBadge.textContent = formatNumDE(wm * 4 + wf, 1) + ' h/Woche';
+        summerWeekBadge.textContent = formatHoursH(sm * 4 + sf) + '/Woche';
+        winterWeekBadge.textContent = formatHoursH(wm * 4 + wf) + '/Woche';
       }
 
       function renderSetupValues() {
@@ -14899,10 +15623,10 @@
 
         populateDayMonthSelect(setSummerStartDay, setSummerStartMonth, ws.summerStart || '04-01');
         populateDayMonthSelect(setSummerEndDay, setSummerEndMonth, ws.summerEnd || '11-30');
-        setSummerMonThu.value = formatInputDE(ws.summerMonThu);
-        setSummerFri.value = formatInputDE(ws.summerFri);
-        setWinterMonThu.value = formatInputDE(ws.winterMonThu);
-        setWinterFri.value = formatInputDE(ws.winterFri);
+        setSummerMonThu.value = formatHoursFrac(ws.summerMonThu);
+        setSummerFri.value = formatHoursFrac(ws.summerFri);
+        setWinterMonThu.value = formatHoursFrac(ws.winterMonThu);
+        setWinterFri.value = formatHoursFrac(ws.winterFri);
         updateWinterAutoInfoLive();
         updateSeasonBadgesLive();
 
@@ -14911,13 +15635,13 @@
         travelCountsFromWrap.classList.toggle('hidden', !ws.travelCounts);
 
         setYear.value = Math.max(MIN_CAL_YEAR, Number(ys.year) || MIN_CAL_YEAR);
-        setVacDays.value = formatInputDE(ys.vacationDays);
-        setVacCarry.value = formatInputDE(ys.vacationCarry);
+        setVacDays.value = formatHoursFrac(ys.vacationDays);
+        setVacCarry.value = formatHoursFrac(ys.vacationCarry);
 
         const otNum = round2(parseDecimalDE(ys.overtimeCarry));
         otCarrySign = otNum < 0 ? -1 : 1;
         syncSignButtons(otCarrySignGroup, otCarrySign);
-        setOvertimeCarry.value = formatInputDE(Math.abs(otNum));
+        setOvertimeCarry.value = formatHoursFrac(Math.abs(otNum));
 
 
         const stamp = appData.settings.companyStamp || { line1: '', line2: '', line3: '', line4: '' };
@@ -15405,29 +16129,35 @@
       // BACKUP EXPORT / IMPORT
       // ============================
       function exportLocalBackup() {
-        const nowIso = new Date().toISOString();
-        appData.settings.lastBackupAt = nowIso;
-        saveAppData();
+        try {
+          const nowIso = new Date().toISOString();
+          appData.settings.lastBackupAt = nowIso;
+          saveAppData();
 
-        const payload = {
-          app: 'DachLog',
-          version: APP_VERSION,
-          exportedAt: nowIso,
-          ui: uiState,
-          data: appData
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'DachLog-Backup-' + todayIso() + '.json';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+          const payload = {
+            app: 'DachLog',
+            version: APP_VERSION,
+            exportedAt: nowIso,
+            ui: uiState,
+            data: appData
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'DachLog-Backup-' + todayIso() + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
 
-        renderAll();
-        showToast('Backup-Datei gespeichert ✓');
+          renderAll();
+          showToast('Backup-Datei gespeichert ✓');
+          return true;
+        } catch (err) {
+          showToast('Backup konnte nicht gespeichert werden!');
+          return false;
+        }
       }
 
       function handleBackupFileSelected(file) {
@@ -15461,7 +16191,11 @@
             );
             if (!ok) return;
 
-            saveEmergencySnapshot('Vor Backup-Import');
+            if (!appDataCorruptGuard) saveEmergencySnapshot('Vor Backup-Import');
+            appDataCorruptGuard = false;
+            const rescueOv = document.getElementById('bootRescueOverlay');
+            if (rescueOv) rescueOv.classList.add('hidden');
+            window.__dachlogBooted = true;
             appData = mergeAppData(parsed.data);
             saveAppData();
             if (parsed.ui && typeof parsed.ui === 'object') {
@@ -15759,6 +16493,10 @@
           'Alle aktuellen Einträge werden auf diesen Sicherheits-Stand zurückgesetzt.'
         );
         if (!ok) return;
+        appDataCorruptGuard = false;
+        const rescueOv = document.getElementById('bootRescueOverlay');
+        if (rescueOv) rescueOv.classList.add('hidden');
+        window.__dachlogBooted = true;
         appData = mergeAppData(snap.data);
         saveAppData();
         if (snap.ui && typeof snap.ui === 'object') {
@@ -15773,8 +16511,15 @@
       }
 
       function renderSetupChangelog() {
+        if (setupChangelogTitle) {
+          setupChangelogTitle.textContent = 'Was ist neu in v' + APP_VERSION + '?';
+        }
         if (!setupChangelogList) return;
         setupChangelogList.innerHTML = APP_CHANGELOG.map((item) => '<li>' + escHtml(item) + '</li>').join('');
+      }
+
+      function isUpdateBackupReady() {
+        return Boolean(pendingUpdateInfo && updateBackupDoneForVersion === pendingUpdateInfo.version);
       }
 
       function renderUpdateBanner() {
@@ -15783,12 +16528,45 @@
           updateBannerCard.classList.add('hidden');
           return;
         }
-        updateBannerVer.textContent = 'v' + pendingUpdateInfo.version;
+        const targetVer = 'v' + pendingUpdateInfo.version;
+        updateBannerVer.textContent = targetVer;
         const notes = (pendingUpdateInfo.changelog && pendingUpdateInfo.changelog.length > 0)
           ? pendingUpdateInfo.changelog
           : ['Verbesserungen & Fehlerbehebungen'];
         updateChangelogList.innerHTML = notes.map((n) => '<li>' + escHtml(n) + '</li>').join('');
+
+        const backupReady = isUpdateBackupReady();
+        if (updateBackupStatusBox) {
+          updateBackupStatusBox.classList.toggle('is-ready', backupReady);
+          updateBackupStatusBox.textContent = backupReady
+            ? ('✓ Schritt 1 erledigt: Lokales Backup & Notfall-Stand für ' + targetVer + ' gesichert.')
+            : ('Schritt 1 offen: Bitte zuerst das lokale JSON-Backup auf diesem Handy sichern.');
+        }
+        if (btnUpdateBackupStep) {
+          btnUpdateBackupStep.className = backupReady ? 'btn btn-ok' : 'btn btn-primary';
+          btnUpdateBackupStep.textContent = backupReady
+            ? '✓ 1. Backup gesichert (erneut speichern)'
+            : '💾 1. Backup sichern (Pflicht)';
+        }
+        if (btnUpdateApplyStep) {
+          btnUpdateApplyStep.disabled = !backupReady;
+          btnUpdateApplyStep.className = backupReady ? 'btn btn-primary' : 'btn';
+          btnUpdateApplyStep.textContent = backupReady
+            ? ('🚀 2. Jetzt auf ' + targetVer + ' aktualisieren')
+            : '🔒 2. Erst Backup sichern';
+        }
         updateBannerCard.classList.remove('hidden');
+      }
+
+      function runUpdateBackupStep() {
+        if (!pendingUpdateInfo) return;
+        const targetVer = 'v' + pendingUpdateInfo.version;
+        saveEmergencySnapshot('Vor Update auf ' + targetVer);
+        const ok = exportLocalBackup();
+        if (!ok) return;
+        updateBackupDoneForVersion = pendingUpdateInfo.version;
+        renderUpdateBanner();
+        showToast('Backup gesichert ✓ – Schritt 2 ist jetzt freigeschaltet');
       }
 
       function parseRemoteMetaFromHtml(htmlText) {
@@ -15851,17 +16629,20 @@
         }
       }
 
-      async function applyPendingUpdate(withBackup) {
+      async function applyPendingUpdate() {
+        if (!isUpdateBackupReady()) {
+          showToast('Bitte zuerst Schritt 1: Lokales Backup sichern!');
+          renderUpdateBanner();
+          return;
+        }
         const targetVer = pendingUpdateInfo ? ('v' + pendingUpdateInfo.version) : 'neue Version';
         saveEmergencySnapshot('Vor Update auf ' + targetVer);
 
-        if (withBackup) {
-          exportLocalBackup();
-          showToast('Backup gesichert – lade ' + targetVer + '…');
-          await new Promise((r) => setTimeout(r, 850));
-        } else {
-          showToast('Lade ' + targetVer + '…');
+        if (btnUpdateApplyStep) {
+          btnUpdateApplyStep.disabled = true;
+          btnUpdateApplyStep.textContent = 'Lade ' + targetVer + '…';
         }
+        showToast('Lade ' + targetVer + '…');
 
         // Service Worker anweisen, frische index.html in den Cache zu ziehen
         let swUpdated = false;
@@ -15896,7 +16677,7 @@
         }
         navigator.serviceWorker.register('./sw.js', { scope: './' })
           .then((reg) => {
-            diagSwStatus.textContent = 'Aktiv (v1.8.1 · offline bereit)';
+            diagSwStatus.textContent = 'Aktiv (v' + APP_VERSION + ' · offline bereit)';
             if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
             reg.update().catch(() => {});
           })
@@ -15954,7 +16735,7 @@
             '<div class="nachweis-row-card" data-nq-open="' + escHtml(j.id) + '" data-lp-kind="job" data-lp-id="' + escHtml(j.id) + '">' +
               '<div style="min-width:0; flex:1 1 auto;">' +
                 '<div class="task-text">' + escHtml(title) + '</div>' +
-                '<div class="task-meta">' + escHtml(rng.label) + (hrs.total > 0 ? (' · ' + formatNumDE(hrs.total, 1) + ' h') : '') + '</div>' +
+                '<div class="task-meta">' + escHtml(rng.label) + (hrs.total > 0 ? (' · ' + formatHoursH(hrs.total)) : '') + '</div>' +
               '</div>' +
               '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
                 '<span class="stage-tag is-copper">Weiterführen →</span>' +
@@ -16277,27 +17058,6 @@
           openDetailModal(pid);
           return;
         }
-        const delBtn = e.target.closest('[data-ql-del]');
-        if (delBtn) {
-          const projId = delBtn.getAttribute('data-proj');
-          const itemId = delBtn.getAttribute('data-item');
-          const isPack = qlCurrentKind === 'pack';
-          if (projId === '__general__') {
-            if (isPack) appData.generalPackList = (appData.generalPackList || []).filter((x) => x.id !== itemId);
-            else appData.generalLeftovers = (appData.generalLeftovers || []).filter((x) => x.id !== itemId);
-          } else {
-            const p = getProjectById(projId);
-            if (p) {
-              if (isPack) p.packList = (p.packList || []).filter((x) => x.id !== itemId);
-              else p.leftovers = (p.leftovers || []).filter((x) => x.id !== itemId);
-              p.updatedAt = new Date().toISOString();
-            }
-          }
-          saveAppData();
-          renderAll();
-          showToast('Eintrag entfernt');
-          return;
-        }
         const toggleBtn = e.target.closest('[data-ql-toggle]');
         if (toggleBtn) {
           const projId = toggleBtn.getAttribute('data-proj');
@@ -16380,9 +17140,9 @@
         const acct = computeRunningAccounts();
         showToast(
           'Urlaub ' + acct.refYear + ': ' +
-          formatNumDE(acct.vacRemaining, 1) + ' T frei (' +
-          formatNumDE(acct.vacAllowance, 1) + ' T gesamt · ' +
-          formatNumDE(acct.vacUsed, 1) + ' T genommen)'
+          formatHoursFrac(acct.vacRemaining) + ' T frei (' +
+          formatHoursFrac(acct.vacAllowance) + ' T gesamt · ' +
+          formatHoursFrac(acct.vacUsed) + ' T genommen)'
         );
       });
 
@@ -16549,8 +17309,19 @@
       });
 
       wkCheckSubmitBtn.addEventListener('click', () => {
-        toggleWkSubmitted.checked = !toggleWkSubmitted.checked;
-        toggleWkSubmitted.dispatchEvent(new Event('change'));
+        const model = buildWochenzettelModel(wkYear, wkNum, wkIncludeTravel, wkSplitPart);
+        const regKey = model.submissionKey;
+        appData.weekSubmissions = appData.weekSubmissions || {};
+        if (appData.weekSubmissions[regKey]) {
+          delete appData.weekSubmissions[regKey];
+          showToast('Abgabe-Haken für Wochenzettel entfernt');
+        } else {
+          appData.weekSubmissions[regKey] = todayIso();
+          showToast('Wochenzettel als abgegeben markiert ✓');
+        }
+        saveAppData();
+        renderWeekView();
+        applyDiscreet(uiState.discreet, true);
       });
 
       wkCheckBackupBtn.addEventListener('click', () => {
@@ -16692,6 +17463,20 @@
         updateDayEditorSummary();
       });
 
+      deAdjVal.addEventListener('blur', () => {
+        const raw = String(deAdjVal.value || '').trim();
+        if (!raw) return;
+        const parsed = parseDecimalDE(raw);
+        if (parsed < 0) {
+          deAdjSign = -1;
+          syncSignButtons(deAdjSignGroup, deAdjSign);
+        }
+        const absVal = round2(Math.abs(parsed));
+        deAdjVal.value = absVal > 0.004 ? formatHoursFrac(absVal) : '';
+        syncDeAdjUI();
+        updateDayEditorSummary();
+      });
+
       btnDeAddRow.addEventListener('click', () => {
         deRows.push(makeBlankEntryRow());
         renderDayEditorRows();
@@ -16769,9 +17554,8 @@
           const idx = parseInt(sollBtn.getAttribute('data-de-setsoll'), 10);
           if (!isNaN(idx) && deRows[idx] && deDateIso) {
             const tVal = getDailyTargetHours(deDateIso);
-            deRows[idx].workHours = formatInputDE(tVal);
-            const inp = deEntriesList.querySelector('[data-de-field="workHours"][data-idx="' + idx + '"]');
-            if (inp) inp.value = deRows[idx].workHours;
+            deRows[idx].workHours = formatHoursInput(tVal);
+            renderDayEditorRows();
             updateDayEditorSummary();
           }
           return;
@@ -16781,23 +17565,20 @@
           const idx = parseInt(setWBtn.getAttribute('data-idx'), 10);
           const val = parseFloat(setWBtn.getAttribute('data-de-setwork')) || 0;
           if (!isNaN(idx) && deRows[idx]) {
-            deRows[idx].workHours = formatInputDE(val);
-            const inp = deEntriesList.querySelector('[data-de-field="workHours"][data-idx="' + idx + '"]');
-            if (inp) inp.value = deRows[idx].workHours;
+            deRows[idx].workHours = formatHoursInput(val);
+            renderDayEditorRows();
             updateDayEditorSummary();
           }
           return;
         }
-        const stepWBtn = e.target.closest('[data-de-stepwork]');
-        if (stepWBtn) {
-          const idx = parseInt(stepWBtn.getAttribute('data-idx'), 10);
-          const delta = parseFloat(stepWBtn.getAttribute('data-de-stepwork')) || 0;
-          if (!isNaN(idx) && deRows[idx]) {
-            const cur = Math.max(0, parseDecimalDE(deRows[idx].workHours));
-            const next = round2(Math.max(0, cur + delta));
-            deRows[idx].workHours = next > 0 ? formatInputDE(next) : '';
-            const inp = deEntriesList.querySelector('[data-de-field="workHours"][data-idx="' + idx + '"]');
-            if (inp) inp.value = deRows[idx].workHours;
+        const fracWBtn = e.target.closest('[data-de-frac]');
+        if (fracWBtn) {
+          const idx = parseInt(fracWBtn.getAttribute('data-idx'), 10);
+          const fv = parseFloat(fracWBtn.getAttribute('data-de-frac')) || 0;
+          if (!isNaN(idx) && deRows[idx] && fv > 0) {
+            const next = toggleHourFraction(deRows[idx].workHours, fv);
+            deRows[idx].workHours = next > 0 ? formatHoursInput(next) : '';
+            renderDayEditorRows();
             updateDayEditorSummary();
           }
           return;
@@ -16851,7 +17632,17 @@
         }
       });
 
-      function handleDeFieldUpdate(target) {
+      function syncDeRowFracButtons(idx) {
+        const card = deEntriesList.querySelector('.entry-card[data-row-idx="' + idx + '"]');
+        if (!card || !deRows[idx]) return;
+        const activeF = getActiveHourFraction(deRows[idx].workHours);
+        Array.from(card.querySelectorAll('[data-de-frac]')).forEach((b) => {
+          const fv = parseFloat(b.getAttribute('data-de-frac')) || 0;
+          b.classList.toggle('is-active', Math.abs(activeF - fv) < 0.02);
+        });
+      }
+
+      function handleDeFieldUpdate(target, isCommit) {
         const field = target.getAttribute('data-de-field');
         const idx = parseInt(target.getAttribute('data-idx'), 10);
         if (!field || isNaN(idx) || !deRows[idx]) return;
@@ -16863,11 +17654,19 @@
           const mVal = clean ? Math.max(0, parseInt(clean, 10)) : 0;
           row.travelHours = mVal > 0 ? formatInputDE(minutesToExactHours(mVal)) : '';
           const hintEl = deEntriesList.querySelector('[data-de-trvhint="' + idx + '"]');
-          if (hintEl) hintEl.textContent = mVal >= 60 ? ('= ' + formatMinutesLabel(mVal)) : (mVal > 0 ? ('= ' + mVal + ' Min') : '');
+          if (hintEl) hintEl.textContent = mVal > 0 ? ('= ' + formatMinutesLabel(mVal)) : '';
           updateDayEditorSummary();
           return;
         }
         row[field] = target.value;
+        if (field === 'workHours') {
+          if (isCommit) {
+            const parsedH = Math.max(0, parseDecimalDE(target.value));
+            row.workHours = parsedH > 0 ? formatHoursInput(parsedH) : '';
+            target.value = row.workHours;
+          }
+          syncDeRowFracButtons(idx);
+        }
 
         if (field === 'projectId') {
           const p = getProjectById(target.value);
@@ -16972,35 +17771,6 @@
           return;
         }
 
-        const docBtn = e.target.closest('[data-toggle-doc]');
-        if (docBtn) {
-          const kind = docBtn.getAttribute('data-toggle-doc');
-          if (kind === 'sheet') {
-            p.sheetSubmittedAt = p.sheetSubmittedAt ? null : todayIso();
-          } else if (kind === 'measure') {
-            p.measureSubmittedAt = p.measureSubmittedAt ? null : todayIso();
-          }
-          p.updatedAt = new Date().toISOString();
-          const moved = syncProjectStatusAfterDocChange(p);
-          saveAppData();
-          renderAll();
-          renderProjectDetail();
-          if (moved === 'moved_done') showToast('Alles abgegeben → Erledigt ✓');
-          else if (moved === 'moved_office') showToast('Wieder auf „Büro offen“ gesetzt');
-          else showToast('Abgabe-Status aktualisiert');
-          return;
-        }
-
-        if (e.target.closest('#btnFinishOnSite')) {
-          p.status = hasMissingDocs(p) ? 'office_open' : 'done';
-          p.updatedAt = new Date().toISOString();
-          saveAppData();
-          renderAll();
-          renderProjectDetail();
-          showToast(p.status === 'office_open' ? 'Vor Ort fertig → Büro offen' : 'Baustelle erledigt ✓');
-          return;
-        }
-
         if (e.target.closest('#btnDetailAddPack')) {
           stopActiveVoice(true);
           const inp = document.getElementById('detailPackInput');
@@ -17042,22 +17812,6 @@
             renderAll();
             renderProjectDetail();
           }
-          return;
-        }
-
-        const dBtn = e.target.closest('[data-detail-del]');
-        if (dBtn) {
-          const kind = dBtn.getAttribute('data-detail-del');
-          const itemId = dBtn.getAttribute('data-item');
-          if (kind === 'pack') {
-            p.packList = (p.packList || []).filter((x) => x.id !== itemId);
-          } else {
-            p.leftovers = (p.leftovers || []).filter((x) => x.id !== itemId);
-          }
-          p.updatedAt = new Date().toISOString();
-          saveAppData();
-          renderAll();
-          renderProjectDetail();
           return;
         }
 
@@ -17122,8 +17876,8 @@
         }
 
         if (e.target.closest('#btnDetailDelete')) {
-          if (window.confirm('Baustelle „' + p.name + '“ wirklich dauerhaft löschen?')) {
-            appData.projects = appData.projects.filter((x) => x.id !== p.id);
+          if (window.confirm('Baustelle „' + p.name + '“ wirklich dauerhaft löschen?\n\nGespeicherte Nachweise, Stunden und Fotos bleiben erhalten (Fotos wandern in den Eingang).')) {
+            deleteProjectCleanly(p);
             saveAppData();
             closeDetailModal();
             renderAll();
@@ -17353,21 +18107,36 @@
       });
 
       btnJsMarkReady.addEventListener('click', () => {
+        const prevState = jsWorkflowState;
         jsWorkflowState = 'ready';
         syncJsWorkflowUI();
-        saveJobSheetFromEditor(false, 'Bereit fürs Büro – steht jetzt oben auf dem Cockpit ✓');
+        const saved = saveJobSheetFromEditor(false, 'Bereit fürs Büro – steht jetzt oben auf dem Cockpit ✓');
+        if (!saved) {
+          jsWorkflowState = prevState;
+          syncJsWorkflowUI();
+        }
       });
 
       btnJsMarkSubmitted.addEventListener('click', () => {
+        const prevState = jsWorkflowState;
         jsWorkflowState = 'submitted';
         syncJsWorkflowUI();
-        saveJobSheetFromEditor(false, 'Nachweis als abgegeben markiert ✓');
+        const saved = saveJobSheetFromEditor(false, 'Nachweis als abgegeben markiert ✓');
+        if (!saved) {
+          jsWorkflowState = prevState;
+          syncJsWorkflowUI();
+        }
       });
 
       btnJsReopenFromSubmitted.addEventListener('click', () => {
+        const prevState = jsWorkflowState;
         jsWorkflowState = 'in_progress';
         syncJsWorkflowUI();
-        saveJobSheetFromEditor(true, 'Nachweis wieder geöffnet (In Arbeit)');
+        const saved = saveJobSheetFromEditor(true, 'Nachweis wieder geöffnet (In Arbeit)');
+        if (!saved) {
+          jsWorkflowState = prevState;
+          syncJsWorkflowUI();
+        }
       });
 
       jsProjectSelect.addEventListener('change', () => {
@@ -17440,18 +18209,64 @@
         if (inp) inp.focus();
       });
 
-      function handleJsTeamFieldChange(target) {
+      function syncJsTeamFracButtons(idx) {
+        const card = jsTeamRows.querySelector('[data-js-tcard="' + idx + '"]');
+        if (!card || !jsTeamEntries[idx]) return;
+        const activeF = getActiveHourFraction(jsTeamEntries[idx].hours);
+        Array.from(card.querySelectorAll('[data-js-tfrac]')).forEach((b) => {
+          const fv = parseFloat(b.getAttribute('data-js-tfrac')) || 0;
+          b.classList.toggle('is-active', Math.abs(activeF - fv) < 0.02);
+        });
+      }
+
+      function handleJsTeamFieldChange(target, isCommit) {
         const field = target.getAttribute('data-js-tfield');
         const idx = parseInt(target.getAttribute('data-idx'), 10);
         if (!field || isNaN(idx) || !jsTeamEntries[idx]) return;
-        jsTeamEntries[idx][field] = (field === 'code') ? target.value.toUpperCase() : target.value;
+        if (field === 'code') {
+          jsTeamEntries[idx].code = target.value.toUpperCase();
+        } else if (field === 'hours') {
+          jsTeamEntries[idx].hours = target.value;
+          if (isCommit) {
+            const parsedH = Math.max(0, parseDecimalDE(target.value));
+            jsTeamEntries[idx].hours = parsedH > 0 ? formatHoursInput(parsedH) : '';
+            target.value = jsTeamEntries[idx].hours;
+          }
+          syncJsTeamFracButtons(idx);
+        } else {
+          jsTeamEntries[idx][field] = target.value;
+        }
         updateJsAutoRangeAndSums();
-        if (field === 'code' || field === 'date') renderJsQuickCodes();
+        if (field === 'code') renderJsQuickCodes();
+        if (field === 'date') renderJsTeamRows();
       }
-      jsTeamRows.addEventListener('input', (e) => handleJsTeamFieldChange(e.target));
-      jsTeamRows.addEventListener('change', (e) => handleJsTeamFieldChange(e.target));
+      jsTeamRows.addEventListener('input', (e) => handleJsTeamFieldChange(e.target, false));
+      jsTeamRows.addEventListener('change', (e) => handleJsTeamFieldChange(e.target, true));
 
       jsTeamRows.addEventListener('click', (e) => {
+        const sollBtn = e.target.closest('[data-js-tsoll]');
+        if (sollBtn) {
+          const idx = parseInt(sollBtn.getAttribute('data-js-tsoll'), 10);
+          if (!isNaN(idx) && jsTeamEntries[idx]) {
+            const tVal = getDailyTargetHours(jsTeamEntries[idx].date || todayIso());
+            if (tVal > 0) {
+              jsTeamEntries[idx].hours = formatHoursInput(tVal);
+              renderJsTeamRows();
+            }
+          }
+          return;
+        }
+        const fracBtn = e.target.closest('[data-js-tfrac]');
+        if (fracBtn) {
+          const idx = parseInt(fracBtn.getAttribute('data-idx'), 10);
+          const fv = parseFloat(fracBtn.getAttribute('data-js-tfrac')) || 0;
+          if (!isNaN(idx) && jsTeamEntries[idx] && fv > 0) {
+            const next = toggleHourFraction(jsTeamEntries[idx].hours, fv);
+            jsTeamEntries[idx].hours = next > 0 ? formatHoursInput(next) : '';
+            renderJsTeamRows();
+          }
+          return;
+        }
         const extraBtn = e.target.closest('[data-js-textra]');
         if (extraBtn) {
           const idx = parseInt(extraBtn.getAttribute('data-js-textra'), 10);
@@ -17888,6 +18703,22 @@
 
       [setSummerMonThu, setSummerFri, setWinterMonThu, setWinterFri].forEach((inp) => {
         inp.addEventListener('input', updateSeasonBadgesLive);
+        inp.addEventListener('blur', () => {
+          const raw = String(inp.value || '').trim();
+          if (!raw) return;
+          const v = round2(Math.max(0, Math.min(16, parseDecimalDE(raw))));
+          inp.value = formatHoursFrac(v);
+          updateSeasonBadgesLive();
+        });
+      });
+
+      [setVacDays, setVacCarry].forEach((inp) => {
+        inp.addEventListener('blur', () => {
+          const raw = String(inp.value || '').trim();
+          if (!raw) return;
+          const v = round2(Math.max(0, Math.min(60, parseDecimalDE(raw))));
+          inp.value = formatHoursFrac(v);
+        });
       });
 
       // Fahrtzeit aufs Zeitkonto (Toggle + Stichtag)
@@ -17923,6 +18754,18 @@
           otCarrySign = -1;
           syncSignButtons(otCarrySignGroup, otCarrySign);
         }
+      });
+
+      setOvertimeCarry.addEventListener('blur', () => {
+        const raw = String(setOvertimeCarry.value || '').trim();
+        if (!raw) return;
+        const parsed = parseDecimalDE(raw);
+        if (parsed < 0) {
+          otCarrySign = -1;
+          syncSignButtons(otCarrySignGroup, otCarrySign);
+        }
+        const v = round2(Math.min(999, Math.abs(parsed)));
+        setOvertimeCarry.value = formatHoursFrac(v);
       });
 
       // Year & Schedule Settings Save
@@ -18046,13 +18889,19 @@
         if (file) handleBackupFileSelected(file);
       });
 
-      // Update, Notfall-Schnappschuss & PWA Install
-      btnUpdateBackupAndApply.addEventListener('click', () => applyPendingUpdate(true));
-      btnUpdateOnlyApply.addEventListener('click', () => applyPendingUpdate(false));
-      btnUpdateDismiss.addEventListener('click', () => {
-        updateBannerDismissed = true;
-        renderUpdateBanner();
-      });
+      // Update (harter 2-Schritt-Backup-Zwang), Notfall-Schnappschuss & PWA Install
+      if (btnUpdateBackupStep) {
+        btnUpdateBackupStep.addEventListener('click', runUpdateBackupStep);
+      }
+      if (btnUpdateApplyStep) {
+        btnUpdateApplyStep.addEventListener('click', applyPendingUpdate);
+      }
+      if (btnUpdateDismiss) {
+        btnUpdateDismiss.addEventListener('click', () => {
+          updateBannerDismissed = true;
+          renderUpdateBanner();
+        });
+      }
       btnRestoreEmergencySnap.addEventListener('click', restoreEmergencySnapshot);
 
       btnReloadUpdate.addEventListener('click', () => {
@@ -18603,7 +19452,7 @@
               const lp = e.projectId ? getProjectById(e.projectId) : null;
               return (lp ? formatProjLabel(lp, false) : (e.projectName || '')) + (e.task ? (': ' + e.task) : '');
             }).filter(Boolean).join(' · ');
-            const hrsReal = formatNumDE(sum.workHours, 1) + ' h';
+            const hrsReal = formatHoursH(sum.workHours);
             return (
               '<button class="search-hit-row" type="button" data-srch-day="' + escHtml(d.date) + '">' +
                 '<div class="search-hit-main">' +
@@ -19063,9 +19912,9 @@
         summaryModalTitle.textContent = m.title;
         summaryModalSub.textContent = [m.placeStr, m.dateRange, m.includeFreeText ? ('inkl. Freitext „' + m.freeTextQuery + '“') : ''].filter(Boolean).join(' · ');
 
-        const workReal = formatNumDE(m.totalWork, 2) + ' h';
+        const workReal = formatHoursH(m.totalWork);
         const travelReal = formatMinutesLabel(m.totalTravelMin);
-        const jobTeamReal = formatNumDE(m.totalJobTeamH, 1) + ' h';
+        const jobTeamReal = formatHoursH(m.totalJobTeamH);
 
         let html = '';
 
@@ -19122,7 +19971,7 @@
           html += '<p class="muted">Noch keine Stunden im Kalender gebucht.</p>';
         } else {
           html += m.dayItems.map((d) => {
-            const hStr = formatNumDE(d.work, 2) + ' h' + (d.travelMinutes > 0 ? (' (' + formatTravelPlusF(d.travelMinutes) + ')') : '');
+            const hStr = formatHoursH(d.work) + (d.travelMinutes > 0 ? (' (' + formatTravelPlusF(d.travelMinutes) + ')') : '');
             return (
               '<div class="sum-list-row" style="display:flex; justify-content:space-between; gap:8px;">' +
                 '<div style="min-width:0;"><strong>' + escHtml(formatDateDE(d.date)) + '</strong> · ' + escHtml(d.tasks) + '</div>' +
@@ -19141,7 +19990,7 @@
             const j = item.sheet;
             const rng = computeJobSheetDateRange(j.teamHours, j.date);
             const hrs = computeJobHoursBreakdown(j.teamHours);
-            const tReal = formatNumDE(hrs.total, 1) + ' h' + (hrs.extra > 0 ? (' (' + formatNumDE(hrs.extra, 1) + ' h Zusatz)') : '');
+            const tReal = formatHoursH(hrs.total) + (hrs.extra > 0 ? (' (' + formatHoursH(hrs.extra) + ' Zusatz)') : '');
             const ampelHtml = j.siteStatus === 'done'
               ? '<div class="task-meta" style="color:var(--ok); font-weight:700; margin-top:2px;">✓ Baustelle fertig</div>'
               : (j.siteStatus === 'followup'
@@ -19430,14 +20279,14 @@
         }
 
         drawSumSection('1. STUNDEN & EINSATZTAGE');
-        drawKeyValLine('Arbeitszeit gesamt (' + m.dayItems.length + ' gebuchte Tage)', formatNumDE(m.totalWork, 2) + ' h', true);
+        drawKeyValLine('Arbeitszeit gesamt (' + m.dayItems.length + ' gebuchte Tage)', formatHoursH(m.totalWork), true);
         drawKeyValLine('Fahrtzeit gesamt', formatMinutesLabel(m.totalTravelMin), false);
         y += 8;
         if (m.dayItems.length === 0) {
           drawWrappedBlock('Keine Kalender-Einträge vorhanden.');
         } else {
           m.dayItems.forEach((d) => {
-            const rStr = formatNumDE(d.work, 2) + ' h' + (d.travelMinutes > 0 ? (' (' + formatTravelPlusF(d.travelMinutes) + ')') : '');
+            const rStr = formatHoursH(d.work) + (d.travelMinutes > 0 ? (' (' + formatTravelPlusF(d.travelMinutes) + ')') : '');
             drawKeyValLine(formatDateDE(d.date) + ' · ' + d.tasks, rStr, false);
           });
         }
@@ -19447,7 +20296,7 @@
         if (m.jobSheets.length === 0) {
           drawWrappedBlock('Keine Nachweise vorhanden.');
         } else {
-          drawKeyValLine('Nachweise gesamt (' + m.jobSheets.length + ' Stück)', formatNumDE(m.totalJobTeamH, 2) + ' h', true);
+          drawKeyValLine('Nachweise gesamt (' + m.jobSheets.length + ' Stück)', formatHoursH(m.totalJobTeamH), true);
           m.jobSheets.forEach((item) => {
             const j = item.sheet;
             const rng = computeJobSheetDateRange(j.teamHours, j.date);
@@ -19456,7 +20305,7 @@
               ? ' [Baustelle fertig]'
               : (j.siteStatus === 'followup' ? (' [Folgetermin nötig' + (j.followUpReason ? (': ' + j.followUpReason) : '') + ']') : '');
             const head = rng.label + ' · Nachweis' + ampelTag;
-            const rLbl = formatNumDE(hrs.total, 2) + ' h' + (hrs.extra > 0 ? (' (Zusatz ' + formatNumDE(hrs.extra, 2) + ' h)') : '');
+            const rLbl = formatHoursH(hrs.total) + (hrs.extra > 0 ? (' (Zusatz ' + formatHoursH(hrs.extra) + ')') : '');
             drawKeyValLine(head, rLbl, false);
             if (j.workText) drawWrappedBlock('Arbeiten: ' + j.workText);
           });
@@ -19706,7 +20555,7 @@
           rows.map((r) => {
             const dObj = parseIsoDate(r.date);
             const dateLbl = DAY_SHORT[dObj.getDay()] + ', ' + formatDateDE(r.date);
-            const wReal = formatNumDE(r.workHours, 2) + ' h';
+            const wReal = formatHoursH(r.workHours);
             const tReal = r.travelMinutes > 0 ? formatTravelPlusF(r.travelMinutes) : '';
             const taskDisplay = r.taskText || 'Ohne Tätigkeitsangabe';
             return (
@@ -21051,7 +21900,7 @@
         const seq = ++ydRenderSeq;
         revokeYdListThumbUrls();
 
-        const all = (appData.yardReports || []).slice().sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+        const all = (appData.yardReports || []).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
         const openItems = all.filter((r) => r && r.status !== 'reported');
         const repItems = all.filter((r) => r && r.status === 'reported');
 
@@ -22252,7 +23101,7 @@
           usModalSub.textContent = rng.label + ' · Nachweis';
           if (usModalInfo) {
             usModalInfo.textContent = [
-              hrs.total > 0 ? (formatNumDE(hrs.total, 1) + ' Std.') : '',
+              hrs.total > 0 ? formatHoursH(hrs.total) : '',
               matCnt > 0 ? (matCnt + ' Material-Pos.') : '',
               (Array.isArray(directSheet.measureLines) && directSheet.measureLines.length > 0) || (Array.isArray(directSheet.measureSketches) && directSheet.measureSketches.length > 0) ? 'inkl. Aufmaß' : ''
             ].filter(Boolean).join(' · ') || 'Nachweis fertig zum Versand.';
@@ -22589,13 +23438,28 @@
             showToast('Bitte zuerst im weißen Feld unterschreiben');
             return;
           }
+          const prevSig = jsClientSignature;
+          const prevName = jsClientSignerName;
+          const prevAt = jsClientSignedAt;
+          const prevCopyReq = jsClientCopyRequested;
+          const prevCopySent = jsClientCopySentAt;
+          const prevHash = jsSignedContentHash;
           jsClientSignature = csCanvas.toDataURL('image/png');
           jsClientSignerName = csSignerName.value.trim();
           jsClientSignedAt = new Date().toISOString();
           jsClientCopyRequested = Boolean(chkCsClientCopy.checked);
           jsClientCopySentAt = null;
+          jsSignedContentHash = '';
           const saved = saveJobSheetFromEditor(true);
-          if (!saved) return;
+          if (!saved) {
+            jsClientSignature = prevSig;
+            jsClientSignerName = prevName;
+            jsClientSignedAt = prevAt;
+            jsClientCopyRequested = prevCopyReq;
+            jsClientCopySentAt = prevCopySent;
+            jsSignedContentHash = prevHash;
+            return;
+          }
           jsSignedContentHash = computeJobSheetContentHash(saved);
           csActiveSheet = saved;
           syncJsSignStatusCard();
@@ -22735,8 +23599,8 @@
               label: 'Löschen',
               cls: 'is-danger',
               run: () => {
-                if (!window.confirm('Baustelle „' + p.name + '“ wirklich dauerhaft löschen?')) return;
-                appData.projects = appData.projects.filter((x) => x.id !== p.id);
+                if (!window.confirm('Baustelle „' + p.name + '“ wirklich dauerhaft löschen?\n\nGespeicherte Nachweise, Stunden und Fotos bleiben erhalten (Fotos wandern in den Eingang).')) return;
+                deleteProjectCleanly(p);
                 saveAppData();
                 if (openDetailProjectId === p.id) closeDetailModal();
                 renderAll();
@@ -22795,12 +23659,26 @@
                 } else {
                   j.workflowState = 'in_progress';
                   j.submittedAt = null;
+                  if (j.projectId) {
+                    const pr = getProjectById(j.projectId);
+                    if (pr && needsSheet(pr) && pr.sheetSubmittedAt) {
+                      const anyOtherSub = appData.jobSheets.some((x) => x.id !== j.id && x.projectId === pr.id && x.submittedAt);
+                      if (!anyOtherSub) {
+                        pr.sheetSubmittedAt = null;
+                        pr.updatedAt = nowIso;
+                        syncProjectStatusAfterDocChange(pr);
+                      }
+                    }
+                  }
                 }
                 j.updatedAt = nowIso;
                 saveAppData();
                 renderAll();
                 if (openDetailProjectId) renderProjectDetail();
-                if (nachweisQuickModal && !nachweisQuickModal.classList.contains('hidden')) openNachweisQuickModal();
+                if (nachweisQuickModal && !nachweisQuickModal.classList.contains('hidden')) {
+                  if (getInProgressJobSheets().length === 0) closeNachweisQuickModal();
+                  else openNachweisQuickModal();
+                }
                 showToast('Status aktualisiert ✓');
               }
             },
@@ -22813,6 +23691,17 @@
                 const skIds = (j.measureSketches || []).map((s) => s && s.id).filter(Boolean);
                 if (skIds.length > 0) photoDbDeleteMany(skIds).catch(() => {});
                 appData.jobSheets = appData.jobSheets.filter((x) => x.id !== j.id);
+                if (j.projectId) {
+                  const pr = getProjectById(j.projectId);
+                  if (pr && needsSheet(pr) && pr.sheetSubmittedAt) {
+                    const anyOtherSub = appData.jobSheets.some((x) => x.projectId === pr.id && x.submittedAt);
+                    if (!anyOtherSub) {
+                      pr.sheetSubmittedAt = null;
+                      pr.updatedAt = new Date().toISOString();
+                      syncProjectStatusAfterDocChange(pr);
+                    }
+                  }
+                }
                 saveAppData();
                 renderAll();
                 if (openDetailProjectId) renderProjectDetail();
@@ -22849,8 +23738,26 @@
               label: isSub ? 'Wieder öffnen' : 'Als abgegeben abhaken',
               cls: 'is-warn',
               run: () => {
+                const nowIso = new Date().toISOString();
                 m.submittedAt = isSub ? null : todayIso();
-                m.updatedAt = new Date().toISOString();
+                m.updatedAt = nowIso;
+                if (m.projectId) {
+                  const pr = getProjectById(m.projectId);
+                  if (pr && needsMeasure(pr)) {
+                    if (m.submittedAt && !pr.measureSubmittedAt) {
+                      pr.measureSubmittedAt = m.submittedAt;
+                      pr.updatedAt = nowIso;
+                      syncProjectStatusAfterDocChange(pr);
+                    } else if (!m.submittedAt && pr.measureSubmittedAt) {
+                      const anyOtherSub = appData.measures.some((x) => x.id !== m.id && x.projectId === pr.id && x.submittedAt);
+                      if (!anyOtherSub) {
+                        pr.measureSubmittedAt = null;
+                        pr.updatedAt = nowIso;
+                        syncProjectStatusAfterDocChange(pr);
+                      }
+                    }
+                  }
+                }
                 saveAppData();
                 renderAll();
                 if (openDetailProjectId) renderProjectDetail();
@@ -22866,6 +23773,17 @@
                 const skIds = (m.sketches || []).map((s) => s && s.id).filter(Boolean);
                 if (skIds.length > 0) photoDbDeleteMany(skIds).catch(() => {});
                 appData.measures = appData.measures.filter((x) => x.id !== m.id);
+                if (m.projectId) {
+                  const pr = getProjectById(m.projectId);
+                  if (pr && needsMeasure(pr) && pr.measureSubmittedAt) {
+                    const anyOtherSub = appData.measures.some((x) => x.projectId === pr.id && x.submittedAt);
+                    if (!anyOtherSub) {
+                      pr.measureSubmittedAt = null;
+                      pr.updatedAt = new Date().toISOString();
+                      syncProjectStatusAfterDocChange(pr);
+                    }
+                  }
+                }
                 saveAppData();
                 renderAll();
                 if (openDetailProjectId) renderProjectDetail();
@@ -23271,61 +24189,73 @@
       }
 
       // ============================
-      // INITIALIZE APP
+      // INITIALIZE APP (mit Start-Schutz)
       // ============================
-      // Stiller Notfall-Schnappschuss beim automatischen Versionswechsel (z. B. über sw.js v1.6)
       try {
-        const hasExistingData = (appData.projects.length > 0 || appData.timeEntries.length > 0 || appData.jobSheets.length > 0 || appData.measures.length > 0 || (appData.yardReports && appData.yardReports.length > 0));
-        if (hasExistingData && uiState.lastSeenVersion && uiState.lastSeenVersion !== APP_VERSION) {
-          saveEmergencySnapshot('Auto-Stand vor v' + APP_VERSION);
+        // Stiller Notfall-Schnappschuss beim automatischen Versionswechsel
+        try {
+          if (!appDataCorruptGuard) {
+            const hasExistingData = (appData.projects.length > 0 || appData.timeEntries.length > 0 || appData.jobSheets.length > 0 || appData.measures.length > 0 || (appData.yardReports && appData.yardReports.length > 0));
+            if (hasExistingData && uiState.lastSeenVersion && uiState.lastSeenVersion !== APP_VERSION) {
+              saveEmergencySnapshot('Auto-Stand vor v' + APP_VERSION);
+            }
+            if (uiState.lastSeenVersion !== APP_VERSION) {
+              uiState.lastSeenVersion = APP_VERSION;
+              saveUiState();
+            }
+          }
+        } catch (err) { /* ignore */ }
+        wkSplitPart = getDefaultSplitPartForWeek(wkYear, wkNum);
+        renderTodayHeader();
+        applyTheme(uiState.theme, true);
+        setActiveTab(uiState.activeTab, true);
+        renderAll();
+        refreshPhotoMetaCache();
+        initSwipeNavigation();
+        initCalendarSwipe();
+        initWeekSwipe();
+        // Falls die Seite gerade über ?dachlog_apply=... oder ?dachlog_rescue=... geladen wurde: URL sauber halten
+        try {
+          if (window.location.search && (window.location.search.indexOf('dachlog_apply') !== -1 || window.location.search.indexOf('dachlog_rescue') !== -1) && window.history && window.history.replaceState) {
+            const wasApply = window.location.search.indexOf('dachlog_apply') !== -1;
+            window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+            if (wasApply) showToast('DachLog erfolgreich auf v' + APP_VERSION + ' aktualisiert ✓');
+          }
+        } catch (err) {
+          // ignore
         }
-        if (uiState.lastSeenVersion !== APP_VERSION) {
-          uiState.lastSeenVersion = APP_VERSION;
-          saveUiState();
-        }
-      } catch (err) { /* ignore */ }
-      wkSplitPart = getDefaultSplitPartForWeek(wkYear, wkNum);
-      renderTodayHeader();
-      applyTheme(uiState.theme, true);
-      setActiveTab(uiState.activeTab, true);
-      renderAll();
-      refreshPhotoMetaCache();
-      initSwipeNavigation();
-      initCalendarSwipe();
-      initWeekSwipe();
-      // Falls die Seite gerade über ?dachlog_apply=... aktualisiert wurde: URL sauber halten
-      try {
-        if (window.location.search && window.location.search.indexOf('dachlog_apply') !== -1 && window.history && window.history.replaceState) {
-          window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-          showToast('DachLog erfolgreich auf v' + APP_VERSION + ' aktualisiert ✓');
-        }
-      } catch (err) {
-        // ignore
-      }
-      renderSetupChangelog();
-      renderEmergencySnapshotBox();
-      updateDiagnostics();
-      registerServiceWorker();
-      verifyLicenseInBackground(true);
-      setTimeout(() => checkForAppUpdate(false), 1500);
-      window.addEventListener('online', () => {
+        renderSetupChangelog();
+        renderEmergencySnapshotBox();
         updateDiagnostics();
+        registerServiceWorker();
         verifyLicenseInBackground(true);
-        setTimeout(() => checkForAppUpdate(false), 1200);
-      });
+        setTimeout(() => checkForAppUpdate(false), 1500);
+        window.addEventListener('online', () => {
+          updateDiagnostics();
+          verifyLicenseInBackground(true);
+          setTimeout(() => checkForAppUpdate(false), 1200);
+        });
 
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
-          renderTodayHeader();
-          renderBackupBanner();
-          verifyLicenseInBackground(false);
-          checkForAppUpdate(false);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) {
+            renderTodayHeader();
+            renderBackupBanner();
+            verifyLicenseInBackground(false);
+            checkForAppUpdate(false);
+          }
+        });
+        setInterval(renderBackupBanner, 60000);
+
+        if (!appDataCorruptGuard) {
+          window.__dachlogBooted = true;
+          if (appData.settings.pinHash) {
+            openPinOverlay('unlock');
+          }
         }
-      });
-      setInterval(renderBackupBanner, 60000);
-
-      if (appData.settings.pinHash) {
-        openPinOverlay('unlock');
+      } catch (bootErr) {
+        if (typeof window.__dachlogShowBootRescue === 'function') {
+          window.__dachlogShowBootRescue((bootErr && bootErr.message) ? bootErr.message : String(bootErr));
+        }
       }
     })();
   </script>
